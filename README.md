@@ -21,7 +21,7 @@ GitHub Pages로 배포하며, `index.html` 한 파일에 HTML·CSS·JavaScript(i
 │   └── *.png                     # ~ 2025 아카이브 스크린샷 (기존 자산 보존)
 ├── images/                       # 로고·파비콘 등 공통 이미지
 ├── policy/
-│   └── privacy-easydiary.md      # 개인정보 처리방침 (GitHub Pages에서 /policy/privacy-easydiary 로 제공)
+│   └── privacy-easydiary.md      # 이전 개인정보 처리방침 문서(보존용, 포털 링크는 https://hanjoongcho.github.io/aaf-easydiary/PRIVACY)
 ├── google1f12e741993edc25.html   # Google Search Console 확인 파일
 ├── _config.yml                   # GitHub Pages(Jekyll) 설정 — 수정하지 않고 유지
 ├── assets/, fonts/               # 기존 정적 자산 (보존)
@@ -86,14 +86,12 @@ php -S localhost:8000
 
 `index.html`을 파인더/탐색기에서 더블클릭해 `file:///.../index.html`로 열지 말고 **꼭 로컬 HTTP 서버로 띄워서** 확인하세요.
 
-- 사이트의 자산은 모두 저장소 루트 기준 **상대 경로**입니다. (`repo_images/2026/...`, `images/aaf_dev.png`, `policy/privacy-easydiary` 등)
+- 사이트의 자산은 모두 저장소 루트 기준 **상대 경로**입니다. (`repo_images/2026/...`, `images/aaf_dev.png` 등)
   GitHub Pages는 사이트를 `https://aafactory.github.io/` 루트에서 제공하므로, 같은 기준을 맞춰 주려면 HTTP 서버로 저장소 루트를 서빙해야 합니다.
   로컬에서 경로를 잘못 잡으면 이미지가 깨진 것처럼 보여 실제 배포 상태와 다른 결과를 보게 됩니다.
 - 일부 브라우저는 `file://` 페이지에서 `localStorage`(한/영·테마 선택 저장)나 스크립트 로딩을 제한하거나 origin마다 따로 동작시켜, 언어·테마가 제대로 유지되지 않습니다.
   HTTP 서버(`http://localhost:8000`)에서는 배포 환경과 동일하게 동작합니다.
-- `policy/privacy-easydiary` 링크는 GitHub Pages(Jekyll)에서 확장자 없는 주소로 제공되는 페이지입니다. `file://`에서는 해당 경로를 열 수 없습니다.
-  로컬 Python 서버로 확인할 때는 `http://localhost:8000/policy/privacy-easydiary.md`를 열면 같은 내용을 볼 수 있습니다.
-  (실제 `https://aafactory.github.io/policy/privacy-easydiary` 링크는 머지·배포 후 정상 동작합니다.)
+- 개인정보 처리방침 링크는 외부 페이지(`https://hanjoongcho.github.io/aaf-easydiary/PRIVACY`)로 새 창에서 열립니다. 기존 `policy/privacy-easydiary.md` 문서는 보존만 하며, 로컬에서 내용을 확인하려면 `http://localhost:8000/policy/privacy-easydiary.md`를 열면 됩니다.
 - 브라우저 캐시·경로 문제를 피하는 것도 HTTP 서버의 장점입니다. 코드를 고친 뒤 새로고침만 하면 바로 반영됩니다.
 
 ### 접속 후 확인 포인트
@@ -106,7 +104,7 @@ php -S localhost:8000
 | **라이트/다크 모드** | 상단 오른쪽 해/달 아이콘 버튼으로 전환. OS가 다크 모드이면 첫 방문 시 자동으로 다크로 열립니다. 선택은 새로고침 후에도 유지됩니다. |
 | **반응형 레이아웃** | 브라우저 창을 줄이거나 개발자 도구 기기 모드로 바꿔 모바일(390px 내외) — 태블릿 — 데스크톱(1440px)에서 카드·기능 목록·스크린샷 갤러리(가로 스크롤)가 깨지지 않는지 확인. 가로 스크롤바(overflow-x)가 생기지 않아야 합니다. |
 | **이미지 로딩** | 모든 이미지가 표시되는지 확인. 콘솔에 404·에러가 없어야 합니다. |
-| **내비게이션** | 상단의 `2026 ~ 현재`, `~ 2025 아카이브`로 빠른 이동. `Privacy Policy (Easy Diary)`는 배포 시 `policy/privacy-easydiary`로 연결됩니다. `AAFactory ↗`, `hanjoongcho ↗`는 GitHub로 새 창에서 열립니다. |
+| **내비게이션** | 상단의 `2026 ~ 현재`, `~ 2025 아카이브`로 빠른 이동. `Privacy Policy (Easy Diary)`는 `https://hanjoongcho.github.io/aaf-easydiary/PRIVACY`로 새 창에서 열립니다. `AAFactory ↗`, `hanjoongcho ↗`는 GitHub로 새 창에서 열립니다. |
 | **아카이브 자산 보존** | `~ 2025 아카이브` 섹션에 기존 4개 앱과 `repo_images/` 이미지·GitHub/Releases 링크가 모두 남아 있는지 확인. |
 | **스크린샷 갤러리** | 모바일·데스크톱에서 각 프로젝트 카드의 스크린샷 갤러리를 가로로 스크롤해 모든 이미지가 보이는지 확인. |
 
@@ -115,7 +113,7 @@ php -S localhost:8000
 PR이 `master`에 머지되면 GitHub Pages가 자동으로 배포합니다(보통 1~2분).
 
 - https://aafactory.github.io/
-- https://aafactory.github.io/policy/privacy-easydiary
+- https://hanjoongcho.github.io/aaf-easydiary/PRIVACY (개인정보 처리방침)
 
 ---
 
@@ -129,7 +127,7 @@ python3 -m http.server 8000
 # open http://localhost:8000/
 ```
 
-Do **not** open `index.html` via `file://`. The page uses root-relative asset paths (`repo_images/...`, `images/...`, `policy/privacy-easydiary`), stores the KO/EN and light/dark choices in `localStorage`, and links the `policy/privacy-easydiary` page that GitHub Pages serves without an extension. Serving the repository root over HTTP matches the deployed site; under `python3 -m http.server` you can view `http://localhost:8000/policy/privacy-easydiary.md` for the policy text.
+Do **not** open `index.html` via `file://`. The page uses root-relative asset paths (`repo_images/...`, `images/...`), stores the KO/EN and light/dark choices in `localStorage`, and links the Easy Diary privacy policy at `https://hanjoongcho.github.io/aaf-easydiary/PRIVACY` (external, opens in a new tab). Serving the repository root over HTTP matches the deployed site; the legacy `policy/privacy-easydiary.md` text is still viewable at `http://localhost:8000/policy/privacy-easydiary.md`.
 
 What to check:
 
