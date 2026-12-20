@@ -1,270 +1,1249 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko" data-theme="light">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>Awesome Application Factory</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
-
-    <link href="assets/base_expanded.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="description" content="Awesome Application Factory — 광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.">
     <link rel="shortcut icon" href="assets/public/favicon.ico" />
+    <script>
+      (function () {
+        var t = null, l = null;
+        try { t = localStorage.getItem('aaf-site-theme'); l = localStorage.getItem('aaf-site-lang'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (l !== 'ko' && l !== 'en') {
+          var nav = (navigator.language || 'ko').toLowerCase();
+          l = nav.indexOf('en') === 0 ? 'en' : 'ko';
+        }
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --text: #0f172a;
+        --muted: #526075;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --accent: #3b6cf6;
+        --accent-soft: rgba(59, 108, 246, .10);
+        --on-accent: #ffffff;
+        --header-bg: rgba(255, 255, 255, .82);
+        --shadow: 0 14px 40px rgba(15, 23, 42, .09);
+        --shadow-sm: 0 2px 10px rgba(15, 23, 42, .07);
+        --glow-1: rgba(59, 108, 246, .16);
+        --glow-2: rgba(13, 148, 136, .13);
+        --glow-3: rgba(234, 88, 12, .10);
+      }
+      :root[data-theme="dark"] {
+        --bg: #0a101e;
+        --surface: #111a2d;
+        --surface-2: #0d1526;
+        --text: #e7eef9;
+        --muted: #9aa9c0;
+        --border: #22304a;
+        --border-strong: #35496e;
+        --accent: #7aa7ff;
+        --accent-soft: rgba(122, 167, 255, .14);
+        --on-accent: #081120;
+        --header-bg: rgba(10, 16, 30, .82);
+        --shadow: 0 16px 44px rgba(0, 0, 0, .45);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
+        --glow-1: rgba(70, 110, 230, .26);
+        --glow-2: rgba(13, 148, 136, .20);
+        --glow-3: rgba(234, 88, 12, .16);
+      }
 
-    <script src="assets/modernizr.js" type="text/javascript"></script>
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 108px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(900px 520px at 12% -6%, var(--glow-1), transparent 62%),
+          radial-gradient(760px 480px at 92% 4%, var(--glow-2), transparent 60%),
+          radial-gradient(700px 500px at 50% 108%, var(--glow-3), transparent 62%);
+      }
+      img { max-width: 100%; }
+      a { color: inherit; }
+      .container {
+        width: min(1160px, 100% - 40px);
+        margin-inline: auto;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--header-bg);
+        backdrop-filter: saturate(160%) blur(14px);
+        -webkit-backdrop-filter: saturate(160%) blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+        padding: 10px 0;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        order: 1;
+        margin-right: auto;
+        min-width: 0;
+      }
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        box-shadow: var(--shadow-sm);
+        flex: 0 0 auto;
+      }
+      .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+      .brand-text strong { font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+      .brand-text small { font-size: 11px; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
+      .site-nav {
+        order: 3;
+        flex: 1 1 100%;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }
+      .site-nav::-webkit-scrollbar { display: none; }
+      .site-nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--muted);
+        padding: 7px 11px;
+        border-radius: 999px;
+        transition: background .15s, color .15s;
+      }
+      .site-nav a:hover, .site-nav a:focus-visible { color: var(--text); background: var(--accent-soft); }
+      .site-nav .nav-privacy { color: var(--accent); }
+      .controls { order: 2; display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+      .seg {
+        display: inline-flex;
+        align-items: center;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px;
+      }
+      .seg button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        padding: 5px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background .15s, color .15s;
+      }
+      .seg button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        transition: border-color .15s, transform .15s;
+      }
+      .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+      .icon-sun { display: none; }
+      :root[data-theme="dark"] .icon-sun { display: block; }
+      :root[data-theme="dark"] .icon-moon { display: none; }
+
+      @media (min-width: 1020px) {
+        .brand { margin-right: 0; }
+        .site-nav { order: 2; flex: 1 1 auto; justify-content: center; overflow: visible; flex-wrap: wrap; }
+        .controls { order: 3; margin-left: 6px; }
+      }
+      @media (max-width: 720px) {
+        html { scroll-padding-top: 16px; }
+        .site-header { position: static; }
+        .brand-logo { width: 34px; height: 34px; }
+        .brand-text strong { font-size: 14px; }
+        .site-nav { padding-top: 2px; }
+      }
+      @media (max-width: 430px) {
+        .brand-text small { display: none; }
+      }
+
+      /* Hero */
+      .hero { padding: clamp(44px, 7vw, 86px) 0 clamp(24px, 4vw, 40px); }
+      .hero-inner { max-width: 860px; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 18px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        box-shadow: var(--shadow-sm);
+      }
+      .eyebrow::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-soft);
+      }
+      .hero h1 {
+        margin: 0 0 18px;
+        font-size: clamp(2rem, 5.2vw, 3.5rem);
+        line-height: 1.14;
+        letter-spacing: -.03em;
+        font-weight: 800;
+        word-break: keep-all;
+      }
+      .hero .lead {
+        margin: 0 0 28px;
+        font-size: clamp(1rem, 1.6vw, 1.16rem);
+        color: var(--muted);
+        max-width: 720px;
+        word-break: keep-all;
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+      .stats {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        max-width: 760px;
+      }
+      .stats li {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow-sm);
+      }
+      .stats strong { display: block; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.15; letter-spacing: -.02em; }
+      .stats span { font-size: 12.5px; color: var(--muted); }
+      @media (max-width: 640px) {
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .eyebrow { font-size: 11px; letter-spacing: .08em; padding: 5px 12px; }
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        transition: transform .15s, border-color .15s, color .15s, background .15s, box-shadow .15s;
+      }
+      .btn:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow-sm); }
+      .btn.ext::after { content: "↗"; font-size: 12px; opacity: .65; }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .btn.primary:hover { color: var(--on-accent); filter: brightness(1.06); border-color: var(--accent); }
+      .hero-btn { padding: 12px 22px; font-size: 15px; }
+
+      /* Sections */
+      .section { padding: clamp(30px, 5vw, 56px) 0 8px; }
+      .section-head { max-width: 760px; margin-bottom: clamp(22px, 3.5vw, 34px); }
+      .section-eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .section-head h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.6rem, 3.4vw, 2.25rem);
+        line-height: 1.2;
+        letter-spacing: -.02em;
+        word-break: keep-all;
+      }
+      .section-head p { margin: 0; color: var(--muted); word-break: keep-all; }
+
+      /* Project cards */
+      .project-card {
+        --p-accent: var(--accent);
+        --p-soft: var(--accent-soft);
+        --p-on: #ffffff;
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        padding: clamp(20px, 3.4vw, 38px);
+        margin-bottom: clamp(22px, 3vw, 34px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .project-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--p-accent), transparent 85%);
+        opacity: .9;
+      }
+      .project-card.ed { --p-accent: #0d9488; --p-soft: rgba(13, 148, 136, .12); }
+      .project-card.gu { --p-accent: #ea580c; --p-soft: rgba(234, 88, 12, .12); }
+      .project-card.vb { --p-accent: #4f46e5; --p-soft: rgba(79, 70, 229, .12); }
+      .project-card.wf { --p-accent: #24292f; --p-soft: rgba(36, 41, 47, .10); }
+      :root[data-theme="dark"] .project-card.ed { --p-accent: #2dd4bf; --p-soft: rgba(45, 212, 191, .14); }
+      :root[data-theme="dark"] .project-card.gu { --p-accent: #fb923c; --p-soft: rgba(251, 146, 60, .14); }
+      :root[data-theme="dark"] .project-card.vb { --p-accent: #a5b4fc; --p-soft: rgba(165, 180, 252, .14); }
+      :root[data-theme="dark"] .project-card.wf { --p-accent: #d0d7de; --p-soft: rgba(208, 215, 222, .12); --p-on: #0a101e; }
+
+      .project-head { display: flex; align-items: flex-start; gap: 16px; }
+      .project-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        flex: 0 0 auto;
+        box-shadow: var(--shadow-sm);
+        background: var(--surface-2);
+        object-fit: cover;
+      }
+      .project-title-wrap { min-width: 0; flex: 1 1 auto; }
+      .project-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: .03em;
+        background: var(--p-soft);
+        color: var(--p-accent);
+        border: 1px solid transparent;
+      }
+      .badge.plain { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+      .project-head h3 {
+        margin: 0;
+        font-size: clamp(1.45rem, 3vw, 1.9rem);
+        line-height: 1.2;
+        letter-spacing: -.02em;
+        word-break: keep-all;
+      }
+      .project-tagline { margin: 4px 0 0; color: var(--muted); font-size: .98rem; word-break: keep-all; }
+      .project-desc { margin: 18px 0 0; color: var(--text); font-size: .97rem; line-height: 1.7; opacity: .92; word-break: keep-all; }
+
+      .features {
+        list-style: none;
+        margin: 22px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      .features li {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 13px 15px;
+        font-size: .88rem;
+        line-height: 1.55;
+      }
+      .features li strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: .93rem;
+        color: var(--text);
+      }
+      .features li strong::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: var(--p-accent);
+        vertical-align: middle;
+        transform: translateY(-1.5px);
+      }
+      .features li span { color: var(--muted); word-break: keep-all; }
+
+      .links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+      .project-card .btn:hover { border-color: var(--p-accent); color: var(--p-accent); }
+      .project-card .btn.primary { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-on); }
+      .project-card .btn.primary:hover { color: var(--p-on); filter: brightness(1.06); }
+
+      /* Galleries */
+      .gallery {
+        display: flex;
+        gap: 14px;
+        margin-top: 24px;
+        padding: 4px 2px 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
+      }
+      .gallery figure {
+        flex: 0 0 auto;
+        width: clamp(146px, 19vw, 190px);
+        margin: 0;
+        scroll-snap-align: start;
+      }
+      .gallery .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 945 / 2048;
+        object-fit: cover;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        box-shadow: var(--shadow-sm);
+      }
+      .gallery figcaption {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .gallery.square figure { width: clamp(170px, 24vw, 226px); }
+      .gallery.square .shot {
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .gallery-hint { margin: 0; font-size: 12px; color: var(--muted); opacity: .8; }
+
+      /* Archive */
+      .archive-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      @media (min-width: 900px) {
+        .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      .archive-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow-sm);
+      }
+      .archive-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+      .archive-head h3 { margin: 0; font-size: 1.18rem; letter-spacing: -.01em; }
+      .archive-card p { margin: 0 0 16px; color: var(--muted); font-size: .92rem; line-height: 1.65; word-break: keep-all; }
+      .archive-shots {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: auto;
+        margin-bottom: 14px;
+      }
+      .archive-shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .archive-shots img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+      }
+      .archive-card .links { margin-top: auto; }
+      .archive-card .btn { padding: 8px 14px; font-size: 13px; }
+      .archive-note {
+        margin: 22px 0 0;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 1px dashed var(--border-strong);
+        color: var(--muted);
+        font-size: .9rem;
+        word-break: keep-all;
+      }
+
+      /* Footer */
+      .site-footer {
+        margin-top: clamp(40px, 6vw, 72px);
+        padding: 30px 0 40px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: .88rem;
+      }
+      .footer-inner { display: flex; flex-direction: column; gap: 8px; }
+      .footer-inner p { margin: 0; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; }
+      .footer-links a { color: var(--text); text-decoration: none; font-weight: 600; }
+      .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+      .copyright { opacity: .75; }
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 8px;
+        background: var(--accent);
+        color: var(--on-accent);
+        padding: 8px 14px;
+        border-radius: 8px;
+        z-index: 100;
+      }
+      .skip-link:focus { left: 12px; }
+    </style>
   </head>
-  <body>
-    <div class="wrapper">
-      <div class="profile">
-        <section class="profile-masthead" id="masthead">
-          <header class="profile-logo">
-            <div class="profile-logo-image">
-              <img alt="" src="images/aaf_dev.png" />
-            </div>
-            <div class="profile-name">
-              <h1></h1>
-            </div>
-          </header>
-          <aside class="profile-summary">
-            <div class="summary-location summary-module">
-              <a href="policy/privacy-easydiary">Privacy Policy (Easy Diary)</a>
-            </div>
-          </aside>
-        </section>
+  <body id="top">
+    <a class="skip-link" href="#current">2026 ~ 현재</a>
 
-        <section class="profile-content" id="content">
-          <!-- TODO header? -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <img class="brand-logo" src="images/aaf_dev.png" alt="Awesome Application Factory" width="38" height="38">
+          <span class="brand-text">
+            <strong>Awesome Application Factory</strong>
+            <small data-i18n="brand.tag">오픈소스 앱 스튜디오</small>
+          </span>
+        </a>
 
-          <div class="profile-description">
-            <p>Awesome Application Factory</p>
+        <nav class="site-nav" aria-label="Main navigation" data-i18n-aria="nav.aria">
+          <a href="#current" data-i18n="nav.current">2026 ~ 현재</a>
+          <a href="#archive" data-i18n="nav.archive">~ 2025 아카이브</a>
+          <a class="nav-privacy" href="policy/privacy-easydiary" data-i18n="nav.privacy">Privacy Policy (Easy Diary)</a>
+          <a href="https://github.com/AAFactory" target="_blank" rel="noopener noreferrer">AAFactory ↗</a>
+          <a href="https://github.com/hanjoongcho" target="_blank" rel="noopener noreferrer">hanjoongcho ↗</a>
+        </nav>
+
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+            <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
           </div>
+          <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle light/dark theme" data-i18n-aria="theme.toggle" title="Light / Dark">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
 
-          <article class="profile-menu" id="menu">
-            <nav class="menu-navigation">
-              <ul class="menu-navigation-list">
-                <li class="menu-navigation-list-item"><a href="#easydiary">Easy Diary</a></li>
-                <li class="menu-navigation-list-item"><a href="#easyphotomap">Easy Photo Map</a></li>
-                <li class="menu-navigation-list-item"><a href="#easypassword">Easy Password</a></li>
-                <li class="menu-navigation-list-item"><a href="#rememberminiman">Remember Miniman</a></li>
-                <li class="menu-navigation-list-item"><a href="#awesomemanager">Awesome Manager</a></li>
-              </ul>
-            </nav>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Awesome Application Factory · Open Source</p>
+        <h1 data-i18n="hero.title">매일 쓰는 앱, 직접 만들고 오픈소스로 공개합니다</h1>
+        <p class="lead" data-i18n="hero.lead">광고도, 계정도, 서버도 없이 기기 안에서 동작하는 안드로이드 앱과 워치페이스를 만듭니다. 2026년 현재의 네 프로젝트와 2025년까지의 아카이브를 한곳에 모았습니다.</p>
+        <div class="hero-actions">
+          <a class="btn primary hero-btn" href="#current" data-i18n="hero.cta1">2026 프로젝트 보기</a>
+          <a class="btn hero-btn ext" href="https://github.com/hanjoongcho" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta2">GitHub 둘러보기</a>
+        </div>
+        <ul class="stats">
+          <li><strong>4</strong><span data-i18n="stats.1">현재 프로젝트</span></li>
+          <li><strong>4</strong><span data-i18n="stats.2">아카이브 앱</span></li>
+          <li><strong>2017</strong><span data-i18n="stats.3">시작 연도</span></li>
+          <li><strong>0</strong><span data-i18n="stats.4">광고 · 계정 없음</span></li>
+        </ul>
+      </div>
+    </section>
 
-            <div id="easydiary" class="menu-category">
-              <h3 class="menu-category-name">Easy Diary</h3>
-              <ol class="menu-category-list has-images">
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">이지 다이어리</h4>
-                  <span class="menu-item-price"><a href="https://github.com/hanjoongcho/aaf-easydiary" target="_blank">GitHub</a></span>
-                  <p class="menu-item-description">이지다이어리는 사용자 경험을 기반으로 설계된 다이어리 애플리케이션입니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easydiary01.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">타임라인</h4>
-                  <span class="menu-item-price">&nbsp;</span>
-                  <p class="menu-item-description">작성된 다이어리는 타임라인으로 열람 할 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easydiary03.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">다이어리 검색</h4>
-                  <span class="menu-item-price">&nbsp;</span>
-                  <p class="menu-item-description">강력한 검색기능으로 작성된 모든 일기를 편리하게 찾아볼 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easydiary02.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">설치하기</h4>
-                  <span class="menu-item-price"><a href="https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary" target="_blank">Google Play에서 설치</a></span>
-                  <p class="menu-item-description">모든기능을 광고없이 무료로 이용하실 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/googleplay.png" />
-                </div>
-              </li>
-             <!--
-              <ol class="menu-category-list">
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">retrofit</h4>
-                  <span class="menu-item-price"><a href="http://square.github.io/retrofit/" target="_blank">Website</a> &middot; <a href="https://github.com/square/retrofit" target="_blank">GitHub</a></span>
-                  <p class="menu-item-description">Type-safe HTTP client for Android and Java by Square, Inc.</p>
-                </div>
-              </li>
-              </ol>
-              -->
+    <main class="container">
+      <section class="section" id="current" aria-labelledby="current-title">
+        <header class="section-head">
+          <p class="section-eyebrow" data-i18n="current.eyebrow">2026 ~ Present</p>
+          <h2 id="current-title" data-i18n="current.title">2026 ~ 현재 프로젝트</h2>
+          <p data-i18n="current.lead">지금 활발히 개발 중인 최신 앱 네 가지입니다. 모두 광고와 인앱 결제 없이 GPL-3.0으로 공개됩니다.</p>
+        </header>
+
+        <!-- Easy Diary -->
+        <article class="project-card ed" id="easydiary">
+          <div class="project-head">
+            <img class="project-icon" src="repo_images/2026/easydiary/icon.png" alt="Easy Diary 앱 아이콘" data-i18n-alt="ed.iconAlt" width="64" height="64">
+            <div class="project-title-wrap">
+              <div class="project-meta">
+                <span class="badge" data-i18n="ed.badge">2017 ~ 현재</span>
+                <span class="badge plain">v1.4.361.202612180</span>
+                <span class="badge plain">Android · Kotlin</span>
+              </div>
+              <h3>Easy Diary</h3>
+              <p class="project-tagline" data-i18n="ed.tagline">최고의 사용자 경험을 위해 설계된 다이어리 앱 — 광고 없이, 모든 기록은 기기에만.</p>
             </div>
-            
-            <div id="easyphotomap" class="menu-category">
-              <h3 class="menu-category-name">Easy Photo Map</h3>
-              <ol class="menu-category-list has-images">
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">이지 포토맵</h4>
-                  <span class="menu-item-price"><a href="https://github.com/hanjoongcho/aaf-easyphotomap" target="_blank">GitHub</a></span>
-                  <p class="menu-item-description">이지 포토맵은 사진에 포함된 위치정보를 이용하여 사진이 촬영된 위치를 지도 위에 표시해주는 포토맵 애플리케이션입니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easyphotomap01.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">플로팅 메뉴</h4>
-                  <span class="menu-item-price">&nbsp;</span>
-                  <p class="menu-item-description">주요기능이 플로팅메뉴로 제공되어 지도위에서 간편하게 기능을 이용할 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easyphotomap02.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">포토맵 열람</h4>
-                  <span class="menu-item-price">&nbsp;</span>
-                  <p class="menu-item-description">추천 키워드를 이용하여 선택된 키워드와 일치하는 사진을 지도위에서 열람할 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easyphotomap03.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">다운로드</h4>
-                  <span class="menu-item-price"><a href="https://github.com/hanjoongcho/aaf-easyphotomap/releases/tag/v1.1.68" target="_blank">GitHub에서 다운받아 설치</a></span>
-                  <p class="menu-item-description">모든기능을 광고없이 무료로 이용하실 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/googleplay.png" />
-                </div>
-              </li>
+          </div>
+          <p class="project-desc" data-i18n="ed.desc">2017년부터 혼자 개발·운영해 온 안드로이드 일기 앱입니다. Compose 대시보드, 히트맵이 딸린 라이팅 스트릭, 움직이는 GIF까지 지원하는 커스텀 심벌, 비밀번호를 건 AES-256 암호화 백업, 192가지 컬러 테마, Markdown 작성, 엽서 보내기까지 한 앱에 담았습니다.</p>
+          <ul class="features">
+            <li><strong data-i18n="ed.f1t">Compose 대시보드 · 라이팅 스트릭</strong><span data-i18n="ed.f1d">전체·30일·7일 심벌/태그 순위, 히트맵 연속 기록, 일기 트리, D-Day, '과거의 오늘'.</span></li>
+            <li><strong data-i18n="ed.f2t">커스텀 심벌 — 움직이는 GIF까지</strong><span data-i18n="ed.f2d">9개 계열 약 300종 기본 심벌에 직접 찍은 사진·아이콘을 더하고, 애니메이션 GIF도 그대로 표시합니다.</span></li>
+            <li><strong data-i18n="ed.f3t">AES-256 암호화 백업</strong><span data-i18n="ed.f3d">DB·태그·심벌·사진을 앱 내부·고른 폴더·Google Drive(Play 빌드)로. 비밀번호를 건 ZIP 암호화를 지원합니다.</span></li>
+            <li><strong data-i18n="ed.f4t">Markdown &amp; 태그 칩</strong><span data-i18n="ed.f4d">Markdown으로 쓰고 미리보기로 확인, 여러 태그로 거르고 검색어는 강조해서 보여 줍니다.</span></li>
+            <li><strong data-i18n="ed.f5t">192가지 테마 &amp; 커스텀 색</strong><span data-i18n="ed.f5d">컬러피커로 글자·배경색을 직접 고르고, 직접 넣은 TTF 폰트도 사용할 수 있습니다.</span></li>
+            <li><strong data-i18n="ed.f6t">12개 언어 · 완전한 오프라인</strong><span data-i18n="ed.f6d">기본 영어를 포함해 13개 strings.xml 로케일. 계정도 네트워크도 없이 기기에만 저장합니다.</span></li>
+          </ul>
+          <div class="links">
+            <a class="btn primary ext" href="https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <a class="btn ext" href="https://f-droid.org/en/packages/me.blog.korn123.easydiary" target="_blank" rel="noopener noreferrer">F-Droid</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easydiary" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easydiary/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easydiary/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          </div>
+          <div class="gallery" aria-label="Easy Diary screenshots">
+            <figure>
+              <img class="shot" src="repo_images/2026/easydiary/01-home.jpg" width="600" height="1300" alt="Easy Diary 홈 · 일기 목록" data-i18n-alt="ed.shot1">
+              <figcaption data-i18n="ed.shot1">홈 · 일기 목록</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/easydiary/02-dashboard.jpg" width="600" height="1300" alt="Easy Diary 대시보드 · 통계" data-i18n-alt="ed.shot2">
+              <figcaption data-i18n="ed.shot2">대시보드 · 통계</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/easydiary/03-markdown.jpg" width="600" height="1300" alt="Easy Diary Markdown 미리보기와 태그" data-i18n-alt="ed.shot3">
+              <figcaption data-i18n="ed.shot3">Markdown 미리보기 &amp; 태그</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/easydiary/04-themes.jpg" width="600" height="1300" alt="Easy Diary 커스텀 테마 색 설정" data-i18n-alt="ed.shot4">
+              <figcaption data-i18n="ed.shot4">커스텀 테마 색 설정</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/easydiary/05-symbols.jpg" width="600" height="1300" alt="Easy Diary 커스텀 심벌 선택기" data-i18n-alt="ed.shot5">
+              <figcaption data-i18n="ed.shot5">커스텀 심벌 선택기</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/easydiary/06-photos.jpg" width="600" height="1300" alt="Easy Diary 사진 첨부" data-i18n-alt="ed.shot6">
+              <figcaption data-i18n="ed.shot6">사진 첨부</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/easydiary/07-postcard.jpg" width="600" height="1300" alt="Easy Diary 다이어리 엽서" data-i18n-alt="ed.shot7">
+              <figcaption data-i18n="ed.shot7">다이어리 엽서</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Gugudan -->
+        <article class="project-card gu" id="gugudan">
+          <div class="project-head">
+            <img class="project-icon" src="repo_images/2026/gugudan/icon.svg" alt="Gugudan 앱 아이콘" data-i18n-alt="gu.iconAlt" width="64" height="64">
+            <div class="project-title-wrap">
+              <div class="project-meta">
+                <span class="badge" data-i18n="gu.badge">2026 · Jetpack Compose</span>
+                <span class="badge plain">v0.9.0</span>
+                <span class="badge plain">GPL-3.0</span>
+              </div>
+              <h3>Gugudan</h3>
+              <p class="project-tagline" data-i18n="gu.tagline">2~9단, 도전하면 10~19단까지 — 세 가지 모드와 기기 안 명예의 전당을 갖춘 구구단 게임.</p>
             </div>
-            
-            <div id="easypassword" class="menu-category">
-              <h3 class="menu-category-name">Easy Password</h3>
-              <ol class="menu-category-list has-images">
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">이지 패스워드</h4>
-                  <span class="menu-item-price"><a href="https://github.com/hanjoongcho/aaf-easypassword" target="_blank">GitHub</a></span>
-                  <p class="menu-item-description">이지 패스워드는 여러개의 계정과 패스워드를 하나의 잠금패턴을 이용하여 관리하는 패스워드 관리용 애플리케이션입니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easypassword01.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">잠금패턴</h4>
-                  <span class="menu-item-price">&nbsp;</span>
-                  <p class="menu-item-description">하나의 잠금패턴을 설정하여 애플리케이션을 잠그거나 해제하고 여러개의 계정 및 패스워드 정보를 AES(Advanced Encryption Standard)방식으로 암호화합니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easypassword02.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">패스워드관리</h4>
-                  <span class="menu-item-price">&nbsp;</span>
-                  <p class="menu-item-description">웹사이트, 신용카드, 도어락등의 패스워드를 관리합니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/easypassword03.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">다운로드</h4>
-                  <span class="menu-item-price"><a href="https://github.com/hanjoongcho/aaf-easypassword/releases/tag/v1.0.8" target="_blank">GitHub에서 다운받아 설치</a></span>
-                  <p class="menu-item-description">모든기능을 광고없이 무료로 이용하실 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/googleplay.png" />
-                </div>
-              </li>
+          </div>
+          <p class="project-desc" data-i18n="gu.desc">Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 구구단 학습 게임입니다. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드, 4지선다와 직접 입력, 오답 노트, 단별 정복 별점, 60초 타임어택·10문제 최단시간 명예의 전당 Top 10까지 모두 기기 안에서 동작합니다.</p>
+          <ul class="features">
+            <li><strong data-i18n="gu.f1t">3가지 게임 모드</strong><span data-i18n="gu.f1d">단별 연습(10문제), 랜덤 퀴즈(10문제), 60초 타임어택. 범위는 2~9단 또는 확장 10~19단.</span></li>
+            <li><strong data-i18n="gu.f2t">4지선다 · 직접 입력</strong><span data-i18n="gu.f2d">헷갈리기 쉬운 보기 4개 또는 0~9 숫자 키패드. 19×19=361까지 세 자리 입력을 받습니다.</span></li>
+            <li><strong data-i18n="gu.f3t">오답 노트 · 집중 연습</strong><span data-i18n="gu.f3d">틀린 문제를 Room DB에 영구 저장하고, 최대 10문제를 모아 다시 풀어 봅니다.</span></li>
+            <li><strong data-i18n="gu.f4t">단별 정복 별점</strong><span data-i18n="gu.f4d">정확도에 따라 ★★★ — 2~9단 24개 별을 모으고 진행률을 홈에서 봅니다.</span></li>
+            <li><strong data-i18n="gu.f5t">명예의 전당 · 최단시간 랭킹</strong><span data-i18n="gu.f5d">범위·입력 방식 4개 조합별 Top 10, 그리고 10문제를 모두 맞혔을 때만 오르는 최단시간 Top 10.</span></li>
+            <li><strong data-i18n="gu.f6t">소리·진동 피드백 · 한/영</strong><span data-i18n="gu.f6d">합성 효과음과 진동을 각각 끄고 켤 수 있고, 화면 문구는 기기 언어에 따라 한국어·영어로 바뀝니다.</span></li>
+          </ul>
+          <div class="links">
+            <a class="btn primary ext" href="https://github.com/hanjoongcho/gugudan/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/gugudan" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/gugudan/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+          </div>
+          <div class="gallery" aria-label="Gugudan screenshots">
+            <figure>
+              <img class="shot" src="repo_images/2026/gugudan/01-home.jpg" data-src-ko="repo_images/2026/gugudan/01-home.jpg" data-src-en="repo_images/2026/gugudan/en/01-home.jpg" width="600" height="1300" alt="구구단 게임 홈 · 모드 선택" data-i18n-alt="gu.shot1">
+              <figcaption data-i18n="gu.shot1">홈 · 모드 선택</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/gugudan/02-wrong-notes.jpg" data-src-ko="repo_images/2026/gugudan/02-wrong-notes.jpg" data-src-en="repo_images/2026/gugudan/en/02-wrong-notes.jpg" width="600" height="1300" alt="구구단 게임 오답 노트" data-i18n-alt="gu.shot2">
+              <figcaption data-i18n="gu.shot2">오답 노트</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/gugudan/03-play.jpg" data-src-ko="repo_images/2026/gugudan/03-play.jpg" data-src-en="repo_images/2026/gugudan/en/03-play.jpg" width="600" height="1300" alt="구구단 게임 플레이 · 직접 입력" data-i18n-alt="gu.shot3">
+              <figcaption data-i18n="gu.shot3">플레이 · 직접 입력</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/gugudan/04-result.jpg" data-src-ko="repo_images/2026/gugudan/04-result.jpg" data-src-en="repo_images/2026/gugudan/en/04-result.jpg" width="600" height="1300" alt="구구단 게임 결과 · 단별 정복" data-i18n-alt="gu.shot4">
+              <figcaption data-i18n="gu.shot4">결과 · 단별 정복</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/gugudan/05-hall-of-fame.jpg" data-src-ko="repo_images/2026/gugudan/05-hall-of-fame.jpg" data-src-en="repo_images/2026/gugudan/en/05-hall-of-fame.jpg" width="600" height="1300" alt="구구단 게임 명예의 전당" data-i18n-alt="gu.shot5">
+              <figcaption data-i18n="gu.shot5">명예의 전당</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Vocabook -->
+        <article class="project-card vb" id="vocabook">
+          <div class="project-head">
+            <img class="project-icon" src="repo_images/2026/vocabook/icon.png" alt="Vocabook 앱 아이콘" data-i18n-alt="vb.iconAlt" width="64" height="64">
+            <div class="project-title-wrap">
+              <div class="project-meta">
+                <span class="badge" data-i18n="vb.badge">2026 · Jetpack Compose</span>
+                <span class="badge plain">v0.7.0</span>
+                <span class="badge plain">GPL-3.0</span>
+              </div>
+              <h3>Vocabook</h3>
+              <p class="project-tagline" data-i18n="vb.tagline">직접 만드는 영어 단어장 — 플래시카드, 발음, 퀴즈, 복습 주기까지.</p>
             </div>
-            
-            <div id="rememberminiman" class="menu-category">
-              <h3 class="menu-category-name">Remember Miniman</h3>
-              <ol class="menu-category-list has-images">
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">리멤버 미니맨</h4>
-                  <span class="menu-item-price"><a href="https://github.com/hanjoongcho/remember-miniman" target="_blank">GitHub</a></span>
-                  <p class="menu-item-description">리멤버 미니맨은 귀여운 캐릭터를 이용하는 메모리게임입니다. </p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/rememberminiman01.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">다운로드</h4>
-                  <span class="menu-item-price"><a href="https://github.com/hanjoongcho/remember-miniman/releases/tag/v0.3.0" target="_blank">GitHub에서 다운받아 설치</a></span>
-                  <p class="menu-item-description">모든기능을 광고없이 무료로 이용하실 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/googleplay.png" />
-                </div>
-              </li>
+          </div>
+          <p class="project-desc" data-i18n="vb.desc">Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 영단어 암기 앱입니다. 단어를 직접 넣거나 CSV·클립보드 JSON으로 한꺼번에 가져와 단어장별로 모으고, 3D 플래시카드·TTS 발음·4지선다/스펠링 퀴즈·오답 노트·SRS 오늘의 복습·학습 통계 대시보드·학습자 프로필까지 모두 기기 안에서 동작합니다. 첫 실행 시 초등 저학년 기초 단어 100개가 주제별 4권으로 준비됩니다.</p>
+          <ul class="features">
+            <li><strong data-i18n="vb.f1t">단어장 &amp; CSV · JSON 가져오기</strong><span data-i18n="vb.f1d">단어장별 관리, CSV 가져오기·내보내기, 채팅·번역 앱의 JSON을 복사해 단어 추가 팝업에 채우기.</span></li>
+            <li><strong data-i18n="vb.f2t">플래시카드 &amp; 발음</strong><span data-i18n="vb.f2d">카드를 탭하면 앞뒤가 3D로 뒤집히고, 안드로이드 TTS로 영어 발음을 들려줍니다.</span></li>
+            <li><strong data-i18n="vb.f3t">4지선다 · 스펠링 퀴즈</strong><span data-i18n="vb.f3d">뜻 4개 보기 또는 뜻·예문을 보고 철자 입력. 힌트를 쓰면 점수에 들어가지 않습니다.</span></li>
+            <li><strong data-i18n="vb.f4t">오답 노트 · 집중 복습</strong><span data-i18n="vb.f4d">틀린 단어와 '다시 볼래요' 단어를 모아 최대 10문제 집중 복습으로 다시 풉니다.</span></li>
+            <li><strong data-i18n="vb.f5t">복습 주기(SRS) · 오늘의 복습</strong><span data-i18n="vb.f5d">1→3→7→14→30→60일 단계로 간격이 늘고, 자정 기준으로 오늘 복습할 단어를 홈에 알려 줍니다.</span></li>
+            <li><strong data-i18n="vb.f6t">학습 통계 &amp; 학습자 프로필</strong><span data-i18n="vb.f6d">최근 7·30일 막대그래프, 정답률, 연속 학습일, 암기율. 사진과 이름을 등록하면 앱이 그 이름으로 말을 겁니다.</span></li>
+          </ul>
+          <div class="links">
+            <a class="btn primary ext" href="https://github.com/hanjoongcho/vocabook/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/vocabook" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/vocabook/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+          </div>
+          <div class="gallery" aria-label="Vocabook screenshots">
+            <figure>
+              <img class="shot" src="repo_images/2026/vocabook/01-home-top.jpg" data-src-ko="repo_images/2026/vocabook/01-home-top.jpg" data-src-en="repo_images/2026/vocabook/en/01-home-top.jpg" width="600" height="1300" alt="보카북 홈 · 학습 현황" data-i18n-alt="vb.shot1">
+              <figcaption data-i18n="vb.shot1">홈 · 학습 현황</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/vocabook/02-home-decks.jpg" data-src-ko="repo_images/2026/vocabook/02-home-decks.jpg" data-src-en="repo_images/2026/vocabook/en/02-home-decks.jpg" width="600" height="1300" alt="보카북 홈 · 단어장" data-i18n-alt="vb.shot2">
+              <figcaption data-i18n="vb.shot2">홈 · 단어장</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/vocabook/03-deck-detail.jpg" data-src-ko="repo_images/2026/vocabook/03-deck-detail.jpg" data-src-en="repo_images/2026/vocabook/en/03-deck-detail.jpg" width="600" height="1300" alt="보카북 단어장 상세" data-i18n-alt="vb.shot3">
+              <figcaption data-i18n="vb.shot3">단어장 상세</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/vocabook/04-flashcard-front.jpg" data-src-ko="repo_images/2026/vocabook/04-flashcard-front.jpg" data-src-en="repo_images/2026/vocabook/en/04-flashcard-front.jpg" width="600" height="1300" alt="보카북 플래시카드 앞면" data-i18n-alt="vb.shot4">
+              <figcaption data-i18n="vb.shot4">플래시카드 앞면</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/vocabook/05-flashcard-back.jpg" data-src-ko="repo_images/2026/vocabook/05-flashcard-back.jpg" data-src-en="repo_images/2026/vocabook/en/05-flashcard-back.jpg" width="600" height="1300" alt="보카북 플래시카드 뒷면" data-i18n-alt="vb.shot5">
+              <figcaption data-i18n="vb.shot5">플래시카드 뒷면</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Watchface Octocat -->
+        <article class="project-card wf" id="watchface">
+          <div class="project-head">
+            <img class="project-icon" src="repo_images/2026/watchface/icon.png" alt="Watchface Octocat 아이콘" data-i18n-alt="wf.iconAlt" width="64" height="64">
+            <div class="project-title-wrap">
+              <div class="project-meta">
+                <span class="badge" data-i18n="wf.badge">Galaxy Watch 7 · Wear OS 5+</span>
+                <span class="badge plain">v0.2.12</span>
+                <span class="badge plain">WFF v2</span>
+              </div>
+              <h3>Watchface Octocat</h3>
+              <p class="project-tagline" data-i18n="wf.tagline">갤럭시 워치7을 위한 옥토캣 워치페이스 — 하나의 APK에 세 가지 스타일.</p>
             </div>
-            
-            <div id="awesomemanager" class="menu-category">
-              <h3 class="menu-category-name">Awesome Manager</h3>
-              <ol class="menu-category-list has-images">
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">어썸 매니저</h4>
-                  <span class="menu-item-price">&nbsp;</span>
-                  <p class="menu-item-description">어썸 매니저는 유소년 스포츠 클럽 관리용 프로그램으로 사용자 유형에 따라 특화된 기능을 제공 합니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/awesomemanager01.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">사용자 유형별 로그인</h4>
-                  <span class="menu-item-price">&nbsp;</span>
-                  <p class="menu-item-description">현재 버전은 ‘스포츠클럽 코치(교사)’용 기능만을 제공하며 추 후 ‘학부모’ 및 ‘팀원’을 위한 특화기능을 제공할 예정입니다. V1.1 버전에서 제공하는 기본기능은 수업장소 관리, 팀 관리, 팀원 관리, 출결 관리(출석 관리)이며, 별도의 가입절차 없이 애플리케이션 다운로드 후 바로 이용 가능합니다. </p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/awesomemanager02.png" />
-                </div>
-              </li>
-              <li class="menu-item">
-                <div class="menu-item-info">
-                  <h4 class="menu-item-name">다운로드</h4>
-                  <span class="menu-item-price"><a href="https://github.com/hanjoongcho/aaf-awesomemanager/releases/tag/v1.1.9" target="_blank">GitHub에서 다운받아 설치</a></span>
-                  <p class="menu-item-description">모든기능을 광고없이 무료로 이용하실 수 있습니다.</p>
-                </div>
-                <div class="menu-item-image has-meta-content">
-                  <img src="repo_images/googleplay.png" />
-                </div>
-              </li>
+          </div>
+          <p class="project-desc" data-i18n="wf.desc">Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 이미지·아이콘·폰트만 담겨 워치가 직접 그리고, 날짜·시계·날씨·배터리·걸음·심박·안 읽은 알림을 표시합니다. 워치의 꾸미기(Customize)에서 세 스타일을 고릅니다.</p>
+          <ul class="features">
+            <li><strong data-i18n="wf.f1t">3가지 스타일</strong><span data-i18n="wf.f1d">Octocat Dark(순수 검정 OLED + 반전 마크), GitHub Dev(3D 코딩 옥토캣 + 잔디 그래프), GitHub Dev Mono(무채색).</span></li>
+            <li><strong data-i18n="wf.f2t">실시간 지표</strong><span data-i18n="wf.f2d">날짜, 시계, 날씨(오늘 최고/최저), 3단계 배터리 게이지(20% 경고), 천 단위 걸음 수, 심박수, 안 읽은 알림 수.</span></li>
+            <li><strong data-i18n="wf.f3t">AOD · 순수 WFF v2</strong><span data-i18n="wf.f3d">minSdk 34(Wear OS 5+). AOD에서는 흐린 시계와 날짜만 남기고 코드는 전혀 실행하지 않습니다.</span></li>
+            <li><strong data-i18n="wf.f4t">450×450 원형 · 모션</strong><span data-i18n="wf.f4d">원형 베젤에 꽉 차게 배치하고, 코파일럿 알림 말풍선과 맥박 아이콘 모션을 넣었습니다.</span></li>
+            <li><strong data-i18n="wf.f5t">서명 APK 자동 릴리스</strong><span data-i18n="wf.f5d">v0.2.5 첫 공식 릴리스 이후 태그를 푸시하면 GitHub Actions가 테스트·서명 APK를 만들어 Releases에 올립니다. 최신은 v0.2.12.</span></li>
+          </ul>
+          <div class="links">
+            <a class="btn primary ext" href="https://github.com/hanjoongcho/watchface-octocat/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/watchface-octocat" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/watchface-octocat/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+          </div>
+          <div class="gallery square" aria-label="Watchface Octocat styles">
+            <figure>
+              <img class="shot" src="repo_images/2026/watchface/preview.png" width="540" height="540" alt="Octocat Dark 스타일" data-i18n-alt="wf.shot1">
+              <figcaption data-i18n="wf.shot1">Octocat Dark</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/watchface/preview-dev.png" width="540" height="540" alt="GitHub Dev 스타일" data-i18n-alt="wf.shot2">
+              <figcaption data-i18n="wf.shot2">GitHub Dev</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/watchface/preview-dev-mono.png" width="540" height="540" alt="GitHub Dev Mono 스타일" data-i18n-alt="wf.shot3">
+              <figcaption data-i18n="wf.shot3">GitHub Dev Mono</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="archive" aria-labelledby="archive-title">
+        <header class="section-head">
+          <p class="section-eyebrow" data-i18n="archive.eyebrow">~ 2025 Archive</p>
+          <h2 id="archive-title" data-i18n="archive.title">~ 2025 아카이브</h2>
+          <p data-i18n="archive.lead">2025년까지 만들어 온 네 가지 앱입니다. 지금도 GitHub Releases에서 무료로 내려받을 수 있습니다.</p>
+        </header>
+
+        <div class="archive-grid">
+          <article class="archive-card" id="easyphotomap">
+            <div class="archive-head">
+              <h3>Easy Photo Map</h3>
+              <span class="badge plain">~ 2025</span>
             </div>
-            
+            <p data-i18n="ap.desc">사진에 담긴 위치정보(EXIF)로 촬영지를 지도 위에 표시하는 포토맵 앱입니다. 플로팅 메뉴로 주요 기능을 열고, 추천 키워드로 사진을 지도에서 골라 봅니다.</p>
+            <div class="archive-shots">
+              <img src="repo_images/easyphotomap01.png" width="276" height="276" alt="Easy Photo Map 앱 화면" data-i18n-alt="ap.alt">
+              <img src="repo_images/easyphotomap02.png" width="276" height="276" alt="Easy Photo Map 플로팅 메뉴" data-i18n-alt="ap.alt2">
+              <img src="repo_images/easyphotomap03.png" width="276" height="276" alt="Easy Photo Map 포토맵 열람" data-i18n-alt="ap.alt3">
+            </div>
+            <div class="links">
+              <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easyphotomap" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easyphotomap/releases/tag/v1.1.68" target="_blank" rel="noopener noreferrer">Releases</a>
+            </div>
           </article>
 
-          
-        </section>
-      </div>
-    </div>
+          <article class="archive-card" id="easypassword">
+            <div class="archive-head">
+              <h3>Easy Password</h3>
+              <span class="badge plain">~ 2025</span>
+            </div>
+            <p data-i18n="appw.desc">여러 계정과 패스워드를 하나의 잠금 패턴으로 관리하는 패스워드 관리 앱입니다. 웹사이트·신용카드·도어락 비밀번호를 AES로 암호화해 보관합니다.</p>
+            <div class="archive-shots">
+              <img src="repo_images/easypassword01.png" width="276" height="276" alt="Easy Password 앱 화면" data-i18n-alt="appw.alt">
+              <img src="repo_images/easypassword02.png" width="276" height="276" alt="Easy Password 잠금 패턴" data-i18n-alt="appw.alt2">
+              <img src="repo_images/easypassword03.png" width="276" height="276" alt="Easy Password 패스워드 관리" data-i18n-alt="appw.alt3">
+            </div>
+            <div class="links">
+              <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easypassword" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easypassword/releases/tag/v1.0.8" target="_blank" rel="noopener noreferrer">Releases</a>
+            </div>
+          </article>
 
-    <footer class="footer">
-      <nav class="footer-navigation">
+          <article class="archive-card" id="rememberminiman">
+            <div class="archive-head">
+              <h3>Remember Miniman</h3>
+              <span class="badge plain">~ 2025</span>
+            </div>
+            <p data-i18n="rm.desc">귀여운 캐릭터를 짝 맞추는 기억력 보드게임입니다.</p>
+            <div class="archive-shots two">
+              <img src="repo_images/rememberminiman01.png" width="276" height="276" alt="Remember Miniman 앱 화면" data-i18n-alt="rm.alt">
+              <img src="repo_images/googleplay.png" width="276" height="276" alt="Google Play 다운로드" data-i18n-alt="rm.alt2">
+            </div>
+            <div class="links">
+              <a class="btn ext" href="https://github.com/hanjoongcho/remember-miniman" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn ext" href="https://github.com/hanjoongcho/remember-miniman/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Releases</a>
+            </div>
+          </article>
+
+          <article class="archive-card" id="awesomemanager">
+            <div class="archive-head">
+              <h3>Awesome Manager</h3>
+              <span class="badge plain">~ 2025</span>
+            </div>
+            <p data-i18n="am.desc">유소년 스포츠 클럽 관리 프로그램입니다. V1.1은 스포츠클럽 코치(교사)용으로 수업장소·팀·팀원·출결 관리를 제공하며, 가입 없이 바로 사용합니다.</p>
+            <div class="archive-shots two">
+              <img src="repo_images/awesomemanager01.png" width="276" height="276" alt="Awesome Manager 앱 화면" data-i18n-alt="am.alt">
+              <img src="repo_images/awesomemanager02.png" width="276" height="276" alt="Awesome Manager 사용자 유형별 로그인" data-i18n-alt="am.alt2">
+            </div>
+            <div class="links">
+              <a class="btn ext" href="https://github.com/hanjoongcho/aaf-awesomanager/releases/tag/v1.1.9" target="_blank" rel="noopener noreferrer">Releases</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="archive-note" data-i18n="archive.note">Easy Diary는 2017년에 시작해 2026년 현재까지 이어지는 프로젝트라 위의 2026 ~ 현재 섹션에 소개했습니다.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p data-i18n="footer.lead">Awesome Application Factory — 광고와 계정 없는 오픈소스 앱.</p>
+        <p class="footer-links">
+          <a href="policy/privacy-easydiary" data-i18n="nav.privacy">Privacy Policy (Easy Diary)</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/AAFactory" target="_blank" rel="noopener noreferrer">github.com/AAFactory</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/hanjoongcho" target="_blank" rel="noopener noreferrer">github.com/hanjoongcho</a>
+        </p>
         <p class="copyright">This is a fork of square.github.io.</p>
-      </nav>
+      </div>
     </footer>
-    
+
+    <script>
+      (function () {
+        var I18N = {
+          ko: {
+            'brand.tag': '오픈소스 앱 스튜디오',
+            'nav.aria': '주요 메뉴',
+            'nav.current': '2026 ~ 현재',
+            'nav.archive': '~ 2025 아카이브',
+            'nav.privacy': 'Privacy Policy (Easy Diary)',
+            'lang.label': '언어 선택',
+            'theme.toggle': '라이트/다크 모드 전환',
+            'hero.eyebrow': 'Awesome Application Factory · Open Source',
+            'hero.title': '매일 쓰는 앱, 직접 만들고 오픈소스로 공개합니다',
+            'hero.lead': '광고도, 계정도, 서버도 없이 기기 안에서 동작하는 안드로이드 앱과 워치페이스를 만듭니다. 2026년 현재의 네 프로젝트와 2025년까지의 아카이브를 한곳에 모았습니다.',
+            'hero.cta1': '2026 프로젝트 보기',
+            'hero.cta2': 'GitHub 둘러보기',
+            'stats.1': '현재 프로젝트',
+            'stats.2': '아카이브 앱',
+            'stats.3': '시작 연도',
+            'stats.4': '광고 · 계정 없음',
+            'current.eyebrow': '2026 ~ Present',
+            'current.title': '2026 ~ 현재 프로젝트',
+            'current.lead': '지금 활발히 개발 중인 최신 앱 네 가지입니다. 모두 광고와 인앱 결제 없이 GPL-3.0으로 공개됩니다.',
+            'ed.iconAlt': 'Easy Diary 앱 아이콘',
+            'ed.badge': '2017 ~ 현재',
+            'ed.tagline': '최고의 사용자 경험을 위해 설계된 다이어리 앱 — 광고 없이, 모든 기록은 기기에만.',
+            'ed.desc': '2017년부터 혼자 개발·운영해 온 안드로이드 일기 앱입니다. Compose 대시보드, 히트맵이 딸린 라이팅 스트릭, 움직이는 GIF까지 지원하는 커스텀 심벌, 비밀번호를 건 AES-256 암호화 백업, 192가지 컬러 테마, Markdown 작성, 엽서 보내기까지 한 앱에 담았습니다.',
+            'ed.f1t': 'Compose 대시보드 · 라이팅 스트릭',
+            'ed.f1d': "전체·30일·7일 심벌/태그 순위, 히트맵 연속 기록, 일기 트리, D-Day, '과거의 오늘'.",
+            'ed.f2t': '커스텀 심벌 — 움직이는 GIF까지',
+            'ed.f2d': '9개 계열 약 300종 기본 심벌에 직접 찍은 사진·아이콘을 더하고, 애니메이션 GIF도 그대로 표시합니다.',
+            'ed.f3t': 'AES-256 암호화 백업',
+            'ed.f3d': 'DB·태그·심벌·사진을 앱 내부·고른 폴더·Google Drive(Play 빌드)로. 비밀번호를 건 ZIP 암호화를 지원합니다.',
+            'ed.f4t': 'Markdown & 태그 칩',
+            'ed.f4d': 'Markdown으로 쓰고 미리보기로 확인, 여러 태그로 거르고 검색어는 강조해서 보여 줍니다.',
+            'ed.f5t': '192가지 테마 & 커스텀 색',
+            'ed.f5d': '컬러피커로 글자·배경색을 직접 고르고, 직접 넣은 TTF 폰트도 사용할 수 있습니다.',
+            'ed.f6t': '12개 언어 · 완전한 오프라인',
+            'ed.f6d': '기본 영어를 포함해 13개 strings.xml 로케일. 계정도 네트워크도 없이 기기에만 저장합니다.',
+            'ed.shot1': '홈 · 일기 목록',
+            'ed.shot2': '대시보드 · 통계',
+            'ed.shot3': 'Markdown 미리보기 & 태그',
+            'ed.shot4': '커스텀 테마 색 설정',
+            'ed.shot5': '커스텀 심벌 선택기',
+            'ed.shot6': '사진 첨부',
+            'ed.shot7': '다이어리 엽서',
+            'gu.iconAlt': 'Gugudan 앱 아이콘',
+            'gu.badge': '2026 · Jetpack Compose',
+            'gu.tagline': '2~9단, 도전하면 10~19단까지 — 세 가지 모드와 기기 안 명예의 전당을 갖춘 구구단 게임.',
+            'gu.desc': 'Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 구구단 학습 게임입니다. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드, 4지선다와 직접 입력, 오답 노트, 단별 정복 별점, 60초 타임어택·10문제 최단시간 명예의 전당 Top 10까지 모두 기기 안에서 동작합니다.',
+            'gu.f1t': '3가지 게임 모드',
+            'gu.f1d': '단별 연습(10문제), 랜덤 퀴즈(10문제), 60초 타임어택. 범위는 2~9단 또는 확장 10~19단.',
+            'gu.f2t': '4지선다 · 직접 입력',
+            'gu.f2d': '헷갈리기 쉬운 보기 4개 또는 0~9 숫자 키패드. 19×19=361까지 세 자리 입력을 받습니다.',
+            'gu.f3t': '오답 노트 · 집중 연습',
+            'gu.f3d': '틀린 문제를 Room DB에 영구 저장하고, 최대 10문제를 모아 다시 풀어 봅니다.',
+            'gu.f4t': '단별 정복 별점',
+            'gu.f4d': '정확도에 따라 ★★★ — 2~9단 24개 별을 모으고 진행률을 홈에서 봅니다.',
+            'gu.f5t': '명예의 전당 · 최단시간 랭킹',
+            'gu.f5d': '범위·입력 방식 4개 조합별 Top 10, 그리고 10문제를 모두 맞혔을 때만 오르는 최단시간 Top 10.',
+            'gu.f6t': '소리·진동 피드백 · 한/영',
+            'gu.f6d': '합성 효과음과 진동을 각각 끄고 켤 수 있고, 화면 문구는 기기 언어에 따라 한국어·영어로 바뀝니다.',
+            'gu.shot1': '홈 · 모드 선택',
+            'gu.shot2': '오답 노트',
+            'gu.shot3': '플레이 · 직접 입력',
+            'gu.shot4': '결과 · 단별 정복',
+            'gu.shot5': '명예의 전당',
+            'vb.iconAlt': 'Vocabook 앱 아이콘',
+            'vb.badge': '2026 · Jetpack Compose',
+            'vb.tagline': '직접 만드는 영어 단어장 — 플래시카드, 발음, 퀴즈, 복습 주기까지.',
+            'vb.desc': 'Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 영단어 암기 앱입니다. 단어를 직접 넣거나 CSV·클립보드 JSON으로 한꺼번에 가져와 단어장별로 모으고, 3D 플래시카드·TTS 발음·4지선다/스펠링 퀴즈·오답 노트·SRS 오늘의 복습·학습 통계 대시보드·학습자 프로필까지 모두 기기 안에서 동작합니다. 첫 실행 시 초등 저학년 기초 단어 100개가 주제별 4권으로 준비됩니다.',
+            'vb.f1t': '단어장 & CSV · JSON 가져오기',
+            'vb.f1d': '단어장별 관리, CSV 가져오기·내보내기, 채팅·번역 앱의 JSON을 복사해 단어 추가 팝업에 채우기.',
+            'vb.f2t': '플래시카드 & 발음',
+            'vb.f2d': '카드를 탭하면 앞뒤가 3D로 뒤집히고, 안드로이드 TTS로 영어 발음을 들려줍니다.',
+            'vb.f3t': '4지선다 · 스펠링 퀴즈',
+            'vb.f3d': '뜻 4개 보기 또는 뜻·예문을 보고 철자 입력. 힌트를 쓰면 점수에 들어가지 않습니다.',
+            'vb.f4t': '오답 노트 · 집중 복습',
+            'vb.f4d': "틀린 단어와 '다시 볼래요' 단어를 모아 최대 10문제 집중 복습으로 다시 풉니다.",
+            'vb.f5t': '복습 주기(SRS) · 오늘의 복습',
+            'vb.f5d': '1→3→7→14→30→60일 단계로 간격이 늘고, 자정 기준으로 오늘 복습할 단어를 홈에 알려 줍니다.',
+            'vb.f6t': '학습 통계 & 학습자 프로필',
+            'vb.f6d': '최근 7·30일 막대그래프, 정답률, 연속 학습일, 암기율. 사진과 이름을 등록하면 앱이 그 이름으로 말을 겁니다.',
+            'vb.shot1': '홈 · 학습 현황',
+            'vb.shot2': '홈 · 단어장',
+            'vb.shot3': '단어장 상세',
+            'vb.shot4': '플래시카드 앞면',
+            'vb.shot5': '플래시카드 뒷면',
+            'wf.iconAlt': 'Watchface Octocat 아이콘',
+            'wf.badge': 'Galaxy Watch 7 · Wear OS 5+',
+            'wf.tagline': '갤럭시 워치7을 위한 옥토캣 워치페이스 — 하나의 APK에 세 가지 스타일.',
+            'wf.desc': 'Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 이미지·아이콘·폰트만 담겨 워치가 직접 그리고, 날짜·시계·날씨·배터리·걸음·심박·안 읽은 알림을 표시합니다. 워치의 꾸미기(Customize)에서 세 스타일을 고릅니다.',
+            'wf.f1t': '3가지 스타일',
+            'wf.f1d': 'Octocat Dark(순수 검정 OLED + 반전 마크), GitHub Dev(3D 코딩 옥토캣 + 잔디 그래프), GitHub Dev Mono(무채색).',
+            'wf.f2t': '실시간 지표',
+            'wf.f2d': '날짜, 시계, 날씨(오늘 최고/최저), 3단계 배터리 게이지(20% 경고), 천 단위 걸음 수, 심박수, 안 읽은 알림 수.',
+            'wf.f3t': 'AOD · 순수 WFF v2',
+            'wf.f3d': 'minSdk 34(Wear OS 5+). AOD에서는 흐린 시계와 날짜만 남기고 코드는 전혀 실행하지 않습니다.',
+            'wf.f4t': '450×450 원형 · 모션',
+            'wf.f4d': '원형 베젤에 꽉 차게 배치하고, 코파일럿 알림 말풍선과 맥박 아이콘 모션을 넣었습니다.',
+            'wf.f5t': '서명 APK 자동 릴리스',
+            'wf.f5d': 'v0.2.5 첫 공식 릴리스 이후 태그를 푸시하면 GitHub Actions가 테스트·서명 APK를 만들어 Releases에 올립니다. 최신은 v0.2.12.',
+            'wf.shot1': 'Octocat Dark',
+            'wf.shot2': 'GitHub Dev',
+            'wf.shot3': 'GitHub Dev Mono',
+            'archive.eyebrow': '~ 2025 Archive',
+            'archive.title': '~ 2025 아카이브',
+            'archive.lead': '2025년까지 만들어 온 네 가지 앱입니다. 지금도 GitHub Releases에서 무료로 내려받을 수 있습니다.',
+            'ap.desc': '사진에 담긴 위치정보(EXIF)로 촬영지를 지도 위에 표시하는 포토맵 앱입니다. 플로팅 메뉴로 주요 기능을 열고, 추천 키워드로 사진을 지도에서 골라 봅니다.',
+            'ap.alt': 'Easy Photo Map 앱 화면',
+            'ap.alt2': 'Easy Photo Map 플로팅 메뉴',
+            'ap.alt3': 'Easy Photo Map 포토맵 열람',
+            'appw.desc': '여러 계정과 패스워드를 하나의 잠금 패턴으로 관리하는 패스워드 관리 앱입니다. 웹사이트·신용카드·도어락 비밀번호를 AES로 암호화해 보관합니다.',
+            'appw.alt': 'Easy Password 앱 화면',
+            'appw.alt2': 'Easy Password 잠금 패턴',
+            'appw.alt3': 'Easy Password 패스워드 관리',
+            'rm.desc': '귀여운 캐릭터를 짝 맞추는 기억력 보드게임입니다.',
+            'rm.alt': 'Remember Miniman 앱 화면',
+            'rm.alt2': 'Google Play 다운로드',
+            'am.desc': '유소년 스포츠 클럽 관리 프로그램입니다. V1.1은 스포츠클럽 코치(교사)용으로 수업장소·팀·팀원·출결 관리를 제공하며, 가입 없이 바로 사용합니다.',
+            'am.alt': 'Awesome Manager 앱 화면',
+            'am.alt2': 'Awesome Manager 사용자 유형별 로그인',
+            'archive.note': 'Easy Diary는 2017년에 시작해 2026년 현재까지 이어지는 프로젝트라 위의 2026 ~ 현재 섹션에 소개했습니다.',
+            'footer.lead': 'Awesome Application Factory — 광고와 계정 없는 오픈소스 앱.'
+          },
+          en: {
+            'brand.tag': 'Open-source app studio',
+            'nav.aria': 'Main navigation',
+            'nav.current': '2026 ~ Now',
+            'nav.archive': '~ 2025 Archive',
+            'nav.privacy': 'Privacy Policy (Easy Diary)',
+            'lang.label': 'Choose language',
+            'theme.toggle': 'Toggle light/dark theme',
+            'hero.eyebrow': 'Awesome Application Factory · Open Source',
+            'hero.title': 'Everyday apps, built in the open',
+            'hero.lead': 'Android apps and a Wear OS watch face that run entirely on your device — no ads, no accounts, no servers. Here are the four current 2026 projects and the archive of what came before.',
+            'hero.cta1': 'See 2026 projects',
+            'hero.cta2': 'Browse GitHub',
+            'stats.1': 'Current projects',
+            'stats.2': 'Archive apps',
+            'stats.3': 'Building since',
+            'stats.4': 'Ads · accounts',
+            'current.eyebrow': '2026 ~ Present',
+            'current.title': '2026 ~ Present',
+            'current.lead': 'Four apps in active development — all free of ads and in-app purchases, released under GPL-3.0.',
+            'ed.iconAlt': 'Easy Diary app icon',
+            'ed.badge': '2017 ~ present',
+            'ed.tagline': 'A diary app designed for the best user experience — ad-free, and every entry stays on your device.',
+            'ed.desc': 'An Android diary app built and maintained since 2017. It packs a Compose dashboard, a writing streak with heatmap, custom symbols that even play animated GIFs, AES-256 password-protected encrypted backups, 192 color themes, Markdown writing and postcards — all in one app.',
+            'ed.f1t': 'Compose dashboard & writing streak',
+            'ed.f1d': 'Lifetime, 30-day and 7-day symbol/tag rankings, a streak heatmap, diary tree, D-Day and On This Day.',
+            'ed.f2t': 'Custom symbols, animated GIFs included',
+            'ed.f2d': 'About 300 built-in symbols across nine families, plus your own photos and icons — animated GIFs keep moving.',
+            'ed.f3t': 'AES-256 encrypted backups',
+            'ed.f3d': 'Back up entries, tags, symbols and photos to app storage, a chosen folder or Google Drive (Play build), optionally as a password-protected ZIP.',
+            'ed.f4t': 'Markdown & tag chips',
+            'ed.f4d': 'Write in Markdown and preview before saving, filter by multiple tags and see search hits highlighted.',
+            'ed.f5t': '192 themes & custom colors',
+            'ed.f5d': 'Pick your own text and background colors with a color picker, and use your own TTF fonts.',
+            'ed.f6t': '12 languages, fully offline',
+            'ed.f6d': '13 strings.xml locales including the English default. No account, no network — everything is stored on the device.',
+            'ed.shot1': 'Home · diary list',
+            'ed.shot2': 'Dashboard · stats',
+            'ed.shot3': 'Markdown preview & tags',
+            'ed.shot4': 'Custom theme colors',
+            'ed.shot5': 'Custom symbol picker',
+            'ed.shot6': 'Attached photos',
+            'ed.shot7': 'Diary postcard',
+            'gu.iconAlt': 'Gugudan app icon',
+            'gu.badge': '2026 · Jetpack Compose',
+            'gu.tagline': 'Times tables from 2–9, up to 10–19 when you dare — three game modes and a local hall of fame.',
+            'gu.desc': 'A Jetpack Compose multiplication-table game built with the Pickle AI agent. Three modes — table practice, random quiz and a 60-second time attack — with multiple-choice or keypad input, a wrong-answer notebook, per-table mastery stars, and Top 10 hall-of-fame boards for time attack and fastest 10-question runs, all on the device.',
+            'gu.f1t': 'Three game modes',
+            'gu.f1d': 'Table practice (10 questions), random quiz (10 questions) and a 60-second time attack for 2–9 or the extended 10–19 tables.',
+            'gu.f2t': 'Multiple choice or keypad',
+            'gu.f2d': 'Four tricky choices or a 0–9 number keypad taking up to three digits, all the way to 19 × 19 = 361.',
+            'gu.f3t': 'Wrong-answer notebook',
+            'gu.f3d': 'Missed questions are saved permanently in Room DB and rehearsed up to 10 at a time.',
+            'gu.f4t': 'Per-table mastery stars',
+            'gu.f4d': 'Earn ★★★ for accuracy and collect all 24 stars across tables 2–9, tracked on the home screen.',
+            'gu.f5t': 'Hall of fame & speed ranking',
+            'gu.f5d': 'Top 10 boards for each of four scope/input combinations, plus a fastest-time Top 10 that only accepts perfect 10/10 runs.',
+            'gu.f6t': 'Sound & haptics · KO/EN',
+            'gu.f6d': 'Synthesized sound effects and vibration, each switchable, with UI text following Korean or English device language.',
+            'gu.shot1': 'Home · mode select',
+            'gu.shot2': 'Wrong-answer notebook',
+            'gu.shot3': 'Play · keypad',
+            'gu.shot4': 'Result · mastery',
+            'gu.shot5': 'Hall of fame',
+            'vb.iconAlt': 'Vocabook app icon',
+            'vb.badge': '2026 · Jetpack Compose',
+            'vb.tagline': 'Your own English vocabulary book — flashcards, pronunciation, quizzes and spaced review.',
+            'vb.desc': 'A Jetpack Compose vocabulary app built with the Pickle AI agent. Add words by hand or import them in bulk from CSV or clipboard JSON, then study with 3D flashcards and TTS pronunciation, multiple-choice or spelling quizzes, a wrong-answer notebook, SRS daily review, a study statistics dashboard and a learner profile — all on-device. First launch prepares 100 beginner words in four themed decks.',
+            'vb.f1t': 'Decks, CSV & JSON import',
+            'vb.f1d': 'Organize decks, import/export CSV, and paste JSON from chat or translation apps straight into the add-word dialog.',
+            'vb.f2t': 'Flashcards & pronunciation',
+            'vb.f2d': 'Tap a card to flip it in 3D and hear the English pronunciation via Android TTS.',
+            'vb.f3t': 'Multiple-choice & spelling quizzes',
+            'vb.f3d': 'Pick from four meanings or type the spelling from the meaning and example; using a hint costs the point.',
+            'vb.f4t': 'Wrong-answer notebook',
+            'vb.f4d': "Missed words and 'see again' cards gather here for focused review of up to 10 questions.",
+            'vb.f5t': 'Spaced review (SRS)',
+            'vb.f5d': 'Intervals grow 1 → 3 → 7 → 14 → 30 → 60 days, and the home screen lists what is due today at local midnight.',
+            'vb.f6t': 'Study stats & learner profile',
+            'vb.f6d': '7/30-day bar charts, accuracy, streaks and mastery rates. Add a photo and name and the app cheers you on by name.',
+            'vb.shot1': 'Home · progress',
+            'vb.shot2': 'Home · decks',
+            'vb.shot3': 'Deck detail',
+            'vb.shot4': 'Flashcard front',
+            'vb.shot5': 'Flashcard back',
+            'wf.iconAlt': 'Watchface Octocat icon',
+            'wf.badge': 'Galaxy Watch 7 · Wear OS 5+',
+            'wf.tagline': 'An Octocat watch face for the Galaxy Watch 7 — three styles in one APK.',
+            'wf.desc': 'A Watch Face Format (WFF) v2 watch face for the Galaxy Watch 7 and Wear OS 5+ watches. The APK carries no executable code — only XML, artwork, icons and a font, drawn by the watch itself. It shows date, clock, weather, battery, steps, heart rate and unread notifications, with three styles picked on the watch under Customize.',
+            'wf.f1t': 'Three styles',
+            'wf.f1d': 'Octocat Dark (pure-black OLED with an inverted mark), GitHub Dev (3D coding Octocat and contribution graph) and GitHub Dev Mono (monochrome).',
+            'wf.f2t': 'Live complications',
+            'wf.f2d': "Date, clock, weather with today's high/low, a three-step battery gauge (warning at 20%), comma-formatted steps, heart rate and unread notification count.",
+            'wf.f3t': 'AOD & pure WFF v2',
+            'wf.f3d': 'minSdk 34 (Wear OS 5+). Ambient mode keeps only a dim clock and date, with no executable code at all.',
+            'wf.f4t': '450 × 450 round · motion',
+            'wf.f4d': 'Laid out to fill the round bezel, with a Copilot notification bubble and a pulsing heart icon.',
+            'wf.f5t': 'Signed APK releases',
+            'wf.f5d': 'Since the first official release v0.2.5, pushing a tag makes GitHub Actions build and sign the APK and attach it to Releases. Latest: v0.2.12.',
+            'wf.shot1': 'Octocat Dark',
+            'wf.shot2': 'GitHub Dev',
+            'wf.shot3': 'GitHub Dev Mono',
+            'archive.eyebrow': '~ 2025 Archive',
+            'archive.title': '~ 2025 Archive',
+            'archive.lead': 'Four apps built up to 2025 — still free to download from GitHub Releases.',
+            'ap.desc': 'A photo map that shows where each photo was taken on a map from its EXIF location. Main tools live in a floating menu, and suggested keywords filter photos on the map.',
+            'ap.alt': 'Easy Photo Map app screen',
+            'ap.alt2': 'Easy Photo Map floating menu',
+            'ap.alt3': 'Easy Photo Map browsing',
+            'appw.desc': 'A password manager that keeps accounts and passwords behind a single lock pattern, encrypting website, card and door-lock secrets with AES.',
+            'appw.alt': 'Easy Password app screen',
+            'appw.alt2': 'Easy Password lock pattern',
+            'appw.alt3': 'Easy Password management',
+            'rm.desc': 'A memory board game that matches cute characters.',
+            'rm.alt': 'Remember Miniman app screen',
+            'rm.alt2': 'Google Play download',
+            'am.desc': 'A youth sports club manager. V1.1 offers coach features — venues, teams, members and attendance — with no sign-up required.',
+            'am.alt': 'Awesome Manager app screen',
+            'am.alt2': 'Awesome Manager role-based login',
+            'archive.note': 'Easy Diary began in 2017 and continues today, so it is featured in the 2026 ~ Present section above.',
+            'footer.lead': 'Awesome Application Factory — open-source apps without ads or accounts.'
+          }
+        };
+
+        var root = document.documentElement;
+        var storage = {
+          get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+          set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        };
+
+        function currentLang() {
+          var attr = root.getAttribute('lang');
+          return attr === 'en' ? 'en' : 'ko';
+        }
+
+        function applyLang(lang) {
+          var dict = I18N[lang] || I18N.ko;
+          root.setAttribute('lang', lang);
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var v = dict[el.getAttribute('data-i18n')];
+            if (typeof v === 'string') el.textContent = v;
+          });
+          document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+            var v = dict[el.getAttribute('data-i18n-alt')];
+            if (typeof v === 'string') el.setAttribute('alt', v);
+          });
+          document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+            var v = dict[el.getAttribute('data-i18n-aria')];
+            if (typeof v === 'string') el.setAttribute('aria-label', v);
+          });
+          document.querySelectorAll('img[data-src-ko][data-src-en]').forEach(function (img) {
+            var next = img.getAttribute('data-src-' + lang);
+            if (next && img.getAttribute('src') !== next) img.setAttribute('src', next);
+          });
+          document.querySelectorAll('[data-lang]').forEach(function (btn) {
+            var active = btn.getAttribute('data-lang') === lang;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          var desc = document.querySelector('meta[name="description"]');
+          if (desc) desc.setAttribute('content', dict['hero.lead']);
+        }
+
+        function applyTheme(theme) {
+          root.setAttribute('data-theme', theme);
+          var btn = document.getElementById('themeToggle');
+          if (btn) btn.setAttribute('title', theme === 'dark' ? 'Light' : 'Dark');
+        }
+
+        document.querySelectorAll('[data-lang]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var lang = btn.getAttribute('data-lang');
+            applyLang(lang);
+            storage.set('aaf-site-lang', lang);
+          });
+        });
+
+        var themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            storage.set('aaf-site-theme', next);
+          });
+        }
+
+        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        if (mq) {
+          var onSystemChange = function (e) {
+            if (!storage.get('aaf-site-theme')) applyTheme(e.matches ? 'dark' : 'light');
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+          else if (mq.addListener) mq.addListener(onSystemChange);
+        }
+
+        applyLang(currentLang());
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+      })();
+    </script>
   </body>
 </html>
