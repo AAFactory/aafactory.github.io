@@ -467,7 +467,15 @@
         font-weight: 600;
         color: var(--muted);
       }
-      .gallery.square figure { width: clamp(170px, 24vw, 226px); }
+      .gallery.square {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px 12px;
+        overflow: visible;
+        scroll-snap-type: none;
+        padding: 4px 0 0;
+      }
+      .gallery.square figure { width: auto; }
       .gallery.square .shot {
         aspect-ratio: 1 / 1;
         object-fit: contain;
@@ -476,7 +484,32 @@
         box-shadow: none;
         border-radius: 0;
       }
-      .gallery-hint { margin: 0; font-size: 12px; color: var(--muted); opacity: .8; }
+      .gallery.square.single { grid-template-columns: minmax(0, 240px); justify-content: center; }
+      .gallery.strips {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        overflow: visible;
+        scroll-snap-type: none;
+        padding: 4px 0 0;
+      }
+      .gallery.strips figure { width: auto; }
+      .gallery.strips .shot {
+        aspect-ratio: 2196 / 540;
+        object-fit: contain;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface-2);
+        box-shadow: var(--shadow-sm);
+      }
+      .gallery-hint { margin: 20px 0 0; font-size: 12.5px; color: var(--muted); opacity: .9; }
+      .gallery-subhead {
+        margin: 22px 0 0;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        color: var(--muted);
+      }
 
       /* Archive */
       .archive-grid {
@@ -809,7 +842,7 @@
           <ul class="features">
             <li><strong data-i18n="wf.f1t">3가지 스타일</strong><span data-i18n="wf.f1d">Octocat Dark(순수 검정 OLED + 반전 마크), GitHub Dev(3D 코딩 옥토캣 + 잔디 그래프), GitHub Dev Mono(무채색).</span></li>
             <li><strong data-i18n="wf.f2t">실시간 지표</strong><span data-i18n="wf.f2d">날짜, 시계, 날씨(오늘 최고/최저), 3단계 배터리 게이지(20% 경고), 천 단위 걸음 수, 심박수, 안 읽은 알림 수.</span></li>
-            <li><strong data-i18n="wf.f3t">AOD · 순수 WFF v2</strong><span data-i18n="wf.f3d">minSdk 34(Wear OS 5+). AOD에서는 흐린 시계와 날짜만 남기고 코드는 전혀 실행하지 않습니다.</span></li>
+            <li><strong data-i18n="wf.f3t">AOD · 순수 WFF v2</strong><span data-i18n="wf.f3d">minSdk 34(Wear OS 5+). AOD에서는 실시간 수치가 사라지고 아트워크가 어두워지며 흐린 시계와 날짜만 남습니다. 코드는 전혀 실행하지 않습니다.</span></li>
             <li><strong data-i18n="wf.f4t">450×450 원형 · 모션</strong><span data-i18n="wf.f4d">원형 베젤에 꽉 차게 배치하고, 코파일럿 알림 말풍선과 맥박 아이콘 모션을 넣었습니다.</span></li>
             <li><strong data-i18n="wf.f5t">서명 APK 자동 릴리스</strong><span data-i18n="wf.f5d">v0.2.5 첫 공식 릴리스 이후 태그를 푸시하면 GitHub Actions가 테스트·서명 APK를 만들어 Releases에 올립니다. 최신은 v0.2.12.</span></li>
           </ul>
@@ -832,6 +865,21 @@
               <figcaption data-i18n="wf.shot3">GitHub Dev Mono</figcaption>
             </figure>
           </div>
+          <p class="gallery-subhead" data-i18n="wf.aodTitle">AOD (Always-On Display)</p>
+          <div class="gallery square" aria-label="옥토캣 워치페이스 AOD 미리보기" data-i18n-aria="wf.aodAlt">
+            <figure>
+              <img class="shot" src="repo_images/2026/watchface/preview-aod-dark.png" width="540" height="540" alt="Octocat Dark AOD 화면" data-i18n-alt="wf.shot4">
+              <figcaption data-i18n="wf.shot4">Octocat Dark · AOD</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/watchface/preview-aod-dev.png" width="540" height="540" alt="GitHub Dev AOD 화면" data-i18n-alt="wf.shot5">
+              <figcaption data-i18n="wf.shot5">GitHub Dev · AOD</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/watchface/preview-aod-dev-mono.png" width="540" height="540" alt="GitHub Dev Mono AOD 화면" data-i18n-alt="wf.shot6">
+              <figcaption data-i18n="wf.shot6">GitHub Dev Mono · AOD</figcaption>
+            </figure>
+          </div>
         </article>
 
         <!-- Pixel Quest -->
@@ -841,55 +889,59 @@
             <div class="project-title-wrap">
               <div class="project-meta">
                 <span class="badge" data-i18n="pq.badge">Galaxy Watch 7 · Wear OS 5+</span>
-                <span class="badge plain">v0.1.1</span>
+                <span class="badge plain">v0.1.3</span>
                 <span class="badge plain">WFF v2</span>
               </div>
               <h3 data-i18n="pq.name">Pixel Quest</h3>
               <p class="project-tagline" data-i18n="pq.tagline">픽셀 퀘스트 — 갤럭시 워치7을 위한 레트로 픽셀 RPG 워치페이스, APK 하나에 여섯 개의 픽셀 세계.</p>
             </div>
           </div>
-          <p class="project-desc" data-i18n="pq.desc">Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 담겨 워치가 직접 그립니다. 오늘의 목표 걸음수가 여정이 되어, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 세 개의 체크포인트 깃발을 지나 100%에서 폭죽과 함께 도착합니다. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남습니다.</p>
+          <p class="project-desc" data-i18n="pq.desc">Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 담겨 워치가 직접 그립니다. 오늘의 목표 걸음수가 여정이 되어, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 세 개의 체크포인트 깃발을 지나 100%에서 폭죽과 함께 도착합니다. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남습니다. 상단 아크 배터리 게이지, 캐릭터 머리 위 알림 말풍선, 한·영 날짜와 그 아래 심박수, 가운데 단독 걸음수까지 v0.1.3 HUD에 담았습니다.</p>
           <ul class="features">
             <li><strong data-i18n="pq.f1t">여섯 개의 맵 스킨</strong><span data-i18n="pq.f1d">숲 마을, 해변 등대, 설산 오두막, 사막 오아시스, 우주 기지, 벚꽃 마을 — 워치의 꾸미기(Customize)에서 고릅니다.</span></li>
-            <li><strong data-i18n="pq.f2t">걸음수로 걷는 여정</strong><span data-i18n="pq.f2d">목표에 다가갈수록 캐릭터가 길을 따라 0%에서 100%까지 이동하고, 25·50·75% 체크포인트 깃발과 100% 도착 폭죽이 기다립니다.</span></li>
+            <li><strong data-i18n="pq.f2t">걸음수로 걷는 여정</strong><span data-i18n="pq.f2d">목표에 다가갈수록 캐릭터가 길을 따라 0%에서 100%까지 이동하고, 25·50·75% 체크포인트 깃발과 100% 도착 폭죽이 기다립니다. 여섯 맵 모두 도착 건물 앞에 같은 도착 깃발이 섭니다.</span></li>
             <li><strong data-i18n="pq.f3t">시간에 따라 바뀌는 하늘</strong><span data-i18n="pq.f3d">새벽 05:30–07:29, 낮 07:30–16:29, 노을 16:30–19:29, 밤 19:30–05:29 — 태양과 달이 시계와 깃발을 피한 궤도를 돕니다.</span></li>
-            <li><strong data-i18n="pq.f4t">캐릭터 상태 · RPG HUD</strong><span data-i18n="pq.f4d">걷기 6fps, 심박수 120 이상이면 달리기 10fps, 100% 축하 애니메이션. 시간, 걸음수/목표, 심박수(구간별 하트 색), 진행바를 보여 줍니다.</span></li>
-            <li><strong data-i18n="pq.f5t">AOD · 순수 WFF v2</strong><span data-i18n="pq.f5d">AOD에서는 어두운 시계와 점선 길, 정지 실루엣, 진행률만 남기고 코드는 전혀 실행하지 않습니다. minSdk 34(Wear OS 5+).</span></li>
-            <li><strong data-i18n="pq.f6t">서명 APK 자동 릴리스</strong><span data-i18n="pq.f6d">v0.1.1 첫 정식 서명 릴리스. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올립니다. 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정합니다.</span></li>
+            <li><strong data-i18n="pq.f4t">캐릭터 상태 · RPG HUD</strong><span data-i18n="pq.f4d">걷기 6fps, 심박수 120 이상이면 달리기 10fps, 100% 축하 애니메이션. 상단 &lt;Arc&gt; 배터리 게이지(20% 이하 빨강 · 21–50% 노랑 · 51% 이상 초록), 캐릭터 머리 위 안 읽은 알림 말풍선, 한국어·영어 날짜와 그 아래 심박수 행, 가운데 단독 걸음수와 진행바를 보여 줍니다.</span></li>
+            <li><strong data-i18n="pq.f5t">AOD · 순수 WFF v2</strong><span data-i18n="pq.f5d">AOD에서는 검은 배경에 점선 길, 정지 실루엣, 도착 깃발, 어두운 시계와 진행률만 남기고 코드는 전혀 실행하지 않습니다. minSdk 34(Wear OS 5+).</span></li>
+            <li><strong data-i18n="pq.f6t">서명 APK 자동 릴리스</strong><span data-i18n="pq.f6d">v0.1.1 첫 정식 서명 릴리스. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올립니다. 최신은 v0.1.3이며, 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정합니다.</span></li>
           </ul>
           <div class="links">
             <a class="btn primary ext" href="https://github.com/hanjoongcho/watchface-pixel-quest/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
             <a class="btn ext" href="https://github.com/hanjoongcho/watchface-pixel-quest" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn ext" href="https://github.com/hanjoongcho/watchface-pixel-quest/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spec</a>
           </div>
-          <div class="gallery square" aria-label="Pixel Quest 맵" data-i18n-aria="pq.galleryAlt">
+          <p class="gallery-hint" data-i18n="pq.stagesHint">각 맵은 새벽 06:20 · 낮 12:15 · 노을 17:40 · 밤 22:30 네 단계 하늘로 차례대로 보여 줍니다.</p>
+          <div class="gallery strips" aria-label="Pixel Quest 맵 데모" data-i18n-aria="pq.galleryAlt">
             <figure>
-              <img class="shot" src="repo_images/2026/pixel-quest/preview-forest-watch.png" width="540" height="540" alt="숲 마을 스킨 워치" data-i18n-alt="pq.shot1">
+              <img class="shot" src="repo_images/2026/pixel-quest/demo-forest.png" width="2196" height="540" alt="숲 마을 — 새벽, 낮, 노을, 밤 네 단계" data-i18n-alt="pq.shot1">
               <figcaption data-i18n="pq.shot1">숲 마을</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/pixel-quest/preview-beach.png" width="540" height="540" alt="해변 등대 스킨" data-i18n-alt="pq.shot2">
+              <img class="shot" src="repo_images/2026/pixel-quest/demo-beach.png" width="2196" height="540" alt="해변 등대 — 새벽, 낮, 노을, 밤 네 단계" data-i18n-alt="pq.shot2">
               <figcaption data-i18n="pq.shot2">해변 등대</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/pixel-quest/preview-snow.png" width="540" height="540" alt="설산 오두막 스킨" data-i18n-alt="pq.shot3">
+              <img class="shot" src="repo_images/2026/pixel-quest/demo-snow.png" width="2196" height="540" alt="설산 오두막 — 새벽, 낮, 노을, 밤 네 단계" data-i18n-alt="pq.shot3">
               <figcaption data-i18n="pq.shot3">설산 오두막</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/pixel-quest/preview-desert.png" width="540" height="540" alt="사막 오아시스 스킨" data-i18n-alt="pq.shot4">
+              <img class="shot" src="repo_images/2026/pixel-quest/demo-desert.png" width="2196" height="540" alt="사막 오아시스 — 새벽, 낮, 노을, 밤 네 단계" data-i18n-alt="pq.shot4">
               <figcaption data-i18n="pq.shot4">사막 오아시스</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/pixel-quest/preview-space.png" width="540" height="540" alt="우주 기지 스킨" data-i18n-alt="pq.shot5">
+              <img class="shot" src="repo_images/2026/pixel-quest/demo-space.png" width="2196" height="540" alt="우주 기지 — 새벽, 낮, 노을, 밤 네 단계" data-i18n-alt="pq.shot5">
               <figcaption data-i18n="pq.shot5">우주 기지</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/pixel-quest/preview-blossom.png" width="540" height="540" alt="벚꽃 마을 스킨" data-i18n-alt="pq.shot6">
+              <img class="shot" src="repo_images/2026/pixel-quest/demo-blossom.png" width="2196" height="540" alt="벚꽃 마을 — 새벽, 낮, 노을, 밤 네 단계" data-i18n-alt="pq.shot6">
               <figcaption data-i18n="pq.shot6">벚꽃 마을</figcaption>
             </figure>
+          </div>
+          <p class="gallery-subhead" data-i18n="pq.aodTitle">AOD (Always-On Display)</p>
+          <div class="gallery square single" aria-label="Pixel Quest AOD 미리보기" data-i18n-aria="pq.aodAlt">
             <figure>
               <img class="shot" src="repo_images/2026/pixel-quest/preview-aod-watch.png" width="540" height="540" alt="Pixel Quest AOD 화면" data-i18n-alt="pq.shot7">
-              <figcaption data-i18n="pq.shot7">AOD (앰비언트)</figcaption>
+              <figcaption data-i18n="pq.shot7">AOD (Always-On Display)</figcaption>
             </figure>
           </div>
         </article>
@@ -1093,7 +1145,7 @@
             'wf.f2t': '실시간 지표',
             'wf.f2d': '날짜, 시계, 날씨(오늘 최고/최저), 3단계 배터리 게이지(20% 경고), 천 단위 걸음 수, 심박수, 안 읽은 알림 수.',
             'wf.f3t': 'AOD · 순수 WFF v2',
-            'wf.f3d': 'minSdk 34(Wear OS 5+). AOD에서는 흐린 시계와 날짜만 남기고 코드는 전혀 실행하지 않습니다.',
+            'wf.f3d': 'minSdk 34(Wear OS 5+). AOD에서는 실시간 수치가 사라지고 아트워크가 어두워지며 흐린 시계와 날짜만 남습니다. 코드는 전혀 실행하지 않습니다.',
             'wf.f4t': '450×450 원형 · 모션',
             'wf.f4d': '원형 베젤에 꽉 차게 배치하고, 코파일럿 알림 말풍선과 맥박 아이콘 모션을 넣었습니다.',
             'wf.f5t': '서명 APK 자동 릴리스',
@@ -1101,31 +1153,39 @@
             'wf.shot1': 'Octocat Dark',
             'wf.shot2': 'GitHub Dev',
             'wf.shot3': 'GitHub Dev Mono',
+            'wf.shot4': 'Octocat Dark · AOD',
+            'wf.shot5': 'GitHub Dev · AOD',
+            'wf.shot6': 'GitHub Dev Mono · AOD',
+            'wf.aodTitle': 'AOD (Always-On Display)',
+            'wf.aodAlt': '옥토캣 워치페이스 AOD 미리보기',
             'pq.name': 'Pixel Quest',
             'pq.iconAlt': 'Pixel Quest 아이콘',
             'pq.badge': 'Galaxy Watch 7 · Wear OS 5+',
             'pq.tagline': '픽셀 퀘스트 — 갤럭시 워치7을 위한 레트로 픽셀 RPG 워치페이스, APK 하나에 여섯 개의 픽셀 세계.',
-            'pq.desc': 'Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 담겨 워치가 직접 그립니다. 오늘의 목표 걸음수가 여정이 되어, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 세 개의 체크포인트 깃발을 지나 100%에서 폭죽과 함께 도착합니다. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남습니다.',
+            'pq.desc': 'Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 담겨 워치가 직접 그립니다. 오늘의 목표 걸음수가 여정이 되어, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 세 개의 체크포인트 깃발을 지나 100%에서 폭죽과 함께 도착합니다. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남습니다. 상단 아크 배터리 게이지, 캐릭터 머리 위 알림 말풍선, 한·영 날짜와 그 아래 심박수, 가운데 단독 걸음수까지 v0.1.3 HUD에 담았습니다.',
             'pq.f1t': '여섯 개의 맵 스킨',
             'pq.f1d': '숲 마을, 해변 등대, 설산 오두막, 사막 오아시스, 우주 기지, 벚꽃 마을 — 워치의 꾸미기(Customize)에서 고릅니다.',
             'pq.f2t': '걸음수로 걷는 여정',
-            'pq.f2d': '목표에 다가갈수록 캐릭터가 길을 따라 0%에서 100%까지 이동하고, 25·50·75% 체크포인트 깃발과 100% 도착 폭죽이 기다립니다.',
+            'pq.f2d': '목표에 다가갈수록 캐릭터가 길을 따라 0%에서 100%까지 이동하고, 25·50·75% 체크포인트 깃발과 100% 도착 폭죽이 기다립니다. 여섯 맵 모두 도착 건물 앞에 같은 도착 깃발이 섭니다.',
             'pq.f3t': '시간에 따라 바뀌는 하늘',
             'pq.f3d': '새벽 05:30–07:29, 낮 07:30–16:29, 노을 16:30–19:29, 밤 19:30–05:29 — 태양과 달이 시계와 깃발을 피한 궤도를 돕니다.',
             'pq.f4t': '캐릭터 상태 · RPG HUD',
-            'pq.f4d': '걷기 6fps, 심박수 120 이상이면 달리기 10fps, 100% 축하 애니메이션. 시간, 걸음수/목표, 심박수(구간별 하트 색), 진행바를 보여 줍니다.',
+            'pq.f4d': '걷기 6fps, 심박수 120 이상이면 달리기 10fps, 100% 축하 애니메이션. 상단 <Arc> 배터리 게이지(20% 이하 빨강 · 21–50% 노랑 · 51% 이상 초록), 캐릭터 머리 위 안 읽은 알림 말풍선, 한국어·영어 날짜와 그 아래 심박수 행, 가운데 단독 걸음수와 진행바를 보여 줍니다.',
             'pq.f5t': 'AOD · 순수 WFF v2',
-            'pq.f5d': 'AOD에서는 어두운 시계와 점선 길, 정지 실루엣, 진행률만 남기고 코드는 전혀 실행하지 않습니다. minSdk 34(Wear OS 5+).',
+            'pq.f5d': 'AOD에서는 검은 배경에 점선 길, 정지 실루엣, 도착 깃발, 어두운 시계와 진행률만 남기고 코드는 전혀 실행하지 않습니다. minSdk 34(Wear OS 5+).',
             'pq.f6t': '서명 APK 자동 릴리스',
-            'pq.f6d': 'v0.1.1 첫 정식 서명 릴리스. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올립니다. 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정합니다.',
-            'pq.shot1': '숲 마을',
-            'pq.shot2': '해변 등대',
-            'pq.shot3': '설산 오두막',
-            'pq.shot4': '사막 오아시스',
-            'pq.shot5': '우주 기지',
-            'pq.shot6': '벚꽃 마을',
-            'pq.shot7': 'AOD (앰비언트)',
-            'pq.galleryAlt': 'Pixel Quest 맵',
+            'pq.f6d': 'v0.1.1 첫 정식 서명 릴리스. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올립니다. 최신은 v0.1.3이며, 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정합니다.',
+            'pq.shot1': '숲 마을 · 새벽 → 밤',
+            'pq.shot2': '해변 등대 · 새벽 → 밤',
+            'pq.shot3': '설산 오두막 · 새벽 → 밤',
+            'pq.shot4': '사막 오아시스 · 새벽 → 밤',
+            'pq.shot5': '우주 기지 · 새벽 → 밤',
+            'pq.shot6': '벚꽃 마을 · 새벽 → 밤',
+            'pq.shot7': 'AOD (Always-On Display)',
+            'pq.aodTitle': 'AOD (Always-On Display)',
+            'pq.aodAlt': 'Pixel Quest AOD 미리보기',
+            'pq.stagesHint': '각 맵은 새벽 06:20 · 낮 12:15 · 노을 17:40 · 밤 22:30 네 단계 하늘로 차례대로 보여 줍니다.',
+            'pq.galleryAlt': 'Pixel Quest 맵 데모',
             'archive.eyebrow': '~ 2025 Archive',
             'archive.title': '~ 2025 아카이브',
             'archive.lead': '2025년까지 만들어 온 네 가지 앱입니다. 지금도 GitHub Releases에서 무료로 내려받을 수 있습니다.',
@@ -1250,7 +1310,7 @@
             'wf.f2t': 'Live complications',
             'wf.f2d': "Date, clock, weather with today's high/low, a three-step battery gauge (warning at 20%), comma-formatted steps, heart rate and unread notification count.",
             'wf.f3t': 'AOD & pure WFF v2',
-            'wf.f3d': 'minSdk 34 (Wear OS 5+). Ambient mode keeps only a dim clock and date, with no executable code at all.',
+            'wf.f3d': 'minSdk 34 (Wear OS 5+). In ambient mode live readings leave the face, the artwork dims and only a dim clock and date remain — no executable code at all.',
             'wf.f4t': '450 × 450 round · motion',
             'wf.f4d': 'Laid out to fill the round bezel, with a Copilot notification bubble and a pulsing heart icon.',
             'wf.f5t': 'Signed APK releases',
@@ -1258,31 +1318,39 @@
             'wf.shot1': 'Octocat Dark',
             'wf.shot2': 'GitHub Dev',
             'wf.shot3': 'GitHub Dev Mono',
+            'wf.shot4': 'Octocat Dark · AOD',
+            'wf.shot5': 'GitHub Dev · AOD',
+            'wf.shot6': 'GitHub Dev Mono · AOD',
+            'wf.aodTitle': 'AOD (Always-On Display)',
+            'wf.aodAlt': 'Watchface Octocat AOD previews',
             'pq.name': 'Pixel Quest',
             'pq.iconAlt': 'Pixel Quest icon',
             'pq.badge': 'Galaxy Watch 7 · Wear OS 5+',
             'pq.tagline': 'A retro pixel RPG watch face for the Galaxy Watch 7 — six pixel worlds in one APK.',
-            'pq.desc': 'A Watch Face Format (WFF) v2 watch face for the Galaxy Watch 7 and Wear OS 5+ watches. The APK carries no executable code — only XML, six pixel-art maps, character frames, icons and a font, drawn by the watch itself. Your step goal becomes a journey: on every map the character walks from the lower-left start to the upper-right destination past three checkpoint flags, arriving in a burst of confetti at 100%. A four-stage sky changes with the clock — dawn, day, sunset and night — while the map stays put.',
+            'pq.desc': 'A Watch Face Format (WFF) v2 watch face for the Galaxy Watch 7 and Wear OS 5+ watches. The APK carries no executable code — only XML, six pixel-art maps, character frames, icons and a font, drawn by the watch itself. Your step goal becomes a journey: on every map the character walks from the lower-left start to the upper-right destination past three checkpoint flags, arriving in a burst of confetti at 100%. A four-stage sky changes with the clock — dawn, day, sunset and night — while the map stays put. The v0.1.3 HUD adds an <Arc> battery gauge along the top rim, a notification speech bubble over the character, a Korean/English date with the heart-rate row beneath it, and the step count centred on its own.',
             'pq.f1t': 'Six map skins',
             'pq.f1d': 'Forest Village, Beach Lighthouse, Snowy Cabin, Desert Oasis, Space Base and Blossom Village — picked on the watch under Customize.',
             'pq.f2t': 'Journey by steps',
-            'pq.f2d': 'The character advances along the road from 0% to 100% as steps approach the goal, past checkpoint flags at 25/50/75% and into confetti at 100%.',
+            'pq.f2d': 'The character advances along the road from 0% to 100% as steps approach the goal, past checkpoint flags at 25/50/75% and into confetti at 100%; every map shares the same arrival flag in front of the destination.',
             'pq.f3t': 'Four-stage sky',
             'pq.f3d': 'Dawn 05:30–07:29, day 07:30–16:29, sunset 16:30–19:29 and night 19:30–05:29, with the sun and moon orbiting clear of the clock and flags.',
             'pq.f4t': 'Character states & RPG HUD',
-            'pq.f4d': 'Walking at 6 fps, running at 10 fps from 120 bpm, celebrating at 100%. Shows time, steps against goal, heart rate with band-coloured heart, and a progress bar.',
+            'pq.f4d': 'Walking at 6 fps, running at 10 fps from 120 bpm, celebrating at 100%. A top-rim <Arc> battery gauge (red 20% or below, yellow 21–50%, green 51%+), a notification bubble over the character, a Korean/English date with the heart-rate row beneath it, and the step count centred on its own above the progress bar.',
             'pq.f5t': 'AOD & pure WFF v2',
-            'pq.f5d': 'Ambient mode keeps only a dim clock, dotted path, still silhouette and progress, with no executable code at all. minSdk 34 (Wear OS 5+).',
+            'pq.f5d': 'Ambient mode keeps only the dotted path, still silhouette, arrival flag, a dim clock and the progress percentage on black, with no executable code at all. minSdk 34 (Wear OS 5+).',
             'pq.f6t': 'Signed APK releases',
-            'pq.f6d': 'v0.1.1 is the first official signed release; pushing a tag makes GitHub Actions build and sign the APK and attach it to Releases. Map, step goal, heart rate and date are set under Customize.',
-            'pq.shot1': 'Forest Village',
-            'pq.shot2': 'Beach Lighthouse',
-            'pq.shot3': 'Snowy Cabin',
-            'pq.shot4': 'Desert Oasis',
-            'pq.shot5': 'Space Base',
-            'pq.shot6': 'Blossom Village',
-            'pq.shot7': 'AOD (ambient)',
-            'pq.galleryAlt': 'Pixel Quest maps',
+            'pq.f6d': 'v0.1.1 was the first official signed release; pushing a tag makes GitHub Actions build and sign the APK and attach it to Releases. Latest: v0.1.3. Map, step goal, heart rate and date are set under Customize.',
+            'pq.shot1': 'Forest Village · dawn → night',
+            'pq.shot2': 'Beach Lighthouse · dawn → night',
+            'pq.shot3': 'Snowy Cabin · dawn → night',
+            'pq.shot4': 'Desert Oasis · dawn → night',
+            'pq.shot5': 'Space Base · dawn → night',
+            'pq.shot6': 'Blossom Village · dawn → night',
+            'pq.shot7': 'AOD (Always-On Display)',
+            'pq.aodTitle': 'AOD (Always-On Display)',
+            'pq.aodAlt': 'Pixel Quest AOD preview',
+            'pq.stagesHint': 'Each map is shown through four sky stages in order — dawn 06:20, day 12:15, sunset 17:40 and night 22:30.',
+            'pq.galleryAlt': 'Pixel Quest map demos',
             'archive.eyebrow': '~ 2025 Archive',
             'archive.title': '~ 2025 Archive',
             'archive.lead': 'Four apps built up to 2025 — still free to download from GitHub Releases.',
