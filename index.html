@@ -349,10 +349,12 @@
       .project-card.gu { --p-accent: #ea580c; --p-soft: rgba(234, 88, 12, .12); }
       .project-card.vb { --p-accent: #4f46e5; --p-soft: rgba(79, 70, 229, .12); }
       .project-card.wf { --p-accent: #24292f; --p-soft: rgba(36, 41, 47, .10); }
+      .project-card.pq { --p-accent: #db2777; --p-soft: rgba(219, 39, 119, .12); }
       :root[data-theme="dark"] .project-card.ed { --p-accent: #2dd4bf; --p-soft: rgba(45, 212, 191, .14); }
       :root[data-theme="dark"] .project-card.gu { --p-accent: #fb923c; --p-soft: rgba(251, 146, 60, .14); }
       :root[data-theme="dark"] .project-card.vb { --p-accent: #a5b4fc; --p-soft: rgba(165, 180, 252, .14); }
       :root[data-theme="dark"] .project-card.wf { --p-accent: #d0d7de; --p-soft: rgba(208, 215, 222, .12); --p-on: #0a101e; }
+      :root[data-theme="dark"] .project-card.pq { --p-accent: #f472b6; --p-soft: rgba(244, 114, 182, .14); }
 
       .project-head { display: flex; align-items: flex-start; gap: 16px; }
       .project-icon {
@@ -597,13 +599,13 @@
       <div class="container hero-inner">
         <p class="eyebrow" data-i18n="hero.eyebrow">Awesome Application Factory · Open Source</p>
         <h1 data-i18n="hero.title">매일 쓰는 앱, 직접 만들고 오픈소스로 공개합니다</h1>
-        <p class="lead" data-i18n="hero.lead">광고도, 계정도, 서버도 없이 기기 안에서 동작하는 안드로이드 앱과 워치페이스를 만듭니다. 2026년 현재의 네 프로젝트와 2025년까지의 아카이브를 한곳에 모았습니다.</p>
+        <p class="lead" data-i18n="hero.lead">광고도, 계정도, 서버도 없이 기기 안에서 동작하는 안드로이드 앱과 워치페이스를 만듭니다. 2026년 현재의 다섯 프로젝트와 2025년까지의 아카이브를 한곳에 모았습니다.</p>
         <div class="hero-actions">
           <a class="btn primary hero-btn" href="#current" data-i18n="hero.cta1">2026 프로젝트 보기</a>
           <a class="btn hero-btn ext" href="https://github.com/hanjoongcho" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta2">GitHub 둘러보기</a>
         </div>
         <ul class="stats">
-          <li><strong>4</strong><span data-i18n="stats.1">현재 프로젝트</span></li>
+          <li><strong>5</strong><span data-i18n="stats.1">현재 프로젝트</span></li>
           <li><strong>4</strong><span data-i18n="stats.2">아카이브 앱</span></li>
           <li><strong>2017</strong><span data-i18n="stats.3">시작 연도</span></li>
           <li><strong>0</strong><span data-i18n="stats.4">광고 · 계정 없음</span></li>
@@ -616,20 +618,20 @@
         <header class="section-head">
           <p class="section-eyebrow" data-i18n="current.eyebrow">2026 ~ Present</p>
           <h2 id="current-title" data-i18n="current.title">2026 ~ 현재 프로젝트</h2>
-          <p data-i18n="current.lead">지금 활발히 개발 중인 최신 앱 네 가지입니다. 모두 광고와 인앱 결제 없이 GPL-3.0으로 공개됩니다.</p>
+          <p data-i18n="current.lead">지금 활발히 개발 중인 최신 프로젝트 다섯 가지입니다. 모두 광고와 인앱 결제 없이 GPL-3.0으로 공개됩니다.</p>
         </header>
 
         <!-- Easy Diary -->
         <article class="project-card ed" id="easydiary">
           <div class="project-head">
-            <img class="project-icon" src="repo_images/2026/easydiary/icon.png" alt="Easy Diary 앱 아이콘" data-i18n-alt="ed.iconAlt" width="64" height="64">
+            <img class="project-icon" src="repo_images/2026/easydiary/icon.png" alt="이지 다이어리 앱 아이콘" data-i18n-alt="ed.iconAlt" width="64" height="64">
             <div class="project-title-wrap">
               <div class="project-meta">
                 <span class="badge" data-i18n="ed.badge">2017 ~ 현재</span>
                 <span class="badge plain">v1.4.361.202612180</span>
                 <span class="badge plain">Android · Kotlin</span>
               </div>
-              <h3>Easy Diary</h3>
+              <h3 data-i18n="ed.name">이지 다이어리</h3>
               <p class="project-tagline" data-i18n="ed.tagline">최고의 사용자 경험을 위해 설계된 다이어리 앱 — 광고 없이, 모든 기록은 기기에만.</p>
             </div>
           </div>
@@ -649,37 +651,37 @@
             <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easydiary/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
             <a class="btn ext" href="https://github.com/hanjoongcho/aaf-easydiary/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           </div>
-          <div class="gallery" aria-label="Easy Diary screenshots">
+          <div class="gallery" aria-label="이지 다이어리 스크린샷" data-i18n-aria="ed.galleryAlt">
             <figure>
-              <video class="shot" src="repo_images/2026/easydiary/overview.mp4" poster="repo_images/2026/easydiary/overview-poster.jpg" controls muted playsinline preload="metadata" width="600" height="1300" aria-label="Easy Diary 오버뷰 영상" data-i18n-aria="ed.videoAlt"></video>
+              <video class="shot" src="repo_images/2026/easydiary/overview.mp4" poster="repo_images/2026/easydiary/overview-poster.jpg" controls muted playsinline preload="metadata" width="600" height="1300" aria-label="이지 다이어리 오버뷰 영상" data-i18n-aria="ed.videoAlt"></video>
               <figcaption data-i18n="ed.video">오버뷰 영상</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/easydiary/01-home.jpg" width="600" height="1300" alt="Easy Diary 홈 · 일기 목록" data-i18n-alt="ed.shot1">
+              <img class="shot" src="repo_images/2026/easydiary/01-home.jpg" width="600" height="1300" alt="이지 다이어리 홈 · 일기 목록" data-i18n-alt="ed.shot1">
               <figcaption data-i18n="ed.shot1">홈 · 일기 목록</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/easydiary/02-dashboard.jpg" width="600" height="1300" alt="Easy Diary 대시보드 · 통계" data-i18n-alt="ed.shot2">
+              <img class="shot" src="repo_images/2026/easydiary/02-dashboard.jpg" width="600" height="1300" alt="이지 다이어리 대시보드 · 통계" data-i18n-alt="ed.shot2">
               <figcaption data-i18n="ed.shot2">대시보드 · 통계</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/easydiary/03-markdown.jpg" width="600" height="1300" alt="Easy Diary Markdown 미리보기와 태그" data-i18n-alt="ed.shot3">
+              <img class="shot" src="repo_images/2026/easydiary/03-markdown.jpg" width="600" height="1300" alt="이지 다이어리 Markdown 미리보기와 태그" data-i18n-alt="ed.shot3">
               <figcaption data-i18n="ed.shot3">Markdown 미리보기 &amp; 태그</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/easydiary/04-themes.jpg" width="600" height="1300" alt="Easy Diary 커스텀 테마 색 설정" data-i18n-alt="ed.shot4">
+              <img class="shot" src="repo_images/2026/easydiary/04-themes.jpg" width="600" height="1300" alt="이지 다이어리 커스텀 테마 색 설정" data-i18n-alt="ed.shot4">
               <figcaption data-i18n="ed.shot4">커스텀 테마 색 설정</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/easydiary/05-symbols.jpg" width="600" height="1300" alt="Easy Diary 커스텀 심벌 선택기" data-i18n-alt="ed.shot5">
+              <img class="shot" src="repo_images/2026/easydiary/05-symbols.jpg" width="600" height="1300" alt="이지 다이어리 커스텀 심벌 선택기" data-i18n-alt="ed.shot5">
               <figcaption data-i18n="ed.shot5">커스텀 심벌 선택기</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/easydiary/06-photos.jpg" width="600" height="1300" alt="Easy Diary 사진 첨부" data-i18n-alt="ed.shot6">
+              <img class="shot" src="repo_images/2026/easydiary/06-photos.jpg" width="600" height="1300" alt="이지 다이어리 사진 첨부" data-i18n-alt="ed.shot6">
               <figcaption data-i18n="ed.shot6">사진 첨부</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/easydiary/07-postcard.jpg" width="600" height="1300" alt="Easy Diary 다이어리 엽서" data-i18n-alt="ed.shot7">
+              <img class="shot" src="repo_images/2026/easydiary/07-postcard.jpg" width="600" height="1300" alt="이지 다이어리 엽서" data-i18n-alt="ed.shot7">
               <figcaption data-i18n="ed.shot7">다이어리 엽서</figcaption>
             </figure>
           </div>
@@ -688,14 +690,14 @@
         <!-- Gugudan -->
         <article class="project-card gu" id="gugudan">
           <div class="project-head">
-            <img class="project-icon" src="repo_images/2026/gugudan/icon.svg" alt="Gugudan 앱 아이콘" data-i18n-alt="gu.iconAlt" width="64" height="64">
+            <img class="project-icon" src="repo_images/2026/gugudan/icon.svg" alt="구구단 게임 앱 아이콘" data-i18n-alt="gu.iconAlt" width="64" height="64">
             <div class="project-title-wrap">
               <div class="project-meta">
                 <span class="badge" data-i18n="gu.badge">2026 · Jetpack Compose</span>
                 <span class="badge plain">v0.9.0</span>
                 <span class="badge plain">GPL-3.0</span>
               </div>
-              <h3>Gugudan</h3>
+              <h3 data-i18n="gu.name">구구단 게임</h3>
               <p class="project-tagline" data-i18n="gu.tagline">2~9단, 도전하면 10~19단까지 — 세 가지 모드와 기기 안 명예의 전당을 갖춘 구구단 게임.</p>
             </div>
           </div>
@@ -713,7 +715,7 @@
             <a class="btn ext" href="https://github.com/hanjoongcho/gugudan" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn ext" href="https://github.com/hanjoongcho/gugudan/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
           </div>
-          <div class="gallery" aria-label="Gugudan screenshots">
+          <div class="gallery" aria-label="구구단 게임 스크린샷" data-i18n-aria="gu.galleryAlt">
             <figure>
               <img class="shot" src="repo_images/2026/gugudan/01-home.jpg" data-src-ko="repo_images/2026/gugudan/01-home.jpg" data-src-en="repo_images/2026/gugudan/en/01-home.jpg" width="600" height="1300" alt="구구단 게임 홈 · 모드 선택" data-i18n-alt="gu.shot1">
               <figcaption data-i18n="gu.shot1">홈 · 모드 선택</figcaption>
@@ -740,14 +742,14 @@
         <!-- Vocabook -->
         <article class="project-card vb" id="vocabook">
           <div class="project-head">
-            <img class="project-icon" src="repo_images/2026/vocabook/icon.png" alt="Vocabook 앱 아이콘" data-i18n-alt="vb.iconAlt" width="64" height="64">
+            <img class="project-icon" src="repo_images/2026/vocabook/icon.png" alt="단어장 앱 아이콘" data-i18n-alt="vb.iconAlt" width="64" height="64">
             <div class="project-title-wrap">
               <div class="project-meta">
                 <span class="badge" data-i18n="vb.badge">2026 · Jetpack Compose</span>
                 <span class="badge plain">v0.7.0</span>
                 <span class="badge plain">GPL-3.0</span>
               </div>
-              <h3>Vocabook</h3>
+              <h3 data-i18n="vb.name">단어장</h3>
               <p class="project-tagline" data-i18n="vb.tagline">직접 만드는 영어 단어장 — 플래시카드, 발음, 퀴즈, 복습 주기까지.</p>
             </div>
           </div>
@@ -765,25 +767,25 @@
             <a class="btn ext" href="https://github.com/hanjoongcho/vocabook" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn ext" href="https://github.com/hanjoongcho/vocabook/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
           </div>
-          <div class="gallery" aria-label="Vocabook screenshots">
+          <div class="gallery" aria-label="단어장 스크린샷" data-i18n-aria="vb.galleryAlt">
             <figure>
-              <img class="shot" src="repo_images/2026/vocabook/01-home-top.jpg" data-src-ko="repo_images/2026/vocabook/01-home-top.jpg" data-src-en="repo_images/2026/vocabook/en/01-home-top.jpg" width="600" height="1300" alt="보카북 홈 · 학습 현황" data-i18n-alt="vb.shot1">
+              <img class="shot" src="repo_images/2026/vocabook/01-home-top.jpg" data-src-ko="repo_images/2026/vocabook/01-home-top.jpg" data-src-en="repo_images/2026/vocabook/en/01-home-top.jpg" width="600" height="1300" alt="단어장 홈 · 학습 현황" data-i18n-alt="vb.shot1">
               <figcaption data-i18n="vb.shot1">홈 · 학습 현황</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/vocabook/02-home-decks.jpg" data-src-ko="repo_images/2026/vocabook/02-home-decks.jpg" data-src-en="repo_images/2026/vocabook/en/02-home-decks.jpg" width="600" height="1300" alt="보카북 홈 · 단어장" data-i18n-alt="vb.shot2">
+              <img class="shot" src="repo_images/2026/vocabook/02-home-decks.jpg" data-src-ko="repo_images/2026/vocabook/02-home-decks.jpg" data-src-en="repo_images/2026/vocabook/en/02-home-decks.jpg" width="600" height="1300" alt="단어장 홈 · 단어장 목록" data-i18n-alt="vb.shot2">
               <figcaption data-i18n="vb.shot2">홈 · 단어장</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/vocabook/03-deck-detail.jpg" data-src-ko="repo_images/2026/vocabook/03-deck-detail.jpg" data-src-en="repo_images/2026/vocabook/en/03-deck-detail.jpg" width="600" height="1300" alt="보카북 단어장 상세" data-i18n-alt="vb.shot3">
+              <img class="shot" src="repo_images/2026/vocabook/03-deck-detail.jpg" data-src-ko="repo_images/2026/vocabook/03-deck-detail.jpg" data-src-en="repo_images/2026/vocabook/en/03-deck-detail.jpg" width="600" height="1300" alt="단어장 상세 화면" data-i18n-alt="vb.shot3">
               <figcaption data-i18n="vb.shot3">단어장 상세</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/vocabook/04-flashcard-front.jpg" data-src-ko="repo_images/2026/vocabook/04-flashcard-front.jpg" data-src-en="repo_images/2026/vocabook/en/04-flashcard-front.jpg" width="600" height="1300" alt="보카북 플래시카드 앞면" data-i18n-alt="vb.shot4">
+              <img class="shot" src="repo_images/2026/vocabook/04-flashcard-front.jpg" data-src-ko="repo_images/2026/vocabook/04-flashcard-front.jpg" data-src-en="repo_images/2026/vocabook/en/04-flashcard-front.jpg" width="600" height="1300" alt="단어장 플래시카드 앞면" data-i18n-alt="vb.shot4">
               <figcaption data-i18n="vb.shot4">플래시카드 앞면</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="repo_images/2026/vocabook/05-flashcard-back.jpg" data-src-ko="repo_images/2026/vocabook/05-flashcard-back.jpg" data-src-en="repo_images/2026/vocabook/en/05-flashcard-back.jpg" width="600" height="1300" alt="보카북 플래시카드 뒷면" data-i18n-alt="vb.shot5">
+              <img class="shot" src="repo_images/2026/vocabook/05-flashcard-back.jpg" data-src-ko="repo_images/2026/vocabook/05-flashcard-back.jpg" data-src-en="repo_images/2026/vocabook/en/05-flashcard-back.jpg" width="600" height="1300" alt="단어장 플래시카드 뒷면" data-i18n-alt="vb.shot5">
               <figcaption data-i18n="vb.shot5">플래시카드 뒷면</figcaption>
             </figure>
           </div>
@@ -792,14 +794,14 @@
         <!-- Watchface Octocat -->
         <article class="project-card wf" id="watchface">
           <div class="project-head">
-            <img class="project-icon" src="repo_images/2026/watchface/icon.png" alt="Watchface Octocat 아이콘" data-i18n-alt="wf.iconAlt" width="64" height="64">
+            <img class="project-icon" src="repo_images/2026/watchface/icon.png" alt="옥토캣 워치페이스 아이콘" data-i18n-alt="wf.iconAlt" width="64" height="64">
             <div class="project-title-wrap">
               <div class="project-meta">
                 <span class="badge" data-i18n="wf.badge">Galaxy Watch 7 · Wear OS 5+</span>
                 <span class="badge plain">v0.2.12</span>
                 <span class="badge plain">WFF v2</span>
               </div>
-              <h3>Watchface Octocat</h3>
+              <h3 data-i18n="wf.name">옥토캣 워치페이스</h3>
               <p class="project-tagline" data-i18n="wf.tagline">갤럭시 워치7을 위한 옥토캣 워치페이스 — 하나의 APK에 세 가지 스타일.</p>
             </div>
           </div>
@@ -816,7 +818,7 @@
             <a class="btn ext" href="https://github.com/hanjoongcho/watchface-octocat" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn ext" href="https://github.com/hanjoongcho/watchface-octocat/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
           </div>
-          <div class="gallery square" aria-label="Watchface Octocat styles">
+          <div class="gallery square" aria-label="옥토캣 워치페이스 스타일" data-i18n-aria="wf.galleryAlt">
             <figure>
               <img class="shot" src="repo_images/2026/watchface/preview.png" width="540" height="540" alt="Octocat Dark 스타일" data-i18n-alt="wf.shot1">
               <figcaption data-i18n="wf.shot1">Octocat Dark</figcaption>
@@ -828,6 +830,66 @@
             <figure>
               <img class="shot" src="repo_images/2026/watchface/preview-dev-mono.png" width="540" height="540" alt="GitHub Dev Mono 스타일" data-i18n-alt="wf.shot3">
               <figcaption data-i18n="wf.shot3">GitHub Dev Mono</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Pixel Quest -->
+        <article class="project-card pq" id="pixelquest">
+          <div class="project-head">
+            <img class="project-icon" src="repo_images/2026/pixel-quest/icon.png" alt="Pixel Quest 아이콘" data-i18n-alt="pq.iconAlt" width="64" height="64">
+            <div class="project-title-wrap">
+              <div class="project-meta">
+                <span class="badge" data-i18n="pq.badge">Galaxy Watch 7 · Wear OS 5+</span>
+                <span class="badge plain">v0.1.1</span>
+                <span class="badge plain">WFF v2</span>
+              </div>
+              <h3 data-i18n="pq.name">Pixel Quest</h3>
+              <p class="project-tagline" data-i18n="pq.tagline">픽셀 퀘스트 — 갤럭시 워치7을 위한 레트로 픽셀 RPG 워치페이스, APK 하나에 여섯 개의 픽셀 세계.</p>
+            </div>
+          </div>
+          <p class="project-desc" data-i18n="pq.desc">Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 담겨 워치가 직접 그립니다. 오늘의 목표 걸음수가 여정이 되어, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 세 개의 체크포인트 깃발을 지나 100%에서 폭죽과 함께 도착합니다. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남습니다.</p>
+          <ul class="features">
+            <li><strong data-i18n="pq.f1t">여섯 개의 맵 스킨</strong><span data-i18n="pq.f1d">숲 마을, 해변 등대, 설산 오두막, 사막 오아시스, 우주 기지, 벚꽃 마을 — 워치의 꾸미기(Customize)에서 고릅니다.</span></li>
+            <li><strong data-i18n="pq.f2t">걸음수로 걷는 여정</strong><span data-i18n="pq.f2d">목표에 다가갈수록 캐릭터가 길을 따라 0%에서 100%까지 이동하고, 25·50·75% 체크포인트 깃발과 100% 도착 폭죽이 기다립니다.</span></li>
+            <li><strong data-i18n="pq.f3t">시간에 따라 바뀌는 하늘</strong><span data-i18n="pq.f3d">새벽 05:30–07:29, 낮 07:30–16:29, 노을 16:30–19:29, 밤 19:30–05:29 — 태양과 달이 시계와 깃발을 피한 궤도를 돕니다.</span></li>
+            <li><strong data-i18n="pq.f4t">캐릭터 상태 · RPG HUD</strong><span data-i18n="pq.f4d">걷기 6fps, 심박수 120 이상이면 달리기 10fps, 100% 축하 애니메이션. 시간, 걸음수/목표, 심박수(구간별 하트 색), 진행바를 보여 줍니다.</span></li>
+            <li><strong data-i18n="pq.f5t">AOD · 순수 WFF v2</strong><span data-i18n="pq.f5d">AOD에서는 어두운 시계와 점선 길, 정지 실루엣, 진행률만 남기고 코드는 전혀 실행하지 않습니다. minSdk 34(Wear OS 5+).</span></li>
+            <li><strong data-i18n="pq.f6t">서명 APK 자동 릴리스</strong><span data-i18n="pq.f6d">v0.1.1 첫 정식 서명 릴리스. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올립니다. 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정합니다.</span></li>
+          </ul>
+          <div class="links">
+            <a class="btn primary ext" href="https://github.com/hanjoongcho/watchface-pixel-quest/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/watchface-pixel-quest" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn ext" href="https://github.com/hanjoongcho/watchface-pixel-quest/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spec</a>
+          </div>
+          <div class="gallery square" aria-label="Pixel Quest 맵" data-i18n-aria="pq.galleryAlt">
+            <figure>
+              <img class="shot" src="repo_images/2026/pixel-quest/preview-forest-watch.png" width="540" height="540" alt="숲 마을 스킨 워치" data-i18n-alt="pq.shot1">
+              <figcaption data-i18n="pq.shot1">숲 마을</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/pixel-quest/preview-beach.png" width="540" height="540" alt="해변 등대 스킨" data-i18n-alt="pq.shot2">
+              <figcaption data-i18n="pq.shot2">해변 등대</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/pixel-quest/preview-snow.png" width="540" height="540" alt="설산 오두막 스킨" data-i18n-alt="pq.shot3">
+              <figcaption data-i18n="pq.shot3">설산 오두막</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/pixel-quest/preview-desert.png" width="540" height="540" alt="사막 오아시스 스킨" data-i18n-alt="pq.shot4">
+              <figcaption data-i18n="pq.shot4">사막 오아시스</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/pixel-quest/preview-space.png" width="540" height="540" alt="우주 기지 스킨" data-i18n-alt="pq.shot5">
+              <figcaption data-i18n="pq.shot5">우주 기지</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/pixel-quest/preview-blossom.png" width="540" height="540" alt="벚꽃 마을 스킨" data-i18n-alt="pq.shot6">
+              <figcaption data-i18n="pq.shot6">벚꽃 마을</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="repo_images/2026/pixel-quest/preview-aod-watch.png" width="540" height="540" alt="Pixel Quest AOD 화면" data-i18n-alt="pq.shot7">
+              <figcaption data-i18n="pq.shot7">AOD (앰비언트)</figcaption>
             </figure>
           </div>
         </article>
@@ -907,7 +969,7 @@
           </article>
         </div>
 
-        <p class="archive-note" data-i18n="archive.note">Easy Diary는 2017년에 시작해 2026년 현재까지 이어지는 프로젝트라 위의 2026 ~ 현재 섹션에 소개했습니다.</p>
+        <p class="archive-note" data-i18n="archive.note">이지 다이어리는 2017년에 시작해 2026년 현재까지 이어지는 프로젝트라 위의 2026 ~ 현재 섹션에 소개했습니다.</p>
       </section>
     </main>
 
@@ -937,7 +999,7 @@
             'theme.toggle': '라이트/다크 모드 전환',
             'hero.eyebrow': 'Awesome Application Factory · Open Source',
             'hero.title': '매일 쓰는 앱, 직접 만들고 오픈소스로 공개합니다',
-            'hero.lead': '광고도, 계정도, 서버도 없이 기기 안에서 동작하는 안드로이드 앱과 워치페이스를 만듭니다. 2026년 현재의 네 프로젝트와 2025년까지의 아카이브를 한곳에 모았습니다.',
+            'hero.lead': '광고도, 계정도, 서버도 없이 기기 안에서 동작하는 안드로이드 앱과 워치페이스를 만듭니다. 2026년 현재의 다섯 프로젝트와 2025년까지의 아카이브를 한곳에 모았습니다.',
             'hero.cta1': '2026 프로젝트 보기',
             'hero.cta2': 'GitHub 둘러보기',
             'stats.1': '현재 프로젝트',
@@ -946,8 +1008,10 @@
             'stats.4': '광고 · 계정 없음',
             'current.eyebrow': '2026 ~ Present',
             'current.title': '2026 ~ 현재 프로젝트',
-            'current.lead': '지금 활발히 개발 중인 최신 앱 네 가지입니다. 모두 광고와 인앱 결제 없이 GPL-3.0으로 공개됩니다.',
-            'ed.iconAlt': 'Easy Diary 앱 아이콘',
+            'current.lead': '지금 활발히 개발 중인 최신 프로젝트 다섯 가지입니다. 모두 광고와 인앱 결제 없이 GPL-3.0으로 공개됩니다.',
+            'ed.name': '이지 다이어리',
+            'ed.galleryAlt': '이지 다이어리 스크린샷',
+            'ed.iconAlt': '이지 다이어리 앱 아이콘',
             'ed.badge': '2017 ~ 현재',
             'ed.tagline': '최고의 사용자 경험을 위해 설계된 다이어리 앱 — 광고 없이, 모든 기록은 기기에만.',
             'ed.desc': '2017년부터 혼자 개발·운영해 온 안드로이드 일기 앱입니다. Compose 대시보드, 히트맵이 딸린 라이팅 스트릭, 움직이는 GIF까지 지원하는 커스텀 심벌, 비밀번호를 건 AES-256 암호화 백업, 192가지 컬러 테마, Markdown 작성, 엽서 보내기까지 한 앱에 담았습니다.',
@@ -971,8 +1035,10 @@
             'ed.shot6': '사진 첨부',
             'ed.shot7': '다이어리 엽서',
             'ed.video': '오버뷰 영상',
-            'ed.videoAlt': 'Easy Diary 오버뷰 영상',
-            'gu.iconAlt': 'Gugudan 앱 아이콘',
+            'ed.videoAlt': '이지 다이어리 오버뷰 영상',
+            'gu.name': '구구단 게임',
+            'gu.galleryAlt': '구구단 게임 스크린샷',
+            'gu.iconAlt': '구구단 게임 앱 아이콘',
             'gu.badge': '2026 · Jetpack Compose',
             'gu.tagline': '2~9단, 도전하면 10~19단까지 — 세 가지 모드와 기기 안 명예의 전당을 갖춘 구구단 게임.',
             'gu.desc': 'Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 구구단 학습 게임입니다. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드, 4지선다와 직접 입력, 오답 노트, 단별 정복 별점, 60초 타임어택·10문제 최단시간 명예의 전당 Top 10까지 모두 기기 안에서 동작합니다.',
@@ -993,7 +1059,9 @@
             'gu.shot3': '플레이 · 직접 입력',
             'gu.shot4': '결과 · 단별 정복',
             'gu.shot5': '명예의 전당',
-            'vb.iconAlt': 'Vocabook 앱 아이콘',
+            'vb.name': '단어장',
+            'vb.galleryAlt': '단어장 스크린샷',
+            'vb.iconAlt': '단어장 앱 아이콘',
             'vb.badge': '2026 · Jetpack Compose',
             'vb.tagline': '직접 만드는 영어 단어장 — 플래시카드, 발음, 퀴즈, 복습 주기까지.',
             'vb.desc': 'Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 영단어 암기 앱입니다. 단어를 직접 넣거나 CSV·클립보드 JSON으로 한꺼번에 가져와 단어장별로 모으고, 3D 플래시카드·TTS 발음·4지선다/스펠링 퀴즈·오답 노트·SRS 오늘의 복습·학습 통계 대시보드·학습자 프로필까지 모두 기기 안에서 동작합니다. 첫 실행 시 초등 저학년 기초 단어 100개가 주제별 4권으로 준비됩니다.',
@@ -1014,7 +1082,9 @@
             'vb.shot3': '단어장 상세',
             'vb.shot4': '플래시카드 앞면',
             'vb.shot5': '플래시카드 뒷면',
-            'wf.iconAlt': 'Watchface Octocat 아이콘',
+            'wf.name': '옥토캣 워치페이스',
+            'wf.galleryAlt': '옥토캣 워치페이스 스타일',
+            'wf.iconAlt': '옥토캣 워치페이스 아이콘',
             'wf.badge': 'Galaxy Watch 7 · Wear OS 5+',
             'wf.tagline': '갤럭시 워치7을 위한 옥토캣 워치페이스 — 하나의 APK에 세 가지 스타일.',
             'wf.desc': 'Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 이미지·아이콘·폰트만 담겨 워치가 직접 그리고, 날짜·시계·날씨·배터리·걸음·심박·안 읽은 알림을 표시합니다. 워치의 꾸미기(Customize)에서 세 스타일을 고릅니다.',
@@ -1031,6 +1101,31 @@
             'wf.shot1': 'Octocat Dark',
             'wf.shot2': 'GitHub Dev',
             'wf.shot3': 'GitHub Dev Mono',
+            'pq.name': 'Pixel Quest',
+            'pq.iconAlt': 'Pixel Quest 아이콘',
+            'pq.badge': 'Galaxy Watch 7 · Wear OS 5+',
+            'pq.tagline': '픽셀 퀘스트 — 갤럭시 워치7을 위한 레트로 픽셀 RPG 워치페이스, APK 하나에 여섯 개의 픽셀 세계.',
+            'pq.desc': 'Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 담겨 워치가 직접 그립니다. 오늘의 목표 걸음수가 여정이 되어, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 세 개의 체크포인트 깃발을 지나 100%에서 폭죽과 함께 도착합니다. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남습니다.',
+            'pq.f1t': '여섯 개의 맵 스킨',
+            'pq.f1d': '숲 마을, 해변 등대, 설산 오두막, 사막 오아시스, 우주 기지, 벚꽃 마을 — 워치의 꾸미기(Customize)에서 고릅니다.',
+            'pq.f2t': '걸음수로 걷는 여정',
+            'pq.f2d': '목표에 다가갈수록 캐릭터가 길을 따라 0%에서 100%까지 이동하고, 25·50·75% 체크포인트 깃발과 100% 도착 폭죽이 기다립니다.',
+            'pq.f3t': '시간에 따라 바뀌는 하늘',
+            'pq.f3d': '새벽 05:30–07:29, 낮 07:30–16:29, 노을 16:30–19:29, 밤 19:30–05:29 — 태양과 달이 시계와 깃발을 피한 궤도를 돕니다.',
+            'pq.f4t': '캐릭터 상태 · RPG HUD',
+            'pq.f4d': '걷기 6fps, 심박수 120 이상이면 달리기 10fps, 100% 축하 애니메이션. 시간, 걸음수/목표, 심박수(구간별 하트 색), 진행바를 보여 줍니다.',
+            'pq.f5t': 'AOD · 순수 WFF v2',
+            'pq.f5d': 'AOD에서는 어두운 시계와 점선 길, 정지 실루엣, 진행률만 남기고 코드는 전혀 실행하지 않습니다. minSdk 34(Wear OS 5+).',
+            'pq.f6t': '서명 APK 자동 릴리스',
+            'pq.f6d': 'v0.1.1 첫 정식 서명 릴리스. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올립니다. 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정합니다.',
+            'pq.shot1': '숲 마을',
+            'pq.shot2': '해변 등대',
+            'pq.shot3': '설산 오두막',
+            'pq.shot4': '사막 오아시스',
+            'pq.shot5': '우주 기지',
+            'pq.shot6': '벚꽃 마을',
+            'pq.shot7': 'AOD (앰비언트)',
+            'pq.galleryAlt': 'Pixel Quest 맵',
             'archive.eyebrow': '~ 2025 Archive',
             'archive.title': '~ 2025 아카이브',
             'archive.lead': '2025년까지 만들어 온 네 가지 앱입니다. 지금도 GitHub Releases에서 무료로 내려받을 수 있습니다.',
@@ -1048,7 +1143,7 @@
             'am.desc': '유소년 스포츠 클럽 관리 프로그램입니다. V1.1은 스포츠클럽 코치(교사)용으로 수업장소·팀·팀원·출결 관리를 제공하며, 가입 없이 바로 사용합니다.',
             'am.alt': 'Awesome Manager 앱 화면',
             'am.alt2': 'Awesome Manager 사용자 유형별 로그인',
-            'archive.note': 'Easy Diary는 2017년에 시작해 2026년 현재까지 이어지는 프로젝트라 위의 2026 ~ 현재 섹션에 소개했습니다.',
+            'archive.note': '이지 다이어리는 2017년에 시작해 2026년 현재까지 이어지는 프로젝트라 위의 2026 ~ 현재 섹션에 소개했습니다.',
             'footer.lead': 'Awesome Application Factory — 광고와 계정 없는 오픈소스 앱.'
           },
           en: {
@@ -1061,7 +1156,7 @@
             'theme.toggle': 'Toggle light/dark theme',
             'hero.eyebrow': 'Awesome Application Factory · Open Source',
             'hero.title': 'Everyday apps, built in the open',
-            'hero.lead': 'Android apps and a Wear OS watch face that run entirely on your device — no ads, no accounts, no servers. Here are the four current 2026 projects and the archive of what came before.',
+            'hero.lead': 'Android apps and Wear OS watch faces that run entirely on your device — no ads, no accounts, no servers. Here are the five current 2026 projects and the archive of what came before.',
             'hero.cta1': 'See 2026 projects',
             'hero.cta2': 'Browse GitHub',
             'stats.1': 'Current projects',
@@ -1070,7 +1165,9 @@
             'stats.4': 'Ads · accounts',
             'current.eyebrow': '2026 ~ Present',
             'current.title': '2026 ~ Present',
-            'current.lead': 'Four apps in active development — all free of ads and in-app purchases, released under GPL-3.0.',
+            'current.lead': 'Five projects in active development — all free of ads and in-app purchases, released under GPL-3.0.',
+            'ed.name': 'Easy Diary',
+            'ed.galleryAlt': 'Easy Diary screenshots',
             'ed.iconAlt': 'Easy Diary app icon',
             'ed.badge': '2017 ~ present',
             'ed.tagline': 'A diary app designed for the best user experience — ad-free, and every entry stays on your device.',
@@ -1096,7 +1193,9 @@
             'ed.shot7': 'Diary postcard',
             'ed.video': 'Overview video',
             'ed.videoAlt': 'Easy Diary overview video',
-            'gu.iconAlt': 'Gugudan app icon',
+            'gu.name': 'Times Table',
+            'gu.galleryAlt': 'Times Table screenshots',
+            'gu.iconAlt': 'Times Table app icon',
             'gu.badge': '2026 · Jetpack Compose',
             'gu.tagline': 'Times tables from 2–9, up to 10–19 when you dare — three game modes and a local hall of fame.',
             'gu.desc': 'A Jetpack Compose multiplication-table game built with the Pickle AI agent. Three modes — table practice, random quiz and a 60-second time attack — with multiple-choice or keypad input, a wrong-answer notebook, per-table mastery stars, and Top 10 hall-of-fame boards for time attack and fastest 10-question runs, all on the device.',
@@ -1117,7 +1216,9 @@
             'gu.shot3': 'Play · keypad',
             'gu.shot4': 'Result · mastery',
             'gu.shot5': 'Hall of fame',
-            'vb.iconAlt': 'Vocabook app icon',
+            'vb.name': 'VocaBook',
+            'vb.galleryAlt': 'VocaBook screenshots',
+            'vb.iconAlt': 'VocaBook app icon',
             'vb.badge': '2026 · Jetpack Compose',
             'vb.tagline': 'Your own English vocabulary book — flashcards, pronunciation, quizzes and spaced review.',
             'vb.desc': 'A Jetpack Compose vocabulary app built with the Pickle AI agent. Add words by hand or import them in bulk from CSV or clipboard JSON, then study with 3D flashcards and TTS pronunciation, multiple-choice or spelling quizzes, a wrong-answer notebook, SRS daily review, a study statistics dashboard and a learner profile — all on-device. First launch prepares 100 beginner words in four themed decks.',
@@ -1138,6 +1239,8 @@
             'vb.shot3': 'Deck detail',
             'vb.shot4': 'Flashcard front',
             'vb.shot5': 'Flashcard back',
+            'wf.name': 'Watchface Octocat',
+            'wf.galleryAlt': 'Watchface Octocat styles',
             'wf.iconAlt': 'Watchface Octocat icon',
             'wf.badge': 'Galaxy Watch 7 · Wear OS 5+',
             'wf.tagline': 'An Octocat watch face for the Galaxy Watch 7 — three styles in one APK.',
@@ -1155,6 +1258,31 @@
             'wf.shot1': 'Octocat Dark',
             'wf.shot2': 'GitHub Dev',
             'wf.shot3': 'GitHub Dev Mono',
+            'pq.name': 'Pixel Quest',
+            'pq.iconAlt': 'Pixel Quest icon',
+            'pq.badge': 'Galaxy Watch 7 · Wear OS 5+',
+            'pq.tagline': 'A retro pixel RPG watch face for the Galaxy Watch 7 — six pixel worlds in one APK.',
+            'pq.desc': 'A Watch Face Format (WFF) v2 watch face for the Galaxy Watch 7 and Wear OS 5+ watches. The APK carries no executable code — only XML, six pixel-art maps, character frames, icons and a font, drawn by the watch itself. Your step goal becomes a journey: on every map the character walks from the lower-left start to the upper-right destination past three checkpoint flags, arriving in a burst of confetti at 100%. A four-stage sky changes with the clock — dawn, day, sunset and night — while the map stays put.',
+            'pq.f1t': 'Six map skins',
+            'pq.f1d': 'Forest Village, Beach Lighthouse, Snowy Cabin, Desert Oasis, Space Base and Blossom Village — picked on the watch under Customize.',
+            'pq.f2t': 'Journey by steps',
+            'pq.f2d': 'The character advances along the road from 0% to 100% as steps approach the goal, past checkpoint flags at 25/50/75% and into confetti at 100%.',
+            'pq.f3t': 'Four-stage sky',
+            'pq.f3d': 'Dawn 05:30–07:29, day 07:30–16:29, sunset 16:30–19:29 and night 19:30–05:29, with the sun and moon orbiting clear of the clock and flags.',
+            'pq.f4t': 'Character states & RPG HUD',
+            'pq.f4d': 'Walking at 6 fps, running at 10 fps from 120 bpm, celebrating at 100%. Shows time, steps against goal, heart rate with band-coloured heart, and a progress bar.',
+            'pq.f5t': 'AOD & pure WFF v2',
+            'pq.f5d': 'Ambient mode keeps only a dim clock, dotted path, still silhouette and progress, with no executable code at all. minSdk 34 (Wear OS 5+).',
+            'pq.f6t': 'Signed APK releases',
+            'pq.f6d': 'v0.1.1 is the first official signed release; pushing a tag makes GitHub Actions build and sign the APK and attach it to Releases. Map, step goal, heart rate and date are set under Customize.',
+            'pq.shot1': 'Forest Village',
+            'pq.shot2': 'Beach Lighthouse',
+            'pq.shot3': 'Snowy Cabin',
+            'pq.shot4': 'Desert Oasis',
+            'pq.shot5': 'Space Base',
+            'pq.shot6': 'Blossom Village',
+            'pq.shot7': 'AOD (ambient)',
+            'pq.galleryAlt': 'Pixel Quest maps',
             'archive.eyebrow': '~ 2025 Archive',
             'archive.title': '~ 2025 Archive',
             'archive.lead': 'Four apps built up to 2025 — still free to download from GitHub Releases.',
