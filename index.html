@@ -6,6 +6,29 @@
     <meta name="color-scheme" content="light dark">
     <title>Awesome Application Factory</title>
     <meta name="description" content="Awesome Application Factory — 광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.">
+    <link rel="canonical" href="https://aafactory.github.io/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Awesome Application Factory">
+    <meta property="og:title" content="Awesome Application Factory">
+    <meta property="og:description" content="광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.">
+    <meta property="og:url" content="https://aafactory.github.io/">
+    <meta property="og:image" content="https://aafactory.github.io/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Awesome Application Factory — 이지 다이어리, 구구단 게임, 단어장, 옥토캣 워치페이스, Pixel Quest">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Awesome Application Factory">
+    <meta name="twitter:description" content="광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.">
+    <meta name="twitter:image" content="https://aafactory.github.io/assets/og-image.png">
+    <meta name="twitter:image:alt" content="Awesome Application Factory — 이지 다이어리, 구구단 게임, 단어장, 옥토캣 워치페이스, Pixel Quest">
+
     <link rel="shortcut icon" href="assets/public/favicon.ico" />
     <script>
       (function () {
@@ -588,6 +611,127 @@
       }
       .skip-link:focus { left: 12px; }
     </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://aafactory.github.io/#organization",
+          "name": "Awesome Application Factory",
+          "url": "https://aafactory.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://aafactory.github.io/images/aaf_dev.png",
+            "width": 512,
+            "height": 512
+          },
+          "sameAs": [
+            "https://github.com/AAFactory",
+            "https://github.com/hanjoongcho"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aafactory.github.io/#website",
+          "url": "https://aafactory.github.io/",
+          "name": "Awesome Application Factory",
+          "description": "광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.",
+          "inLanguage": ["ko-KR", "en-US"],
+          "publisher": { "@id": "https://aafactory.github.io/#organization" }
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://aafactory.github.io/#projects",
+          "name": "2026 ~ 현재 프로젝트",
+          "numberOfItems": 5,
+          "itemListOrder": "https://schema.org/ItemListOrderAscending",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "이지 다이어리",
+                "alternateName": "Easy Diary",
+                "description": "2017년부터 혼자 개발·운영해 온 안드로이드 일기 앱. Compose 대시보드, 커스텀 심벌, AES-256 암호화 백업, 192가지 테마, Markdown, 엽서 보내기를 지원합니다.",
+                "url": "https://github.com/hanjoongcho/aaf-easydiary",
+                "image": "https://aafactory.github.io/repo_images/2026/easydiary/icon.png",
+                "applicationCategory": "ProductivityApplication",
+                "operatingSystem": "Android",
+                "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "구구단 게임",
+                "alternateName": "Times Table",
+                "description": "2~9단, 확장 10~19단까지 연습하는 Jetpack Compose 구구단 게임. 단별 연습·랜덤 퀴즈·60초 타임어택, 오답 노트, 단별 별점, 명예의 전당.",
+                "url": "https://github.com/hanjoongcho/gugudan",
+                "image": "https://aafactory.github.io/repo_images/2026/gugudan/icon.svg",
+                "applicationCategory": "GameApplication",
+                "operatingSystem": "Android",
+                "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "단어장",
+                "alternateName": "VocaBook",
+                "description": "플래시카드, TTS 발음, 4지선다·스펠링 퀴즈, SRS 복습 주기, 학습 통계를 담은 Jetpack Compose 영단어 암기 앱.",
+                "url": "https://github.com/hanjoongcho/vocabook",
+                "image": "https://aafactory.github.io/repo_images/2026/vocabook/icon.png",
+                "applicationCategory": "EducationalApplication",
+                "operatingSystem": "Android",
+                "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "옥토캣 워치페이스",
+                "alternateName": "Watchface Octocat",
+                "description": "Galaxy Watch 7·Wear OS 5+용 Watch Face Format v2 옥토캣 워치페이스. 스타일 3종, 실시간 날씨·배터리·걸음·심박, AOD.",
+                "url": "https://github.com/hanjoongcho/watchface-octocat",
+                "image": "https://aafactory.github.io/repo_images/2026/watchface/icon.png",
+                "applicationCategory": "LifestyleApplication",
+                "operatingSystem": "Wear OS 5+",
+                "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Pixel Quest",
+                "description": "Galaxy Watch 7·Wear OS 5+용 레트로 픽셀 RPG 워치페이스. 걸음수로 걷는 여정, 맵 6종, 시간에 따라 바뀌는 하늘, AOD.",
+                "url": "https://github.com/hanjoongcho/watchface-pixel-quest",
+                "image": "https://aafactory.github.io/repo_images/2026/pixel-quest/icon.png",
+                "applicationCategory": "LifestyleApplication",
+                "operatingSystem": "Wear OS 5+",
+                "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body id="top">
     <a class="skip-link" href="#current">2026 ~ 현재</a>
