@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>Awesome Application Factory</title>
-    <meta name="description" content="Awesome Application Factory — 광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.">
+    <meta name="description" content="광고 싫고, 회원가입 귀찮고, 서버비도 아까워서 다 오프라인으로 만들었어요. 지금 굴리는 5개랑 옛날 추억의 아카이브 4개를 한곳에 모아 뒀어요.">
     <link rel="canonical" href="https://aafactory.github.io/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Awesome Application Factory">
     <meta property="og:title" content="Awesome Application Factory">
-    <meta property="og:description" content="광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.">
+    <meta property="og:description" content="광고 싫고, 회원가입 귀찮고, 서버비도 아까워서 다 오프라인으로 만들었어요. 지금 굴리는 5개랑 옛날 추억의 아카이브 4개를 한곳에 모아 뒀어요.">
     <meta property="og:url" content="https://aafactory.github.io/">
     <meta property="og:image" content="https://aafactory.github.io/assets/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -25,7 +25,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Awesome Application Factory">
-    <meta name="twitter:description" content="광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.">
+    <meta name="twitter:description" content="광고 싫고, 회원가입 귀찮고, 서버비도 아까워서 다 오프라인으로 만들었어요. 지금 굴리는 5개랑 옛날 추억의 아카이브 4개를 한곳에 모아 뒀어요.">
     <meta name="twitter:image" content="https://aafactory.github.io/assets/og-image.png">
     <meta name="twitter:image:alt" content="Awesome Application Factory — 이지 다이어리, 구구단 게임, 단어장, 옥토캣 워치페이스, Pixel Quest">
 
@@ -492,8 +492,9 @@
       }
       .gallery.square {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px 12px;
+        grid-template-columns: repeat(3, minmax(0, 240px));
+        justify-content: center;
+        gap: 14px 16px;
         overflow: visible;
         scroll-snap-type: none;
         padding: 4px 0 0;
@@ -510,7 +511,8 @@
       .gallery.square.single { grid-template-columns: minmax(0, 240px); justify-content: center; }
       .gallery.strips {
         display: grid;
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 960px);
+        justify-content: center;
         gap: 16px;
         overflow: visible;
         scroll-snap-type: none;
@@ -637,14 +639,14 @@
           "@id": "https://aafactory.github.io/#website",
           "url": "https://aafactory.github.io/",
           "name": "Awesome Application Factory",
-          "description": "광고와 계정 없이 기기 안에서 동작하는 오픈소스 안드로이드 앱과 워치페이스.",
+          "description": "광고 싫고, 회원가입 귀찮고, 서버비도 아까워서 다 오프라인으로 만들었어요. 지금 굴리는 5개랑 옛날 추억의 아카이브 4개를 한곳에 모아 뒀어요.",
           "inLanguage": ["ko-KR", "en-US"],
           "publisher": { "@id": "https://aafactory.github.io/#organization" }
         },
         {
           "@type": "ItemList",
           "@id": "https://aafactory.github.io/#projects",
-          "name": "2026 ~ 현재 프로젝트",
+          "name": "2026 ~ 현재, 지금 만드는 것들",
           "numberOfItems": 5,
           "itemListOrder": "https://schema.org/ItemListOrderAscending",
           "itemListElement": [
@@ -655,7 +657,7 @@
                 "@type": "SoftwareApplication",
                 "name": "이지 다이어리",
                 "alternateName": "Easy Diary",
-                "description": "2017년부터 혼자 개발·운영해 온 안드로이드 일기 앱. Compose 대시보드, 커스텀 심벌, AES-256 암호화 백업, 192가지 테마, Markdown, 엽서 보내기를 지원합니다.",
+                "description": "2017년부터 혼자 만들고 고쳐 온 안드로이드 일기 앱. 잔디맵 대시보드, GIF까지 되는 커스텀 심벌, AES-256 암호화 ZIP 백업, 테마 192개, Markdown, 엽서 보내기까지 들어 있어요.",
                 "url": "https://github.com/hanjoongcho/aaf-easydiary",
                 "image": "https://aafactory.github.io/repo_images/2026/easydiary/icon.png",
                 "applicationCategory": "ProductivityApplication",
@@ -671,7 +673,7 @@
                 "@type": "SoftwareApplication",
                 "name": "구구단 게임",
                 "alternateName": "Times Table",
-                "description": "2~9단, 확장 10~19단까지 연습하는 Jetpack Compose 구구단 게임. 단별 연습·랜덤 퀴즈·60초 타임어택, 오답 노트, 단별 별점, 명예의 전당.",
+                "description": "2~9단, 도전하면 10~19단까지. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드에 오답 노트, 단별 별점, 명예의 전당까지 있는 Jetpack Compose 구구단 게임.",
                 "url": "https://github.com/hanjoongcho/gugudan",
                 "image": "https://aafactory.github.io/repo_images/2026/gugudan/icon.svg",
                 "applicationCategory": "GameApplication",
@@ -687,7 +689,7 @@
                 "@type": "SoftwareApplication",
                 "name": "단어장",
                 "alternateName": "VocaBook",
-                "description": "플래시카드, TTS 발음, 4지선다·스펠링 퀴즈, SRS 복습 주기, 학습 통계를 담은 Jetpack Compose 영단어 암기 앱.",
+                "description": "플래시카드, TTS 발음, 4지선다·스펠링 퀴즈, SRS 복습 주기, 학습 통계까지 들어 있는 Jetpack Compose 영단어 암기 앱.",
                 "url": "https://github.com/hanjoongcho/vocabook",
                 "image": "https://aafactory.github.io/repo_images/2026/vocabook/icon.png",
                 "applicationCategory": "EducationalApplication",
@@ -703,7 +705,7 @@
                 "@type": "SoftwareApplication",
                 "name": "옥토캣 워치페이스",
                 "alternateName": "Watchface Octocat",
-                "description": "Galaxy Watch 7·Wear OS 5+용 Watch Face Format v2 옥토캣 워치페이스. 스타일 3종, 실시간 날씨·배터리·걸음·심박, AOD.",
+                "description": "Galaxy Watch 7·Wear OS 5+용 Watch Face Format v2 옥토캣 워치페이스. 스타일 3종에 실시간 날씨·배터리·걸음·심박, AOD까지.",
                 "url": "https://github.com/hanjoongcho/watchface-octocat",
                 "image": "https://aafactory.github.io/repo_images/2026/watchface/icon.png",
                 "applicationCategory": "LifestyleApplication",
@@ -742,7 +744,7 @@
           <img class="brand-logo" src="images/aaf_dev.png" alt="Awesome Application Factory" width="38" height="38">
           <span class="brand-text">
             <strong>Awesome Application Factory</strong>
-            <small data-i18n="brand.tag">오픈소스 앱 스튜디오</small>
+            <small data-i18n="brand.tag">혼자 굴리는 앱 공장</small>
           </span>
         </a>
 
@@ -775,17 +777,17 @@
     <section class="hero">
       <div class="container hero-inner">
         <p class="eyebrow" data-i18n="hero.eyebrow">Awesome Application Factory · Open Source</p>
-        <h1 data-i18n="hero.title">매일 쓰는 앱, 직접 만들고 오픈소스로 공개합니다</h1>
-        <p class="lead" data-i18n="hero.lead">광고도, 계정도, 서버도 없이 기기 안에서 동작하는 안드로이드 앱과 워치페이스를 만듭니다. 2026년 현재의 다섯 프로젝트와 2025년까지의 아카이브를 한곳에 모았습니다.</p>
+        <h1 data-i18n="hero.title">내가 쓰려고 만든 앱, 그냥 같이 써요</h1>
+        <p class="lead" data-i18n="hero.lead">광고 싫고, 회원가입 귀찮고, 서버비도 아까워서 다 오프라인으로 만들었어요. 지금 굴리는 5개랑 옛날 추억의 아카이브 4개를 한곳에 모아 뒀어요.</p>
         <div class="hero-actions">
-          <a class="btn primary hero-btn" href="#current" data-i18n="hero.cta1">2026 프로젝트 보기</a>
-          <a class="btn hero-btn ext" href="https://github.com/hanjoongcho" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta2">GitHub 둘러보기</a>
+          <a class="btn primary hero-btn" href="#current" data-i18n="hero.cta1">2026 프로젝트 구경하기</a>
+          <a class="btn hero-btn ext" href="https://github.com/hanjoongcho" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta2">GitHub 구경가기</a>
         </div>
         <ul class="stats">
-          <li><strong>5</strong><span data-i18n="stats.1">현재 프로젝트</span></li>
+          <li><strong>5</strong><span data-i18n="stats.1">요즘 프로젝트</span></li>
           <li><strong>4</strong><span data-i18n="stats.2">아카이브 앱</span></li>
-          <li><strong>2017</strong><span data-i18n="stats.3">시작 연도</span></li>
-          <li><strong>0</strong><span data-i18n="stats.4">광고 · 계정 없음</span></li>
+          <li><strong>2017</strong><span data-i18n="stats.3">첫 앱 만든 해</span></li>
+          <li><strong>0</strong><span data-i18n="stats.4">광고 · 계정</span></li>
         </ul>
       </div>
     </section>
@@ -794,8 +796,8 @@
       <section class="section" id="current" aria-labelledby="current-title">
         <header class="section-head">
           <p class="section-eyebrow" data-i18n="current.eyebrow">2026 ~ Present</p>
-          <h2 id="current-title" data-i18n="current.title">2026 ~ 현재 프로젝트</h2>
-          <p data-i18n="current.lead">지금 활발히 개발 중인 최신 프로젝트 다섯 가지입니다. 모두 광고와 인앱 결제 없이 GPL-3.0으로 공개됩니다.</p>
+          <h2 id="current-title" data-i18n="current.title">2026 ~ 현재, 지금 만드는 것들</h2>
+          <p data-i18n="current.lead">요즘 제일 손이 많이 가는 5형제예요. 광고도 인앱 결제도 없고, 코드도 GPL-3.0으로 활짝 열어 뒀어요.</p>
         </header>
 
         <!-- Easy Diary -->
@@ -809,17 +811,17 @@
                 <span class="badge plain">Android · Kotlin</span>
               </div>
               <h3 data-i18n="ed.name">이지 다이어리</h3>
-              <p class="project-tagline" data-i18n="ed.tagline">최고의 사용자 경험을 위해 설계된 다이어리 앱 — 광고 없이, 모든 기록은 기기에만.</p>
+              <p class="project-tagline" data-i18n="ed.tagline">2017년부터 내 일기 쓰려고 고치다 보니 여기까지 왔어요. 광고 없이 내 폰에만 저장돼요.</p>
             </div>
           </div>
-          <p class="project-desc" data-i18n="ed.desc">2017년부터 혼자 개발·운영해 온 안드로이드 일기 앱입니다. Compose 대시보드, 히트맵이 딸린 라이팅 스트릭, 움직이는 GIF까지 지원하는 커스텀 심벌, 비밀번호를 건 AES-256 암호화 백업, 192가지 컬러 테마, Markdown 작성, 엽서 보내기까지 한 앱에 담았습니다.</p>
+          <p class="project-desc" data-i18n="ed.desc">취미로 시작했는데 벌써 10년 차예요. 쓰다 보니 아쉬운 게 하나둘 늘어서 잔디맵, 움직이는 GIF 심벌, 암호화 ZIP 백업, 테마 192개, Markdown, 엽서 기능까지 다 붙여 버렸어요.</p>
           <ul class="features">
-            <li><strong data-i18n="ed.f1t">Compose 대시보드 · 라이팅 스트릭</strong><span data-i18n="ed.f1d">전체·30일·7일 심벌/태그 순위, 히트맵 연속 기록, 일기 트리, D-Day, '과거의 오늘'.</span></li>
-            <li><strong data-i18n="ed.f2t">커스텀 심벌 — 움직이는 GIF까지</strong><span data-i18n="ed.f2d">9개 계열 약 300종 기본 심벌에 직접 찍은 사진·아이콘을 더하고, 애니메이션 GIF도 그대로 표시합니다.</span></li>
-            <li><strong data-i18n="ed.f3t">AES-256 암호화 백업</strong><span data-i18n="ed.f3d">DB·태그·심벌·사진을 앱 내부·고른 폴더·Google Drive(Play 빌드)로. 비밀번호를 건 ZIP 암호화를 지원합니다.</span></li>
-            <li><strong data-i18n="ed.f4t">Markdown &amp; 태그 칩</strong><span data-i18n="ed.f4d">Markdown으로 쓰고 미리보기로 확인, 여러 태그로 거르고 검색어는 강조해서 보여 줍니다.</span></li>
-            <li><strong data-i18n="ed.f5t">192가지 테마 &amp; 커스텀 색</strong><span data-i18n="ed.f5d">컬러피커로 글자·배경색을 직접 고르고, 직접 넣은 TTF 폰트도 사용할 수 있습니다.</span></li>
-            <li><strong data-i18n="ed.f6t">12개 언어 · 완전한 오프라인</strong><span data-i18n="ed.f6d">기본 영어를 포함해 13개 strings.xml 로케일. 계정도 네트워크도 없이 기기에만 저장합니다.</span></li>
+            <li><strong data-i18n="ed.f1t">Compose 대시보드 &amp; 잔디맵</strong><span data-i18n="ed.f1d">전체·30일·7일 심벌/태그 순위, 히트맵 연속 기록, 일기 트리, D-Day, '과거의 오늘'을 한 화면에 보여 줘요.</span></li>
+            <li><strong data-i18n="ed.f2t">커스텀 심벌 — 움직이는 GIF까지</strong><span data-i18n="ed.f2d">9개 계열 약 300종 기본 심벌에 직접 찍은 사진·아이콘을 더할 수 있어요. 움직이는 GIF도 그대로 보여 줘요.</span></li>
+            <li><strong data-i18n="ed.f3t">AES-256 암호화 백업</strong><span data-i18n="ed.f3d">DB·태그·심벌·사진을 앱 내부나 고른 폴더, Google Drive(Play 빌드)로 내보내요. 비밀번호를 건 ZIP 암호화도 돼요.</span></li>
+            <li><strong data-i18n="ed.f4t">Markdown &amp; 태그 칩</strong><span data-i18n="ed.f4d">Markdown으로 쓰고 미리보기로 확인한 뒤 저장해요. 태그 여러 개로 거르고, 검색어는 강조해서 보여 줘요.</span></li>
+            <li><strong data-i18n="ed.f5t">192가지 테마 &amp; 커스텀 색</strong><span data-i18n="ed.f5d">컬러피커로 글자·배경색을 직접 골라요. 직접 넣은 TTF 폰트도 쓸 수 있어요.</span></li>
+            <li><strong data-i18n="ed.f6t">12개 언어 · 완전한 오프라인</strong><span data-i18n="ed.f6d">기본 영어를 포함해 13개 strings.xml 로케일이에요. 계정도 네트워크도 없이 기기에만 저장해요.</span></li>
           </ul>
           <div class="links">
             <a class="btn primary ext" href="https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary" target="_blank" rel="noopener noreferrer">Google Play</a>
@@ -875,17 +877,17 @@
                 <span class="badge plain">GPL-3.0</span>
               </div>
               <h3 data-i18n="gu.name">구구단 게임</h3>
-              <p class="project-tagline" data-i18n="gu.tagline">2~9단, 도전하면 10~19단까지 — 세 가지 모드와 기기 안 명예의 전당을 갖춘 구구단 게임.</p>
+              <p class="project-tagline" data-i18n="gu.tagline">2~9단은 기본, 도전하면 10~19단까지. 세 가지 모드에 기기 안 명예의 전당까지 달아 봤어요.</p>
             </div>
           </div>
-          <p class="project-desc" data-i18n="gu.desc">Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 구구단 학습 게임입니다. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드, 4지선다와 직접 입력, 오답 노트, 단별 정복 별점, 60초 타임어택·10문제 최단시간 명예의 전당 Top 10까지 모두 기기 안에서 동작합니다.</p>
+          <p class="project-desc" data-i18n="gu.desc">Pickle AI 에이전트랑 같이 만든 Jetpack Compose 구구단 게임이에요. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드에 4지선다와 직접 입력, 오답 노트, 단별 정복 별점, 60초 타임어택·10문제 최단시간 명예의 전당 Top 10까지 전부 기기 안에서 돌아가요.</p>
           <ul class="features">
-            <li><strong data-i18n="gu.f1t">3가지 게임 모드</strong><span data-i18n="gu.f1d">단별 연습(10문제), 랜덤 퀴즈(10문제), 60초 타임어택. 범위는 2~9단 또는 확장 10~19단.</span></li>
-            <li><strong data-i18n="gu.f2t">4지선다 · 직접 입력</strong><span data-i18n="gu.f2d">헷갈리기 쉬운 보기 4개 또는 0~9 숫자 키패드. 19×19=361까지 세 자리 입력을 받습니다.</span></li>
-            <li><strong data-i18n="gu.f3t">오답 노트 · 집중 연습</strong><span data-i18n="gu.f3d">틀린 문제를 Room DB에 영구 저장하고, 최대 10문제를 모아 다시 풀어 봅니다.</span></li>
-            <li><strong data-i18n="gu.f4t">단별 정복 별점</strong><span data-i18n="gu.f4d">정확도에 따라 ★★★ — 2~9단 24개 별을 모으고 진행률을 홈에서 봅니다.</span></li>
-            <li><strong data-i18n="gu.f5t">명예의 전당 · 최단시간 랭킹</strong><span data-i18n="gu.f5d">범위·입력 방식 4개 조합별 Top 10, 그리고 10문제를 모두 맞혔을 때만 오르는 최단시간 Top 10.</span></li>
-            <li><strong data-i18n="gu.f6t">소리·진동 피드백 · 한/영</strong><span data-i18n="gu.f6d">합성 효과음과 진동을 각각 끄고 켤 수 있고, 화면 문구는 기기 언어에 따라 한국어·영어로 바뀝니다.</span></li>
+            <li><strong data-i18n="gu.f1t">3가지 게임 모드</strong><span data-i18n="gu.f1d">단별 연습(10문제), 랜덤 퀴즈(10문제), 60초 타임어택. 범위는 2~9단, 욕심나면 확장 10~19단까지.</span></li>
+            <li><strong data-i18n="gu.f2t">4지선다 · 직접 입력</strong><span data-i18n="gu.f2d">헷갈리기 쉬운 보기 4개, 아니면 0~9 숫자 키패드. 19×19=361까지 세 자리 입력도 받아요.</span></li>
+            <li><strong data-i18n="gu.f3t">오답 노트 · 집중 연습</strong><span data-i18n="gu.f3d">틀린 문제는 Room DB에 영구 저장해 두고, 최대 10문제를 모아 다시 풀어 봐요.</span></li>
+            <li><strong data-i18n="gu.f4t">단별 정복 별점</strong><span data-i18n="gu.f4d">정확도에 따라 ★★★. 2~9단 24개 별을 다 모아 보고, 진행률은 홈에서 확인해요.</span></li>
+            <li><strong data-i18n="gu.f5t">명예의 전당 · 최단시간 랭킹</strong><span data-i18n="gu.f5d">범위·입력 방식 4개 조합별 Top 10, 그리고 10문제를 다 맞혀야만 오르는 최단시간 Top 10이 있어요.</span></li>
+            <li><strong data-i18n="gu.f6t">소리·진동 피드백 · 한/영</strong><span data-i18n="gu.f6d">합성 효과음과 진동은 각각 껐다 켰다 할 수 있고, 화면 문구는 기기 언어를 따라 한국어·영어로 바뀌어요.</span></li>
           </ul>
           <div class="links">
             <a class="btn primary ext" href="https://github.com/hanjoongcho/gugudan/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
@@ -927,17 +929,17 @@
                 <span class="badge plain">GPL-3.0</span>
               </div>
               <h3 data-i18n="vb.name">단어장</h3>
-              <p class="project-tagline" data-i18n="vb.tagline">직접 만드는 영어 단어장 — 플래시카드, 발음, 퀴즈, 복습 주기까지.</p>
+              <p class="project-tagline" data-i18n="vb.tagline">직접 만드는 영어 단어장 — 플래시카드, 발음, 퀴즈, 복습 주기까지 다 넣었어요.</p>
             </div>
           </div>
-          <p class="project-desc" data-i18n="vb.desc">Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 영단어 암기 앱입니다. 단어를 직접 넣거나 CSV·클립보드 JSON으로 한꺼번에 가져와 단어장별로 모으고, 3D 플래시카드·TTS 발음·4지선다/스펠링 퀴즈·오답 노트·SRS 오늘의 복습·학습 통계 대시보드·학습자 프로필까지 모두 기기 안에서 동작합니다. 첫 실행 시 초등 저학년 기초 단어 100개가 주제별 4권으로 준비됩니다.</p>
+          <p class="project-desc" data-i18n="vb.desc">Pickle AI 에이전트랑 같이 만든 Jetpack Compose 영단어 암기 앱이에요. 단어를 하나하나 넣거나 CSV·클립보드 JSON으로 한꺼번에 가져와 단어장별로 모으고, 3D 플래시카드·TTS 발음·4지선다/스펠링 퀴즈·오답 노트·SRS 오늘의 복습·학습 통계 대시보드·학습자 프로필까지 전부 기기 안에서 돌아가요. 처음 열면 초등 저학년 기초 단어 100개가 주제별 4권으로 준비돼 있어요.</p>
           <ul class="features">
-            <li><strong data-i18n="vb.f1t">단어장 &amp; CSV · JSON 가져오기</strong><span data-i18n="vb.f1d">단어장별 관리, CSV 가져오기·내보내기, 채팅·번역 앱의 JSON을 복사해 단어 추가 팝업에 채우기.</span></li>
-            <li><strong data-i18n="vb.f2t">플래시카드 &amp; 발음</strong><span data-i18n="vb.f2d">카드를 탭하면 앞뒤가 3D로 뒤집히고, 안드로이드 TTS로 영어 발음을 들려줍니다.</span></li>
-            <li><strong data-i18n="vb.f3t">4지선다 · 스펠링 퀴즈</strong><span data-i18n="vb.f3d">뜻 4개 보기 또는 뜻·예문을 보고 철자 입력. 힌트를 쓰면 점수에 들어가지 않습니다.</span></li>
-            <li><strong data-i18n="vb.f4t">오답 노트 · 집중 복습</strong><span data-i18n="vb.f4d">틀린 단어와 '다시 볼래요' 단어를 모아 최대 10문제 집중 복습으로 다시 풉니다.</span></li>
-            <li><strong data-i18n="vb.f5t">복습 주기(SRS) · 오늘의 복습</strong><span data-i18n="vb.f5d">1→3→7→14→30→60일 단계로 간격이 늘고, 자정 기준으로 오늘 복습할 단어를 홈에 알려 줍니다.</span></li>
-            <li><strong data-i18n="vb.f6t">학습 통계 &amp; 학습자 프로필</strong><span data-i18n="vb.f6d">최근 7·30일 막대그래프, 정답률, 연속 학습일, 암기율. 사진과 이름을 등록하면 앱이 그 이름으로 말을 겁니다.</span></li>
+            <li><strong data-i18n="vb.f1t">단어장 &amp; CSV · JSON 가져오기</strong><span data-i18n="vb.f1d">단어장별로 정리하고 CSV로 가져오고 내보내요. 채팅·번역 앱에서 복사한 JSON을 단어 추가 팝업에 그대로 붙여 넣어요.</span></li>
+            <li><strong data-i18n="vb.f2t">플래시카드 &amp; 발음</strong><span data-i18n="vb.f2d">카드를 탭하면 앞뒤가 3D로 뒤집히고, 안드로이드 TTS가 영어 발음을 읽어 줘요.</span></li>
+            <li><strong data-i18n="vb.f3t">4지선다 · 스펠링 퀴즈</strong><span data-i18n="vb.f3d">뜻 4개 중에 고르거나, 뜻·예문을 보고 철자를 직접 써요. 힌트를 쓰면 점수에는 안 들어가요.</span></li>
+            <li><strong data-i18n="vb.f4t">오답 노트 · 집중 복습</strong><span data-i18n="vb.f4d">틀린 단어와 '다시 볼래요' 단어를 모아 최대 10문제 집중 복습으로 다시 풀어요.</span></li>
+            <li><strong data-i18n="vb.f5t">복습 주기(SRS) · 오늘의 복습</strong><span data-i18n="vb.f5d">1→3→7→14→30→60일 순으로 간격이 늘어나요. 자정 기준으로 오늘 복습할 단어를 홈에 띄워 줘요.</span></li>
+            <li><strong data-i18n="vb.f6t">학습 통계 &amp; 학습자 프로필</strong><span data-i18n="vb.f6d">최근 7·30일 막대그래프, 정답률, 연속 학습일, 암기율을 보여 줘요. 사진과 이름을 등록하면 앱이 그 이름으로 말을 걸어요.</span></li>
           </ul>
           <div class="links">
             <a class="btn primary ext" href="https://github.com/hanjoongcho/vocabook/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
@@ -979,16 +981,16 @@
                 <span class="badge plain">WFF v2</span>
               </div>
               <h3 data-i18n="wf.name">옥토캣 워치페이스</h3>
-              <p class="project-tagline" data-i18n="wf.tagline">갤럭시 워치7을 위한 옥토캣 워치페이스 — 하나의 APK에 세 가지 스타일.</p>
+              <p class="project-tagline" data-i18n="wf.tagline">갤럭시 워치7에 옥토캣을 올렸어요. APK 하나에 스타일 세 가지예요.</p>
             </div>
           </div>
-          <p class="project-desc" data-i18n="wf.desc">Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 이미지·아이콘·폰트만 담겨 워치가 직접 그리고, 날짜·시계·날씨·배터리·걸음·심박·안 읽은 알림을 표시합니다. 워치의 꾸미기(Customize)에서 세 스타일을 고릅니다.</p>
+          <p class="project-desc" data-i18n="wf.desc">Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스예요. APK에 실행 코드는 한 줄도 없이 XML과 이미지·아이콘·폰트만 들어 있고, 그리는 건 워치가 직접 해요. 날짜·시계·날씨·배터리·걸음·심박·안 읽은 알림을 보여 주고, 워치의 꾸미기(Customize)에서 세 가지 스타일 중에 골라요.</p>
           <ul class="features">
             <li><strong data-i18n="wf.f1t">3가지 스타일</strong><span data-i18n="wf.f1d">Octocat Dark(순수 검정 OLED + 반전 마크), GitHub Dev(3D 코딩 옥토캣 + 잔디 그래프), GitHub Dev Mono(무채색).</span></li>
-            <li><strong data-i18n="wf.f2t">실시간 지표</strong><span data-i18n="wf.f2d">날짜, 시계, 날씨(오늘 최고/최저), 3단계 배터리 게이지(20% 경고), 천 단위 걸음 수, 심박수, 안 읽은 알림 수.</span></li>
-            <li><strong data-i18n="wf.f3t">AOD · 순수 WFF v2</strong><span data-i18n="wf.f3d">minSdk 34(Wear OS 5+). AOD에서는 실시간 수치가 사라지고 아트워크가 어두워지며 흐린 시계와 날짜만 남습니다. 코드는 전혀 실행하지 않습니다.</span></li>
-            <li><strong data-i18n="wf.f4t">450×450 원형 · 모션</strong><span data-i18n="wf.f4d">원형 베젤에 꽉 차게 배치하고, 코파일럿 알림 말풍선과 맥박 아이콘 모션을 넣었습니다.</span></li>
-            <li><strong data-i18n="wf.f5t">서명 APK 자동 릴리스</strong><span data-i18n="wf.f5d">v0.2.5 첫 공식 릴리스 이후 태그를 푸시하면 GitHub Actions가 테스트·서명 APK를 만들어 Releases에 올립니다. 최신은 v0.2.12.</span></li>
+            <li><strong data-i18n="wf.f2t">실시간 지표</strong><span data-i18n="wf.f2d">날짜, 시계, 날씨(오늘 최고/최저), 3단계 배터리 게이지(20% 경고), 천 단위 걸음 수, 심박수, 안 읽은 알림 수를 보여 줘요.</span></li>
+            <li><strong data-i18n="wf.f3t">AOD · 순수 WFF v2</strong><span data-i18n="wf.f3d">minSdk 34(Wear OS 5+). AOD에서는 실시간 수치가 사라지고 아트워크가 어두워지며, 흐린 시계와 날짜만 남아요. 실행 코드는 전혀 없어요.</span></li>
+            <li><strong data-i18n="wf.f4t">450×450 원형 · 모션</strong><span data-i18n="wf.f4d">원형 베젤에 꽉 차게 배치했고, 코파일럿 알림 말풍선과 맥박 아이콘 모션을 넣었어요.</span></li>
+            <li><strong data-i18n="wf.f5t">서명 APK 자동 릴리스</strong><span data-i18n="wf.f5d">v0.2.5 첫 공식 릴리스부터 태그만 푸시하면 GitHub Actions가 테스트하고 서명 APK를 만들어 Releases에 올려 줘요. 최신은 v0.2.12예요.</span></li>
           </ul>
           <div class="links">
             <a class="btn primary ext" href="https://github.com/hanjoongcho/watchface-octocat/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
@@ -1037,17 +1039,17 @@
                 <span class="badge plain">WFF v2</span>
               </div>
               <h3 data-i18n="pq.name">Pixel Quest</h3>
-              <p class="project-tagline" data-i18n="pq.tagline">픽셀 퀘스트 — 갤럭시 워치7을 위한 레트로 픽셀 RPG 워치페이스, APK 하나에 여섯 개의 픽셀 세계.</p>
+              <p class="project-tagline" data-i18n="pq.tagline">갤럭시 워치7을 위한 레트로 픽셀 RPG 워치페이스. APK 하나에 여섯 개의 픽셀 세계가 들어 있어요.</p>
             </div>
           </div>
-          <p class="project-desc" data-i18n="pq.desc">Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 담겨 워치가 직접 그립니다. 오늘의 목표 걸음수가 여정이 되어, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 세 개의 체크포인트 깃발을 지나 100%에서 폭죽과 함께 도착합니다. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남습니다. 상단 아크 배터리 게이지, 캐릭터 머리 위 알림 말풍선, 한·영 날짜와 그 아래 심박수, 가운데 단독 걸음수까지 v0.1.3 HUD에 담았습니다.</p>
+          <p class="project-desc" data-i18n="pq.desc">Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스예요. APK에는 실행 코드 없이 XML, 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 들어 있고 그리는 건 워치가 직접 해요. 오늘의 목표 걸음수가 여정이 되어서, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 체크포인트 깃발 세 개를 지나 100%에서 폭죽과 함께 도착해요. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남아 있어요. 상단 아크 배터리 게이지, 캐릭터 머리 위 알림 말풍선, 한·영 날짜와 그 아래 심박수, 가운데 단독 걸음수까지 v0.1.3 HUD에 넣었어요.</p>
           <ul class="features">
-            <li><strong data-i18n="pq.f1t">여섯 개의 맵 스킨</strong><span data-i18n="pq.f1d">숲 마을, 해변 등대, 설산 오두막, 사막 오아시스, 우주 기지, 벚꽃 마을 — 워치의 꾸미기(Customize)에서 고릅니다.</span></li>
-            <li><strong data-i18n="pq.f2t">걸음수로 걷는 여정</strong><span data-i18n="pq.f2d">목표에 다가갈수록 캐릭터가 길을 따라 0%에서 100%까지 이동하고, 25·50·75% 체크포인트 깃발과 100% 도착 폭죽이 기다립니다. 여섯 맵 모두 도착 건물 앞에 같은 도착 깃발이 섭니다.</span></li>
-            <li><strong data-i18n="pq.f3t">시간에 따라 바뀌는 하늘</strong><span data-i18n="pq.f3d">새벽 05:30–07:29, 낮 07:30–16:29, 노을 16:30–19:29, 밤 19:30–05:29 — 태양과 달이 시계와 깃발을 피한 궤도를 돕니다.</span></li>
-            <li><strong data-i18n="pq.f4t">캐릭터 상태 · RPG HUD</strong><span data-i18n="pq.f4d">걷기 6fps, 심박수 120 이상이면 달리기 10fps, 100% 축하 애니메이션. 상단 &lt;Arc&gt; 배터리 게이지(20% 이하 빨강 · 21–50% 노랑 · 51% 이상 초록), 캐릭터 머리 위 안 읽은 알림 말풍선, 한국어·영어 날짜와 그 아래 심박수 행, 가운데 단독 걸음수와 진행바를 보여 줍니다.</span></li>
-            <li><strong data-i18n="pq.f5t">AOD · 순수 WFF v2</strong><span data-i18n="pq.f5d">AOD에서는 검은 배경에 점선 길, 정지 실루엣, 도착 깃발, 어두운 시계와 진행률만 남기고 코드는 전혀 실행하지 않습니다. minSdk 34(Wear OS 5+).</span></li>
-            <li><strong data-i18n="pq.f6t">서명 APK 자동 릴리스</strong><span data-i18n="pq.f6d">v0.1.1 첫 정식 서명 릴리스. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올립니다. 최신은 v0.1.3이며, 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정합니다.</span></li>
+            <li><strong data-i18n="pq.f1t">여섯 개의 맵 스킨</strong><span data-i18n="pq.f1d">숲 마을, 해변 등대, 설산 오두막, 사막 오아시스, 우주 기지, 벚꽃 마을. 워치의 꾸미기(Customize)에서 골라요.</span></li>
+            <li><strong data-i18n="pq.f2t">걸음수로 걷는 여정</strong><span data-i18n="pq.f2d">목표에 가까워질수록 캐릭터가 길을 따라 0%에서 100%까지 걸어가요. 25·50·75% 체크포인트 깃발을 지나 100%에 도착하면 폭죽이 터져요. 여섯 맵 모두 도착 건물 앞에 같은 도착 깃발이 서 있어요.</span></li>
+            <li><strong data-i18n="pq.f3t">시간에 따라 바뀌는 하늘</strong><span data-i18n="pq.f3d">새벽 05:30–07:29, 낮 07:30–16:29, 노을 16:30–19:29, 밤 19:30–05:29. 태양과 달은 시계와 깃발을 피해 궤도를 돌아요.</span></li>
+            <li><strong data-i18n="pq.f4t">캐릭터 상태 · RPG HUD</strong><span data-i18n="pq.f4d">걷기는 6fps, 심박수가 120 이상이면 달리기 10fps, 100%에 닿으면 축하 애니메이션이 나와요. 상단 &lt;Arc&gt; 배터리 게이지(20% 이하 빨강 · 21–50% 노랑 · 51% 이상 초록), 캐릭터 머리 위 안 읽은 알림 말풍선, 한국어·영어 날짜와 그 아래 심박수 행, 가운데 단독 걸음수와 진행바를 보여 줘요.</span></li>
+            <li><strong data-i18n="pq.f5t">AOD · 순수 WFF v2</strong><span data-i18n="pq.f5d">AOD에서는 검은 배경에 점선 길, 정지 실루엣, 도착 깃발, 어두운 시계와 진행률만 남기고 실행 코드는 전혀 없어요. minSdk 34(Wear OS 5+).</span></li>
+            <li><strong data-i18n="pq.f6t">서명 APK 자동 릴리스</strong><span data-i18n="pq.f6d">v0.1.1이 첫 정식 서명 릴리스예요. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올려 줘요. 최신은 v0.1.3이고, 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정해요.</span></li>
           </ul>
           <div class="links">
             <a class="btn primary ext" href="https://github.com/hanjoongcho/watchface-pixel-quest/releases/latest" target="_blank" rel="noopener noreferrer">Releases (APK)</a>
@@ -1095,7 +1097,7 @@
         <header class="section-head">
           <p class="section-eyebrow" data-i18n="archive.eyebrow">~ 2025 Archive</p>
           <h2 id="archive-title" data-i18n="archive.title">~ 2025 아카이브</h2>
-          <p data-i18n="archive.lead">2025년까지 만들어 온 네 가지 앱입니다. 지금도 GitHub Releases에서 무료로 내려받을 수 있습니다.</p>
+          <p data-i18n="archive.lead">2025년까지 만들어 온 네 개예요. 지금도 GitHub Releases에서 무료로 내려받을 수 있어요.</p>
         </header>
 
         <div class="archive-grid">
@@ -1104,7 +1106,7 @@
               <h3>Easy Photo Map</h3>
               <span class="badge plain">~ 2025</span>
             </div>
-            <p data-i18n="ap.desc">사진에 담긴 위치정보(EXIF)로 촬영지를 지도 위에 표시하는 포토맵 앱입니다. 플로팅 메뉴로 주요 기능을 열고, 추천 키워드로 사진을 지도에서 골라 봅니다.</p>
+            <p data-i18n="ap.desc">사진에 담긴 위치정보(EXIF)로 촬영지를 지도 위에 표시하는 포토맵 앱이에요. 플로팅 메뉴로 주요 기능을 열고, 추천 키워드로 사진을 지도에서 골라 봐요.</p>
             <div class="archive-shots">
               <img src="repo_images/easyphotomap01.png" width="276" height="276" alt="Easy Photo Map 앱 화면" data-i18n-alt="ap.alt">
               <img src="repo_images/easyphotomap02.png" width="276" height="276" alt="Easy Photo Map 플로팅 메뉴" data-i18n-alt="ap.alt2">
@@ -1121,7 +1123,7 @@
               <h3>Easy Password</h3>
               <span class="badge plain">~ 2025</span>
             </div>
-            <p data-i18n="appw.desc">여러 계정과 패스워드를 하나의 잠금 패턴으로 관리하는 패스워드 관리 앱입니다. 웹사이트·신용카드·도어락 비밀번호를 AES로 암호화해 보관합니다.</p>
+            <p data-i18n="appw.desc">여러 계정과 패스워드를 잠금 패턴 하나로 관리하는 패스워드 관리 앱이에요. 웹사이트·신용카드·도어락 비밀번호를 AES로 암호화해 보관해요.</p>
             <div class="archive-shots">
               <img src="repo_images/easypassword01.png" width="276" height="276" alt="Easy Password 앱 화면" data-i18n-alt="appw.alt">
               <img src="repo_images/easypassword02.png" width="276" height="276" alt="Easy Password 잠금 패턴" data-i18n-alt="appw.alt2">
@@ -1138,7 +1140,7 @@
               <h3>Remember Miniman</h3>
               <span class="badge plain">~ 2025</span>
             </div>
-            <p data-i18n="rm.desc">귀여운 캐릭터를 짝 맞추는 기억력 보드게임입니다.</p>
+            <p data-i18n="rm.desc">귀여운 캐릭터를 짝 맞추는 기억력 보드게임이에요.</p>
             <div class="archive-shots two">
               <img src="repo_images/rememberminiman01.png" width="276" height="276" alt="Remember Miniman 앱 화면" data-i18n-alt="rm.alt">
               <img src="repo_images/googleplay.png" width="276" height="276" alt="Google Play 다운로드" data-i18n-alt="rm.alt2">
@@ -1154,7 +1156,7 @@
               <h3>Awesome Manager</h3>
               <span class="badge plain">~ 2025</span>
             </div>
-            <p data-i18n="am.desc">유소년 스포츠 클럽 관리 프로그램입니다. V1.1은 스포츠클럽 코치(교사)용으로 수업장소·팀·팀원·출결 관리를 제공하며, 가입 없이 바로 사용합니다.</p>
+            <p data-i18n="am.desc">유소년 스포츠 클럽 관리 프로그램이에요. V1.1은 스포츠클럽 코치(교사)용으로 수업장소·팀·팀원·출결 관리를 제공하고, 가입 없이 바로 써요.</p>
             <div class="archive-shots two">
               <img src="repo_images/awesomemanager01.png" width="276" height="276" alt="Awesome Manager 앱 화면" data-i18n-alt="am.alt">
               <img src="repo_images/awesomemanager02.png" width="276" height="276" alt="Awesome Manager 사용자 유형별 로그인" data-i18n-alt="am.alt2">
@@ -1165,13 +1167,13 @@
           </article>
         </div>
 
-        <p class="archive-note" data-i18n="archive.note">이지 다이어리는 2017년에 시작해 2026년 현재까지 이어지는 프로젝트라 위의 2026 ~ 현재 섹션에 소개했습니다.</p>
+        <p class="archive-note" data-i18n="archive.note">이지 다이어리는 2017년에 시작해서 2026년 현재까지 이어지고 있어요. 그래서 위의 2026 ~ 현재 섹션에 넣었어요.</p>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p data-i18n="footer.lead">Awesome Application Factory — 광고와 계정 없는 오픈소스 앱.</p>
+        <p data-i18n="footer.lead">Awesome Application Factory — 혼자 만들고 코드까지 다 공개하는 앱들.</p>
         <p class="footer-links">
           <a href="https://hanjoongcho.github.io/aaf-easydiary/PRIVACY" target="_blank" rel="noopener noreferrer" data-i18n="nav.privacy">Privacy Policy (Easy Diary)</a>
           <span aria-hidden="true">·</span>
@@ -1186,7 +1188,7 @@
       (function () {
         var I18N = {
           ko: {
-            'brand.tag': '오픈소스 앱 스튜디오',
+            'brand.tag': "혼자 굴리는 앱 공장",
             'nav.aria': '주요 메뉴',
             'nav.current': '2026 ~ 현재',
             'nav.archive': '~ 2025 아카이브',
@@ -1194,35 +1196,35 @@
             'lang.label': '언어 선택',
             'theme.toggle': '라이트/다크 모드 전환',
             'hero.eyebrow': 'Awesome Application Factory · Open Source',
-            'hero.title': '매일 쓰는 앱, 직접 만들고 오픈소스로 공개합니다',
-            'hero.lead': '광고도, 계정도, 서버도 없이 기기 안에서 동작하는 안드로이드 앱과 워치페이스를 만듭니다. 2026년 현재의 다섯 프로젝트와 2025년까지의 아카이브를 한곳에 모았습니다.',
-            'hero.cta1': '2026 프로젝트 보기',
-            'hero.cta2': 'GitHub 둘러보기',
-            'stats.1': '현재 프로젝트',
-            'stats.2': '아카이브 앱',
-            'stats.3': '시작 연도',
-            'stats.4': '광고 · 계정 없음',
+            'hero.title': "내가 쓰려고 만든 앱, 그냥 같이 써요",
+            'hero.lead': "광고 싫고, 회원가입 귀찮고, 서버비도 아까워서 다 오프라인으로 만들었어요. 지금 굴리는 5개랑 옛날 추억의 아카이브 4개를 한곳에 모아 뒀어요.",
+            'hero.cta1': "2026 프로젝트 구경하기",
+            'hero.cta2': "GitHub 구경가기",
+            'stats.1': "요즘 프로젝트",
+            'stats.2': "아카이브 앱",
+            'stats.3': "첫 앱 만든 해",
+            'stats.4': "광고 · 계정",
             'current.eyebrow': '2026 ~ Present',
-            'current.title': '2026 ~ 현재 프로젝트',
-            'current.lead': '지금 활발히 개발 중인 최신 프로젝트 다섯 가지입니다. 모두 광고와 인앱 결제 없이 GPL-3.0으로 공개됩니다.',
+            'current.title': "2026 ~ 현재, 지금 만드는 것들",
+            'current.lead': "요즘 제일 손이 많이 가는 5형제예요. 광고도 인앱 결제도 없고, 코드도 GPL-3.0으로 활짝 열어 뒀어요.",
             'ed.name': '이지 다이어리',
             'ed.galleryAlt': '이지 다이어리 스크린샷',
             'ed.iconAlt': '이지 다이어리 앱 아이콘',
             'ed.badge': '2017 ~ 현재',
-            'ed.tagline': '최고의 사용자 경험을 위해 설계된 다이어리 앱 — 광고 없이, 모든 기록은 기기에만.',
-            'ed.desc': '2017년부터 혼자 개발·운영해 온 안드로이드 일기 앱입니다. Compose 대시보드, 히트맵이 딸린 라이팅 스트릭, 움직이는 GIF까지 지원하는 커스텀 심벌, 비밀번호를 건 AES-256 암호화 백업, 192가지 컬러 테마, Markdown 작성, 엽서 보내기까지 한 앱에 담았습니다.',
-            'ed.f1t': 'Compose 대시보드 · 라이팅 스트릭',
-            'ed.f1d': "전체·30일·7일 심벌/태그 순위, 히트맵 연속 기록, 일기 트리, D-Day, '과거의 오늘'.",
-            'ed.f2t': '커스텀 심벌 — 움직이는 GIF까지',
-            'ed.f2d': '9개 계열 약 300종 기본 심벌에 직접 찍은 사진·아이콘을 더하고, 애니메이션 GIF도 그대로 표시합니다.',
-            'ed.f3t': 'AES-256 암호화 백업',
-            'ed.f3d': 'DB·태그·심벌·사진을 앱 내부·고른 폴더·Google Drive(Play 빌드)로. 비밀번호를 건 ZIP 암호화를 지원합니다.',
-            'ed.f4t': 'Markdown & 태그 칩',
-            'ed.f4d': 'Markdown으로 쓰고 미리보기로 확인, 여러 태그로 거르고 검색어는 강조해서 보여 줍니다.',
-            'ed.f5t': '192가지 테마 & 커스텀 색',
-            'ed.f5d': '컬러피커로 글자·배경색을 직접 고르고, 직접 넣은 TTF 폰트도 사용할 수 있습니다.',
-            'ed.f6t': '12개 언어 · 완전한 오프라인',
-            'ed.f6d': '기본 영어를 포함해 13개 strings.xml 로케일. 계정도 네트워크도 없이 기기에만 저장합니다.',
+            'ed.tagline': "2017년부터 내 일기 쓰려고 고치다 보니 여기까지 왔어요. 광고 없이 내 폰에만 저장돼요.",
+            'ed.desc': "취미로 시작했는데 벌써 10년 차예요. 쓰다 보니 아쉬운 게 하나둘 늘어서 잔디맵, 움직이는 GIF 심벌, 암호화 ZIP 백업, 테마 192개, Markdown, 엽서 기능까지 다 붙여 버렸어요.",
+            'ed.f1t': "Compose 대시보드 & 잔디맵",
+            'ed.f1d': "전체·30일·7일 심벌/태그 순위, 히트맵 연속 기록, 일기 트리, D-Day, '과거의 오늘'을 한 화면에 보여 줘요.",
+            'ed.f2t': "커스텀 심벌 — 움직이는 GIF까지",
+            'ed.f2d': "9개 계열 약 300종 기본 심벌에 직접 찍은 사진·아이콘을 더할 수 있어요. 움직이는 GIF도 그대로 보여 줘요.",
+            'ed.f3t': "AES-256 암호화 백업",
+            'ed.f3d': "DB·태그·심벌·사진을 앱 내부나 고른 폴더, Google Drive(Play 빌드)로 내보내요. 비밀번호를 건 ZIP 암호화도 돼요.",
+            'ed.f4t': "Markdown & 태그 칩",
+            'ed.f4d': "Markdown으로 쓰고 미리보기로 확인한 뒤 저장해요. 태그 여러 개로 거르고, 검색어는 강조해서 보여 줘요.",
+            'ed.f5t': "192가지 테마 & 커스텀 색",
+            'ed.f5d': "컬러피커로 글자·배경색을 직접 골라요. 직접 넣은 TTF 폰트도 쓸 수 있어요.",
+            'ed.f6t': "12개 언어 · 완전한 오프라인",
+            'ed.f6d': "기본 영어를 포함해 13개 strings.xml 로케일이에요. 계정도 네트워크도 없이 기기에만 저장해요.",
             'ed.shot1': '홈 · 일기 목록',
             'ed.shot2': '타임라인',
             'ed.shot3': '대시보드 · 라이팅 스트릭',
@@ -1236,20 +1238,20 @@
             'gu.galleryAlt': '구구단 게임 스크린샷',
             'gu.iconAlt': '구구단 게임 앱 아이콘',
             'gu.badge': '2026 · Jetpack Compose',
-            'gu.tagline': '2~9단, 도전하면 10~19단까지 — 세 가지 모드와 기기 안 명예의 전당을 갖춘 구구단 게임.',
-            'gu.desc': 'Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 구구단 학습 게임입니다. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드, 4지선다와 직접 입력, 오답 노트, 단별 정복 별점, 60초 타임어택·10문제 최단시간 명예의 전당 Top 10까지 모두 기기 안에서 동작합니다.',
-            'gu.f1t': '3가지 게임 모드',
-            'gu.f1d': '단별 연습(10문제), 랜덤 퀴즈(10문제), 60초 타임어택. 범위는 2~9단 또는 확장 10~19단.',
-            'gu.f2t': '4지선다 · 직접 입력',
-            'gu.f2d': '헷갈리기 쉬운 보기 4개 또는 0~9 숫자 키패드. 19×19=361까지 세 자리 입력을 받습니다.',
-            'gu.f3t': '오답 노트 · 집중 연습',
-            'gu.f3d': '틀린 문제를 Room DB에 영구 저장하고, 최대 10문제를 모아 다시 풀어 봅니다.',
-            'gu.f4t': '단별 정복 별점',
-            'gu.f4d': '정확도에 따라 ★★★ — 2~9단 24개 별을 모으고 진행률을 홈에서 봅니다.',
-            'gu.f5t': '명예의 전당 · 최단시간 랭킹',
-            'gu.f5d': '범위·입력 방식 4개 조합별 Top 10, 그리고 10문제를 모두 맞혔을 때만 오르는 최단시간 Top 10.',
-            'gu.f6t': '소리·진동 피드백 · 한/영',
-            'gu.f6d': '합성 효과음과 진동을 각각 끄고 켤 수 있고, 화면 문구는 기기 언어에 따라 한국어·영어로 바뀝니다.',
+            'gu.tagline': "2~9단은 기본, 도전하면 10~19단까지. 세 가지 모드에 기기 안 명예의 전당까지 달아 봤어요.",
+            'gu.desc': "Pickle AI 에이전트랑 같이 만든 Jetpack Compose 구구단 게임이에요. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드에 4지선다와 직접 입력, 오답 노트, 단별 정복 별점, 60초 타임어택·10문제 최단시간 명예의 전당 Top 10까지 전부 기기 안에서 돌아가요.",
+            'gu.f1t': "3가지 게임 모드",
+            'gu.f1d': "단별 연습(10문제), 랜덤 퀴즈(10문제), 60초 타임어택. 범위는 2~9단, 욕심나면 확장 10~19단까지.",
+            'gu.f2t': "4지선다 · 직접 입력",
+            'gu.f2d': "헷갈리기 쉬운 보기 4개, 아니면 0~9 숫자 키패드. 19×19=361까지 세 자리 입력도 받아요.",
+            'gu.f3t': "오답 노트 · 집중 연습",
+            'gu.f3d': "틀린 문제는 Room DB에 영구 저장해 두고, 최대 10문제를 모아 다시 풀어 봐요.",
+            'gu.f4t': "단별 정복 별점",
+            'gu.f4d': "정확도에 따라 ★★★. 2~9단 24개 별을 다 모아 보고, 진행률은 홈에서 확인해요.",
+            'gu.f5t': "명예의 전당 · 최단시간 랭킹",
+            'gu.f5d': "범위·입력 방식 4개 조합별 Top 10, 그리고 10문제를 다 맞혀야만 오르는 최단시간 Top 10이 있어요.",
+            'gu.f6t': "소리·진동 피드백 · 한/영",
+            'gu.f6d': "합성 효과음과 진동은 각각 껐다 켰다 할 수 있고, 화면 문구는 기기 언어를 따라 한국어·영어로 바뀌어요.",
             'gu.shot1': '홈 · 모드 선택',
             'gu.shot2': '오답 노트',
             'gu.shot3': '플레이 · 직접 입력',
@@ -1259,20 +1261,20 @@
             'vb.galleryAlt': '단어장 스크린샷',
             'vb.iconAlt': '단어장 앱 아이콘',
             'vb.badge': '2026 · Jetpack Compose',
-            'vb.tagline': '직접 만드는 영어 단어장 — 플래시카드, 발음, 퀴즈, 복습 주기까지.',
-            'vb.desc': 'Pickle AI 에이전트와 함께 만든 Jetpack Compose 기반 영단어 암기 앱입니다. 단어를 직접 넣거나 CSV·클립보드 JSON으로 한꺼번에 가져와 단어장별로 모으고, 3D 플래시카드·TTS 발음·4지선다/스펠링 퀴즈·오답 노트·SRS 오늘의 복습·학습 통계 대시보드·학습자 프로필까지 모두 기기 안에서 동작합니다. 첫 실행 시 초등 저학년 기초 단어 100개가 주제별 4권으로 준비됩니다.',
-            'vb.f1t': '단어장 & CSV · JSON 가져오기',
-            'vb.f1d': '단어장별 관리, CSV 가져오기·내보내기, 채팅·번역 앱의 JSON을 복사해 단어 추가 팝업에 채우기.',
-            'vb.f2t': '플래시카드 & 발음',
-            'vb.f2d': '카드를 탭하면 앞뒤가 3D로 뒤집히고, 안드로이드 TTS로 영어 발음을 들려줍니다.',
-            'vb.f3t': '4지선다 · 스펠링 퀴즈',
-            'vb.f3d': '뜻 4개 보기 또는 뜻·예문을 보고 철자 입력. 힌트를 쓰면 점수에 들어가지 않습니다.',
-            'vb.f4t': '오답 노트 · 집중 복습',
-            'vb.f4d': "틀린 단어와 '다시 볼래요' 단어를 모아 최대 10문제 집중 복습으로 다시 풉니다.",
-            'vb.f5t': '복습 주기(SRS) · 오늘의 복습',
-            'vb.f5d': '1→3→7→14→30→60일 단계로 간격이 늘고, 자정 기준으로 오늘 복습할 단어를 홈에 알려 줍니다.',
-            'vb.f6t': '학습 통계 & 학습자 프로필',
-            'vb.f6d': '최근 7·30일 막대그래프, 정답률, 연속 학습일, 암기율. 사진과 이름을 등록하면 앱이 그 이름으로 말을 겁니다.',
+            'vb.tagline': "직접 만드는 영어 단어장 — 플래시카드, 발음, 퀴즈, 복습 주기까지 다 넣었어요.",
+            'vb.desc': "Pickle AI 에이전트랑 같이 만든 Jetpack Compose 영단어 암기 앱이에요. 단어를 하나하나 넣거나 CSV·클립보드 JSON으로 한꺼번에 가져와 단어장별로 모으고, 3D 플래시카드·TTS 발음·4지선다/스펠링 퀴즈·오답 노트·SRS 오늘의 복습·학습 통계 대시보드·학습자 프로필까지 전부 기기 안에서 돌아가요. 처음 열면 초등 저학년 기초 단어 100개가 주제별 4권으로 준비돼 있어요.",
+            'vb.f1t': "단어장 & CSV · JSON 가져오기",
+            'vb.f1d': "단어장별로 정리하고 CSV로 가져오고 내보내요. 채팅·번역 앱에서 복사한 JSON을 단어 추가 팝업에 그대로 붙여 넣어요.",
+            'vb.f2t': "플래시카드 & 발음",
+            'vb.f2d': "카드를 탭하면 앞뒤가 3D로 뒤집히고, 안드로이드 TTS가 영어 발음을 읽어 줘요.",
+            'vb.f3t': "4지선다 · 스펠링 퀴즈",
+            'vb.f3d': "뜻 4개 중에 고르거나, 뜻·예문을 보고 철자를 직접 써요. 힌트를 쓰면 점수에는 안 들어가요.",
+            'vb.f4t': "오답 노트 · 집중 복습",
+            'vb.f4d': "틀린 단어와 '다시 볼래요' 단어를 모아 최대 10문제 집중 복습으로 다시 풀어요.",
+            'vb.f5t': "복습 주기(SRS) · 오늘의 복습",
+            'vb.f5d': "1→3→7→14→30→60일 순으로 간격이 늘어나요. 자정 기준으로 오늘 복습할 단어를 홈에 띄워 줘요.",
+            'vb.f6t': "학습 통계 & 학습자 프로필",
+            'vb.f6d': "최근 7·30일 막대그래프, 정답률, 연속 학습일, 암기율을 보여 줘요. 사진과 이름을 등록하면 앱이 그 이름으로 말을 걸어요.",
             'vb.shot1': '홈 · 학습 현황',
             'vb.shot2': '홈 · 단어장',
             'vb.shot3': '단어장 상세',
@@ -1282,18 +1284,18 @@
             'wf.galleryAlt': '옥토캣 워치페이스 스타일',
             'wf.iconAlt': '옥토캣 워치페이스 아이콘',
             'wf.badge': 'Galaxy Watch 7 · Wear OS 5+',
-            'wf.tagline': '갤럭시 워치7을 위한 옥토캣 워치페이스 — 하나의 APK에 세 가지 스타일.',
-            'wf.desc': 'Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 이미지·아이콘·폰트만 담겨 워치가 직접 그리고, 날짜·시계·날씨·배터리·걸음·심박·안 읽은 알림을 표시합니다. 워치의 꾸미기(Customize)에서 세 스타일을 고릅니다.',
-            'wf.f1t': '3가지 스타일',
-            'wf.f1d': 'Octocat Dark(순수 검정 OLED + 반전 마크), GitHub Dev(3D 코딩 옥토캣 + 잔디 그래프), GitHub Dev Mono(무채색).',
-            'wf.f2t': '실시간 지표',
-            'wf.f2d': '날짜, 시계, 날씨(오늘 최고/최저), 3단계 배터리 게이지(20% 경고), 천 단위 걸음 수, 심박수, 안 읽은 알림 수.',
-            'wf.f3t': 'AOD · 순수 WFF v2',
-            'wf.f3d': 'minSdk 34(Wear OS 5+). AOD에서는 실시간 수치가 사라지고 아트워크가 어두워지며 흐린 시계와 날짜만 남습니다. 코드는 전혀 실행하지 않습니다.',
-            'wf.f4t': '450×450 원형 · 모션',
-            'wf.f4d': '원형 베젤에 꽉 차게 배치하고, 코파일럿 알림 말풍선과 맥박 아이콘 모션을 넣었습니다.',
-            'wf.f5t': '서명 APK 자동 릴리스',
-            'wf.f5d': 'v0.2.5 첫 공식 릴리스 이후 태그를 푸시하면 GitHub Actions가 테스트·서명 APK를 만들어 Releases에 올립니다. 최신은 v0.2.12.',
+            'wf.tagline': "갤럭시 워치7에 옥토캣을 올렸어요. APK 하나에 스타일 세 가지예요.",
+            'wf.desc': "Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스예요. APK에 실행 코드는 한 줄도 없이 XML과 이미지·아이콘·폰트만 들어 있고, 그리는 건 워치가 직접 해요. 날짜·시계·날씨·배터리·걸음·심박·안 읽은 알림을 보여 주고, 워치의 꾸미기(Customize)에서 세 가지 스타일 중에 골라요.",
+            'wf.f1t': "3가지 스타일",
+            'wf.f1d': "Octocat Dark(순수 검정 OLED + 반전 마크), GitHub Dev(3D 코딩 옥토캣 + 잔디 그래프), GitHub Dev Mono(무채색).",
+            'wf.f2t': "실시간 지표",
+            'wf.f2d': "날짜, 시계, 날씨(오늘 최고/최저), 3단계 배터리 게이지(20% 경고), 천 단위 걸음 수, 심박수, 안 읽은 알림 수를 보여 줘요.",
+            'wf.f3t': "AOD · 순수 WFF v2",
+            'wf.f3d': "minSdk 34(Wear OS 5+). AOD에서는 실시간 수치가 사라지고 아트워크가 어두워지며, 흐린 시계와 날짜만 남아요. 실행 코드는 전혀 없어요.",
+            'wf.f4t': "450×450 원형 · 모션",
+            'wf.f4d': "원형 베젤에 꽉 차게 배치했고, 코파일럿 알림 말풍선과 맥박 아이콘 모션을 넣었어요.",
+            'wf.f5t': "서명 APK 자동 릴리스",
+            'wf.f5d': "v0.2.5 첫 공식 릴리스부터 태그만 푸시하면 GitHub Actions가 테스트하고 서명 APK를 만들어 Releases에 올려 줘요. 최신은 v0.2.12예요.",
             'wf.shot1': 'Octocat Dark',
             'wf.shot2': 'GitHub Dev',
             'wf.shot3': 'GitHub Dev Mono',
@@ -1305,20 +1307,20 @@
             'pq.name': 'Pixel Quest',
             'pq.iconAlt': 'Pixel Quest 아이콘',
             'pq.badge': 'Galaxy Watch 7 · Wear OS 5+',
-            'pq.tagline': '픽셀 퀘스트 — 갤럭시 워치7을 위한 레트로 픽셀 RPG 워치페이스, APK 하나에 여섯 개의 픽셀 세계.',
-            'pq.desc': 'Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스입니다. APK에 실행 코드 없이 XML과 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 담겨 워치가 직접 그립니다. 오늘의 목표 걸음수가 여정이 되어, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 세 개의 체크포인트 깃발을 지나 100%에서 폭죽과 함께 도착합니다. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남습니다. 상단 아크 배터리 게이지, 캐릭터 머리 위 알림 말풍선, 한·영 날짜와 그 아래 심박수, 가운데 단독 걸음수까지 v0.1.3 HUD에 담았습니다.',
-            'pq.f1t': '여섯 개의 맵 스킨',
-            'pq.f1d': '숲 마을, 해변 등대, 설산 오두막, 사막 오아시스, 우주 기지, 벚꽃 마을 — 워치의 꾸미기(Customize)에서 고릅니다.',
-            'pq.f2t': '걸음수로 걷는 여정',
-            'pq.f2d': '목표에 다가갈수록 캐릭터가 길을 따라 0%에서 100%까지 이동하고, 25·50·75% 체크포인트 깃발과 100% 도착 폭죽이 기다립니다. 여섯 맵 모두 도착 건물 앞에 같은 도착 깃발이 섭니다.',
-            'pq.f3t': '시간에 따라 바뀌는 하늘',
-            'pq.f3d': '새벽 05:30–07:29, 낮 07:30–16:29, 노을 16:30–19:29, 밤 19:30–05:29 — 태양과 달이 시계와 깃발을 피한 궤도를 돕니다.',
-            'pq.f4t': '캐릭터 상태 · RPG HUD',
-            'pq.f4d': '걷기 6fps, 심박수 120 이상이면 달리기 10fps, 100% 축하 애니메이션. 상단 <Arc> 배터리 게이지(20% 이하 빨강 · 21–50% 노랑 · 51% 이상 초록), 캐릭터 머리 위 안 읽은 알림 말풍선, 한국어·영어 날짜와 그 아래 심박수 행, 가운데 단독 걸음수와 진행바를 보여 줍니다.',
-            'pq.f5t': 'AOD · 순수 WFF v2',
-            'pq.f5d': 'AOD에서는 검은 배경에 점선 길, 정지 실루엣, 도착 깃발, 어두운 시계와 진행률만 남기고 코드는 전혀 실행하지 않습니다. minSdk 34(Wear OS 5+).',
-            'pq.f6t': '서명 APK 자동 릴리스',
-            'pq.f6d': 'v0.1.1 첫 정식 서명 릴리스. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올립니다. 최신은 v0.1.3이며, 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정합니다.',
+            'pq.tagline': "갤럭시 워치7을 위한 레트로 픽셀 RPG 워치페이스. APK 하나에 여섯 개의 픽셀 세계가 들어 있어요.",
+            'pq.desc': "Galaxy Watch 7과 Wear OS 5+ 워치에서 쓰는 Watch Face Format(WFF) v2 워치페이스예요. APK에는 실행 코드 없이 XML, 픽셀 아트 맵 여섯 장, 캐릭터 프레임, 아이콘, 폰트 하나만 들어 있고 그리는 건 워치가 직접 해요. 오늘의 목표 걸음수가 여정이 되어서, 어느 맵에서든 캐릭터가 좌하단 출발지에서 우상단 도착지까지 길을 따라 걷고 체크포인트 깃발 세 개를 지나 100%에서 폭죽과 함께 도착해요. 하늘은 새벽·낮·노을·밤 네 단계로 시간에 따라 바뀌고 맵은 그대로 남아 있어요. 상단 아크 배터리 게이지, 캐릭터 머리 위 알림 말풍선, 한·영 날짜와 그 아래 심박수, 가운데 단독 걸음수까지 v0.1.3 HUD에 넣었어요.",
+            'pq.f1t': "여섯 개의 맵 스킨",
+            'pq.f1d': "숲 마을, 해변 등대, 설산 오두막, 사막 오아시스, 우주 기지, 벚꽃 마을. 워치의 꾸미기(Customize)에서 골라요.",
+            'pq.f2t': "걸음수로 걷는 여정",
+            'pq.f2d': "목표에 가까워질수록 캐릭터가 길을 따라 0%에서 100%까지 걸어가요. 25·50·75% 체크포인트 깃발을 지나 100%에 도착하면 폭죽이 터져요. 여섯 맵 모두 도착 건물 앞에 같은 도착 깃발이 서 있어요.",
+            'pq.f3t': "시간에 따라 바뀌는 하늘",
+            'pq.f3d': "새벽 05:30–07:29, 낮 07:30–16:29, 노을 16:30–19:29, 밤 19:30–05:29. 태양과 달은 시계와 깃발을 피해 궤도를 돌아요.",
+            'pq.f4t': "캐릭터 상태 · RPG HUD",
+            'pq.f4d': "걷기는 6fps, 심박수가 120 이상이면 달리기 10fps, 100%에 닿으면 축하 애니메이션이 나와요. 상단 <Arc> 배터리 게이지(20% 이하 빨강 · 21–50% 노랑 · 51% 이상 초록), 캐릭터 머리 위 안 읽은 알림 말풍선, 한국어·영어 날짜와 그 아래 심박수 행, 가운데 단독 걸음수와 진행바를 보여 줘요.",
+            'pq.f5t': "AOD · 순수 WFF v2",
+            'pq.f5d': "AOD에서는 검은 배경에 점선 길, 정지 실루엣, 도착 깃발, 어두운 시계와 진행률만 남기고 실행 코드는 전혀 없어요. minSdk 34(Wear OS 5+).",
+            'pq.f6t': "서명 APK 자동 릴리스",
+            'pq.f6d': "v0.1.1이 첫 정식 서명 릴리스예요. 태그를 푸시하면 GitHub Actions가 서명 APK를 만들어 Releases에 올려 줘요. 최신은 v0.1.3이고, 맵·목표 걸음수·심박수·날짜 표시는 꾸미기에서 설정해요.",
             'pq.shot1': '숲 마을 · 새벽 → 밤',
             'pq.shot2': '해변 등대 · 새벽 → 밤',
             'pq.shot3': '설산 오두막 · 새벽 → 밤',
@@ -1332,26 +1334,26 @@
             'pq.galleryAlt': 'Pixel Quest 맵 데모',
             'archive.eyebrow': '~ 2025 Archive',
             'archive.title': '~ 2025 아카이브',
-            'archive.lead': '2025년까지 만들어 온 네 가지 앱입니다. 지금도 GitHub Releases에서 무료로 내려받을 수 있습니다.',
-            'ap.desc': '사진에 담긴 위치정보(EXIF)로 촬영지를 지도 위에 표시하는 포토맵 앱입니다. 플로팅 메뉴로 주요 기능을 열고, 추천 키워드로 사진을 지도에서 골라 봅니다.',
+            'archive.lead': "2025년까지 만들어 온 네 개예요. 지금도 GitHub Releases에서 무료로 내려받을 수 있어요.",
+            'ap.desc': "사진에 담긴 위치정보(EXIF)로 촬영지를 지도 위에 표시하는 포토맵 앱이에요. 플로팅 메뉴로 주요 기능을 열고, 추천 키워드로 사진을 지도에서 골라 봐요.",
             'ap.alt': 'Easy Photo Map 앱 화면',
             'ap.alt2': 'Easy Photo Map 플로팅 메뉴',
             'ap.alt3': 'Easy Photo Map 포토맵 열람',
-            'appw.desc': '여러 계정과 패스워드를 하나의 잠금 패턴으로 관리하는 패스워드 관리 앱입니다. 웹사이트·신용카드·도어락 비밀번호를 AES로 암호화해 보관합니다.',
+            'appw.desc': "여러 계정과 패스워드를 잠금 패턴 하나로 관리하는 패스워드 관리 앱이에요. 웹사이트·신용카드·도어락 비밀번호를 AES로 암호화해 보관해요.",
             'appw.alt': 'Easy Password 앱 화면',
             'appw.alt2': 'Easy Password 잠금 패턴',
             'appw.alt3': 'Easy Password 패스워드 관리',
-            'rm.desc': '귀여운 캐릭터를 짝 맞추는 기억력 보드게임입니다.',
+            'rm.desc': "귀여운 캐릭터를 짝 맞추는 기억력 보드게임이에요.",
             'rm.alt': 'Remember Miniman 앱 화면',
             'rm.alt2': 'Google Play 다운로드',
-            'am.desc': '유소년 스포츠 클럽 관리 프로그램입니다. V1.1은 스포츠클럽 코치(교사)용으로 수업장소·팀·팀원·출결 관리를 제공하며, 가입 없이 바로 사용합니다.',
+            'am.desc': "유소년 스포츠 클럽 관리 프로그램이에요. V1.1은 스포츠클럽 코치(교사)용으로 수업장소·팀·팀원·출결 관리를 제공하고, 가입 없이 바로 써요.",
             'am.alt': 'Awesome Manager 앱 화면',
             'am.alt2': 'Awesome Manager 사용자 유형별 로그인',
-            'archive.note': '이지 다이어리는 2017년에 시작해 2026년 현재까지 이어지는 프로젝트라 위의 2026 ~ 현재 섹션에 소개했습니다.',
-            'footer.lead': 'Awesome Application Factory — 광고와 계정 없는 오픈소스 앱.'
+            'archive.note': "이지 다이어리는 2017년에 시작해서 2026년 현재까지 이어지고 있어요. 그래서 위의 2026 ~ 현재 섹션에 넣었어요.",
+            'footer.lead': "Awesome Application Factory — 혼자 만들고 코드까지 다 공개하는 앱들."
           },
           en: {
-            'brand.tag': 'Open-source app studio',
+            'brand.tag': "A one-person app factory",
             'nav.aria': 'Main navigation',
             'nav.current': '2026 ~ Now',
             'nav.archive': '~ 2025 Archive',
@@ -1359,35 +1361,35 @@
             'lang.label': 'Choose language',
             'theme.toggle': 'Toggle light/dark theme',
             'hero.eyebrow': 'Awesome Application Factory · Open Source',
-            'hero.title': 'Everyday apps, built in the open',
-            'hero.lead': 'Android apps and Wear OS watch faces that run entirely on your device — no ads, no accounts, no servers. Here are the five current 2026 projects and the archive of what came before.',
-            'hero.cta1': 'See 2026 projects',
-            'hero.cta2': 'Browse GitHub',
-            'stats.1': 'Current projects',
-            'stats.2': 'Archive apps',
-            'stats.3': 'Building since',
-            'stats.4': 'Ads · accounts',
+            'hero.title': "Apps I built for myself. Feel free to use them.",
+            'hero.lead': "No ads, no sign-ups, no server bills—just offline Android apps and watch faces. Here are the 5 I'm actively tinkering with, plus 4 older projects from the archive.",
+            'hero.cta1': "Peek at the 2026 apps",
+            'hero.cta2': "Poke around GitHub",
+            'stats.1': "Current projects",
+            'stats.2': "Archive apps",
+            'stats.3': "First app shipped",
+            'stats.4': "Ads · accounts",
             'current.eyebrow': '2026 ~ Present',
-            'current.title': '2026 ~ Present',
-            'current.lead': 'Five projects in active development — all free of ads and in-app purchases, released under GPL-3.0.',
+            'current.title': "2026 ~ Present: what I'm building now",
+            'current.lead': "The five that get most of my spare time. No ads, no in-app purchases, and the code is wide open under GPL-3.0.",
             'ed.name': 'Easy Diary',
             'ed.galleryAlt': 'Easy Diary screenshots',
             'ed.iconAlt': 'Easy Diary app icon',
             'ed.badge': '2017 ~ present',
-            'ed.tagline': 'A diary app designed for the best user experience — ad-free, and every entry stays on your device.',
-            'ed.desc': 'An Android diary app built and maintained since 2017. It packs a Compose dashboard, a writing streak with heatmap, custom symbols that even play animated GIFs, AES-256 password-protected encrypted backups, 192 color themes, Markdown writing and postcards — all in one app.',
-            'ed.f1t': 'Compose dashboard & writing streak',
-            'ed.f1d': 'Lifetime, 30-day and 7-day symbol/tag rankings, a streak heatmap, diary tree, D-Day and On This Day.',
-            'ed.f2t': 'Custom symbols, animated GIFs included',
-            'ed.f2d': 'About 300 built-in symbols across nine families, plus your own photos and icons — animated GIFs keep moving.',
-            'ed.f3t': 'AES-256 encrypted backups',
-            'ed.f3d': 'Back up entries, tags, symbols and photos to app storage, a chosen folder or Google Drive (Play build), optionally as a password-protected ZIP.',
-            'ed.f4t': 'Markdown & tag chips',
-            'ed.f4d': 'Write in Markdown and preview before saving, filter by multiple tags and see search hits highlighted.',
-            'ed.f5t': '192 themes & custom colors',
-            'ed.f5d': 'Pick your own text and background colors with a color picker, and use your own TTF fonts.',
-            'ed.f6t': '12 languages, fully offline',
-            'ed.f6d': '13 strings.xml locales including the English default. No account, no network — everything is stored on the device.',
+            'ed.tagline': "Started in 2017 to write my own diary, and somehow I'm still tweaking it. No ads, local-only.",
+            'ed.desc': "Started as a hobby and somehow I'm ten years in. Every time something bugged me I patched it in — a heatmap streak, animated GIF symbols, encrypted ZIP backups, 192 themes, Markdown, postcards. My diary app got a bit out of hand.",
+            'ed.f1t': "Compose dashboard & streak heatmap",
+            'ed.f1d': "Lifetime, 30-day and 7-day symbol/tag rankings, a streak heatmap, diary tree, D-Day and On This Day, all on one screen.",
+            'ed.f2t': "Custom symbols — even animated GIFs",
+            'ed.f2d': "About 300 built-in symbols across nine families, plus your own photos and icons. Animated GIFs keep moving.",
+            'ed.f3t': "AES-256 encrypted backups",
+            'ed.f3d': "Back up entries, tags, symbols and photos to app storage, a folder you pick or Google Drive (Play build) — optionally as a password-protected ZIP.",
+            'ed.f4t': "Markdown & tag chips",
+            'ed.f4d': "Write in Markdown, preview before saving, filter by several tags at once and see search hits highlighted.",
+            'ed.f5t': "192 themes & custom colors",
+            'ed.f5d': "Pick your own text and background colors with a color picker, and bring your own TTF fonts.",
+            'ed.f6t': "12 languages, fully offline",
+            'ed.f6d': "13 strings.xml locales including the English default. No account, no network — everything stays on your device.",
             'ed.shot1': 'Home · diary list',
             'ed.shot2': 'Timeline',
             'ed.shot3': 'Dashboard · writing streak',
@@ -1401,20 +1403,20 @@
             'gu.galleryAlt': 'Times Table screenshots',
             'gu.iconAlt': 'Times Table app icon',
             'gu.badge': '2026 · Jetpack Compose',
-            'gu.tagline': 'Times tables from 2–9, up to 10–19 when you dare — three game modes and a local hall of fame.',
-            'gu.desc': 'A Jetpack Compose multiplication-table game built with the Pickle AI agent. Three modes — table practice, random quiz and a 60-second time attack — with multiple-choice or keypad input, a wrong-answer notebook, per-table mastery stars, and Top 10 hall-of-fame boards for time attack and fastest 10-question runs, all on the device.',
-            'gu.f1t': 'Three game modes',
-            'gu.f1d': 'Table practice (10 questions), random quiz (10 questions) and a 60-second time attack for 2–9 or the extended 10–19 tables.',
-            'gu.f2t': 'Multiple choice or keypad',
-            'gu.f2d': 'Four tricky choices or a 0–9 number keypad taking up to three digits, all the way to 19 × 19 = 361.',
-            'gu.f3t': 'Wrong-answer notebook',
-            'gu.f3d': 'Missed questions are saved permanently in Room DB and rehearsed up to 10 at a time.',
-            'gu.f4t': 'Per-table mastery stars',
-            'gu.f4d': 'Earn ★★★ for accuracy and collect all 24 stars across tables 2–9, tracked on the home screen.',
-            'gu.f5t': 'Hall of fame & speed ranking',
-            'gu.f5d': 'Top 10 boards for each of four scope/input combinations, plus a fastest-time Top 10 that only accepts perfect 10/10 runs.',
-            'gu.f6t': 'Sound & haptics · KO/EN',
-            'gu.f6d': 'Synthesized sound effects and vibration, each switchable, with UI text following Korean or English device language.',
+            'gu.tagline': "Tables 2–9, and 10–19 if you're feeling brave. Three game modes and a hall of fame that lives on your device.",
+            'gu.desc': "A Jetpack Compose times-table game I built with the Pickle AI agent. Three modes — table practice, random quiz and a 60-second time attack — with multiple-choice or keypad input, a wrong-answer notebook, per-table mastery stars, and Top 10 hall-of-fame boards for time attack and fastest 10-question runs. All of it stays on the device.",
+            'gu.f1t': "Three game modes",
+            'gu.f1d': "Table practice (10 questions), random quiz (10 questions) and a 60-second time attack — on tables 2–9 or the extended 10–19.",
+            'gu.f2t': "Multiple choice or keypad",
+            'gu.f2d': "Four easily confused choices, or a 0–9 number keypad that takes up to three digits, all the way to 19 × 19 = 361.",
+            'gu.f3t': "Wrong-answer notebook",
+            'gu.f3d': "Missed questions are kept for good in Room DB and rehearsed up to 10 at a time.",
+            'gu.f4t': "Per-table mastery stars",
+            'gu.f4d': "Earn ★★★ for accuracy, collect all 24 stars across tables 2–9, and track your progress on the home screen.",
+            'gu.f5t': "Hall of fame & speed ranking",
+            'gu.f5d': "Top 10 boards for each of the four scope/input combos, plus a fastest-time Top 10 that only opens up on a perfect 10/10.",
+            'gu.f6t': "Sound & vibration · KO/EN",
+            'gu.f6d': "Synthesized sound effects and vibration, each with its own switch, and Korean/English text that follows your device language.",
             'gu.shot1': 'Home · mode select',
             'gu.shot2': 'Wrong-answer notebook',
             'gu.shot3': 'Play · keypad',
@@ -1424,20 +1426,20 @@
             'vb.galleryAlt': 'VocaBook screenshots',
             'vb.iconAlt': 'VocaBook app icon',
             'vb.badge': '2026 · Jetpack Compose',
-            'vb.tagline': 'Your own English vocabulary book — flashcards, pronunciation, quizzes and spaced review.',
-            'vb.desc': 'A Jetpack Compose vocabulary app built with the Pickle AI agent. Add words by hand or import them in bulk from CSV or clipboard JSON, then study with 3D flashcards and TTS pronunciation, multiple-choice or spelling quizzes, a wrong-answer notebook, SRS daily review, a study statistics dashboard and a learner profile — all on-device. First launch prepares 100 beginner words in four themed decks.',
-            'vb.f1t': 'Decks, CSV & JSON import',
-            'vb.f1d': 'Organize decks, import/export CSV, and paste JSON from chat or translation apps straight into the add-word dialog.',
-            'vb.f2t': 'Flashcards & pronunciation',
-            'vb.f2d': 'Tap a card to flip it in 3D and hear the English pronunciation via Android TTS.',
-            'vb.f3t': 'Multiple-choice & spelling quizzes',
-            'vb.f3d': 'Pick from four meanings or type the spelling from the meaning and example; using a hint costs the point.',
-            'vb.f4t': 'Wrong-answer notebook',
-            'vb.f4d': "Missed words and 'see again' cards gather here for focused review of up to 10 questions.",
-            'vb.f5t': 'Spaced review (SRS)',
-            'vb.f5d': 'Intervals grow 1 → 3 → 7 → 14 → 30 → 60 days, and the home screen lists what is due today at local midnight.',
-            'vb.f6t': 'Study stats & learner profile',
-            'vb.f6d': '7/30-day bar charts, accuracy, streaks and mastery rates. Add a photo and name and the app cheers you on by name.',
+            'vb.tagline': "An English vocabulary book you fill yourself — flashcards, pronunciation, quizzes and spaced review.",
+            'vb.desc': "A Jetpack Compose vocabulary app built with the Pickle AI agent. Type words in by hand or bulk-import them from CSV or clipboard JSON and sort them into decks. Then study with 3D flashcards, TTS pronunciation, multiple-choice and spelling quizzes, a wrong-answer notebook, SRS daily review, a stats dashboard and a learner profile — all on-device. First launch comes with 100 beginner words in four themed decks.",
+            'vb.f1t': "Decks, CSV & JSON import",
+            'vb.f1d': "Organize decks, import and export CSV, and paste JSON from chat or translation apps straight into the add-word dialog.",
+            'vb.f2t': "Flashcards & pronunciation",
+            'vb.f2d': "Tap a card and it flips front-to-back in 3D; Android TTS reads the English out loud.",
+            'vb.f3t': "Multiple-choice & spelling quizzes",
+            'vb.f3d': "Pick from four meanings, or type the spelling from the meaning and an example. Use a hint and it won't count toward your score.",
+            'vb.f4t': "Wrong-answer notebook",
+            'vb.f4d': "Missed words and 'see again' cards gather here for a focused review of up to 10 questions.",
+            'vb.f5t': "Spaced review (SRS)",
+            'vb.f5d': "Intervals grow 1 → 3 → 7 → 14 → 30 → 60 days, and the home screen shows what is due today as of local midnight.",
+            'vb.f6t': "Study stats & learner profile",
+            'vb.f6d': "Recent 7- and 30-day bar charts, accuracy, streaks and mastery rates. Add a photo and a name and the app cheers you on by name.",
             'vb.shot1': 'Home · progress',
             'vb.shot2': 'Home · decks',
             'vb.shot3': 'Deck detail',
@@ -1447,18 +1449,18 @@
             'wf.galleryAlt': 'Watchface Octocat styles',
             'wf.iconAlt': 'Watchface Octocat icon',
             'wf.badge': 'Galaxy Watch 7 · Wear OS 5+',
-            'wf.tagline': 'An Octocat watch face for the Galaxy Watch 7 — three styles in one APK.',
-            'wf.desc': 'A Watch Face Format (WFF) v2 watch face for the Galaxy Watch 7 and Wear OS 5+ watches. The APK carries no executable code — only XML, artwork, icons and a font, drawn by the watch itself. It shows date, clock, weather, battery, steps, heart rate and unread notifications, with three styles picked on the watch under Customize.',
-            'wf.f1t': 'Three styles',
-            'wf.f1d': 'Octocat Dark (pure-black OLED with an inverted mark), GitHub Dev (3D coding Octocat and contribution graph) and GitHub Dev Mono (monochrome).',
-            'wf.f2t': 'Live complications',
-            'wf.f2d': "Date, clock, weather with today's high/low, a three-step battery gauge (warning at 20%), comma-formatted steps, heart rate and unread notification count.",
-            'wf.f3t': 'AOD & pure WFF v2',
-            'wf.f3d': 'minSdk 34 (Wear OS 5+). In ambient mode live readings leave the face, the artwork dims and only a dim clock and date remain — no executable code at all.',
-            'wf.f4t': '450 × 450 round · motion',
-            'wf.f4d': 'Laid out to fill the round bezel, with a Copilot notification bubble and a pulsing heart icon.',
-            'wf.f5t': 'Signed APK releases',
-            'wf.f5d': 'Since the first official release v0.2.5, pushing a tag makes GitHub Actions build and sign the APK and attach it to Releases. Latest: v0.2.12.',
+            'wf.tagline': "I put an Octocat on my Galaxy Watch 7. Three styles, one APK.",
+            'wf.desc': "A Watch Face Format (WFF) v2 watch face for the Galaxy Watch 7 and Wear OS 5+ watches. The APK has no executable code at all — just XML, artwork, icons and a font, drawn by the watch itself. It shows date, clock, weather, battery, steps, heart rate and unread notifications, and you pick one of three styles on the watch under Customize.",
+            'wf.f1t': "Three styles",
+            'wf.f1d': "Octocat Dark (pure-black OLED with an inverted mark), GitHub Dev (3D coding Octocat and contribution graph) and GitHub Dev Mono (monochrome).",
+            'wf.f2t': "Live complications",
+            'wf.f2d': "Date, clock, weather with today's high/low, a three-step battery gauge (warns at 20%), comma-formatted steps, heart rate and unread notification count.",
+            'wf.f3t': "AOD & pure WFF v2",
+            'wf.f3d': "minSdk 34 (Wear OS 5+). In ambient mode the live readings drop out, the artwork dims and only a dim clock and date are left. No executable code anywhere.",
+            'wf.f4t': "450 × 450 round · motion",
+            'wf.f4d': "Laid out to fill the round bezel, with a Copilot notification bubble and a pulsing heart icon.",
+            'wf.f5t': "Signed APK releases",
+            'wf.f5d': "Since the first official release v0.2.5, pushing a tag has GitHub Actions test and sign the APK and attach it to Releases. Latest: v0.2.12.",
             'wf.shot1': 'Octocat Dark',
             'wf.shot2': 'GitHub Dev',
             'wf.shot3': 'GitHub Dev Mono',
@@ -1470,20 +1472,20 @@
             'pq.name': 'Pixel Quest',
             'pq.iconAlt': 'Pixel Quest icon',
             'pq.badge': 'Galaxy Watch 7 · Wear OS 5+',
-            'pq.tagline': 'A retro pixel RPG watch face for the Galaxy Watch 7 — six pixel worlds in one APK.',
-            'pq.desc': 'A Watch Face Format (WFF) v2 watch face for the Galaxy Watch 7 and Wear OS 5+ watches. The APK carries no executable code — only XML, six pixel-art maps, character frames, icons and a font, drawn by the watch itself. Your step goal becomes a journey: on every map the character walks from the lower-left start to the upper-right destination past three checkpoint flags, arriving in a burst of confetti at 100%. A four-stage sky changes with the clock — dawn, day, sunset and night — while the map stays put. The v0.1.3 HUD adds an <Arc> battery gauge along the top rim, a notification speech bubble over the character, a Korean/English date with the heart-rate row beneath it, and the step count centred on its own.',
-            'pq.f1t': 'Six map skins',
-            'pq.f1d': 'Forest Village, Beach Lighthouse, Snowy Cabin, Desert Oasis, Space Base and Blossom Village — picked on the watch under Customize.',
-            'pq.f2t': 'Journey by steps',
-            'pq.f2d': 'The character advances along the road from 0% to 100% as steps approach the goal, past checkpoint flags at 25/50/75% and into confetti at 100%; every map shares the same arrival flag in front of the destination.',
-            'pq.f3t': 'Four-stage sky',
-            'pq.f3d': 'Dawn 05:30–07:29, day 07:30–16:29, sunset 16:30–19:29 and night 19:30–05:29, with the sun and moon orbiting clear of the clock and flags.',
-            'pq.f4t': 'Character states & RPG HUD',
-            'pq.f4d': 'Walking at 6 fps, running at 10 fps from 120 bpm, celebrating at 100%. A top-rim <Arc> battery gauge (red 20% or below, yellow 21–50%, green 51%+), a notification bubble over the character, a Korean/English date with the heart-rate row beneath it, and the step count centred on its own above the progress bar.',
-            'pq.f5t': 'AOD & pure WFF v2',
-            'pq.f5d': 'Ambient mode keeps only the dotted path, still silhouette, arrival flag, a dim clock and the progress percentage on black, with no executable code at all. minSdk 34 (Wear OS 5+).',
-            'pq.f6t': 'Signed APK releases',
-            'pq.f6d': 'v0.1.1 was the first official signed release; pushing a tag makes GitHub Actions build and sign the APK and attach it to Releases. Latest: v0.1.3. Map, step goal, heart rate and date are set under Customize.',
+            'pq.tagline': "A retro pixel RPG watch face for the Galaxy Watch 7 — six pixel worlds in one APK.",
+            'pq.desc': "A Watch Face Format (WFF) v2 watch face for the Galaxy Watch 7 and Wear OS 5+ watches. The APK has no executable code — just XML, six pixel-art maps, character frames, icons and one font, drawn by the watch itself. Your daily step goal becomes a journey: on any map the character walks from the lower-left start to the upper-right destination past three checkpoint flags and arrives in a burst of confetti at 100%. A four-stage sky shifts with the clock — dawn, day, sunset and night — while the map stays put. The v0.1.3 HUD adds an <Arc> battery gauge along the top rim, a notification bubble over the character, a Korean/English date with the heart-rate row beneath it, and the step count on its own in the centre.",
+            'pq.f1t': "Six map skins",
+            'pq.f1d': "Forest Village, Beach Lighthouse, Snowy Cabin, Desert Oasis, Space Base and Blossom Village — picked on the watch under Customize.",
+            'pq.f2t': "Journey by steps",
+            'pq.f2d': "As steps approach the goal, the character walks the road from 0% to 100%, past checkpoint flags at 25/50/75% and into confetti at 100%. Every map plants the same arrival flag in front of its destination.",
+            'pq.f3t': "Four-stage sky",
+            'pq.f3d': "Dawn 05:30–07:29, day 07:30–16:29, sunset 16:30–19:29 and night 19:30–05:29, with the sun and moon orbiting clear of the clock and flags.",
+            'pq.f4t': "Character states & RPG HUD",
+            'pq.f4d': "Walking at 6 fps, running at 10 fps from 120 bpm, and a celebration animation at 100%. A top-rim <Arc> battery gauge (red at 20% or below, yellow 21–50%, green 51%+), a notification bubble over the character, a Korean/English date with the heart-rate row beneath it, and the step count on its own above the progress bar.",
+            'pq.f5t': "AOD & pure WFF v2",
+            'pq.f5d': "Ambient mode keeps only the dotted path, still silhouette, arrival flag, a dim clock and the progress percentage on black, with no executable code at all. minSdk 34 (Wear OS 5+).",
+            'pq.f6t': "Signed APK releases",
+            'pq.f6d': "v0.1.1 was the first official signed release; pushing a tag has GitHub Actions build, sign and attach the APK to Releases. Latest: v0.1.3. Map, step goal, heart rate and date display are set under Customize.",
             'pq.shot1': 'Forest Village · dawn → night',
             'pq.shot2': 'Beach Lighthouse · dawn → night',
             'pq.shot3': 'Snowy Cabin · dawn → night',
@@ -1497,23 +1499,23 @@
             'pq.galleryAlt': 'Pixel Quest map demos',
             'archive.eyebrow': '~ 2025 Archive',
             'archive.title': '~ 2025 Archive',
-            'archive.lead': 'Four apps built up to 2025 — still free to download from GitHub Releases.',
-            'ap.desc': 'A photo map that shows where each photo was taken on a map from its EXIF location. Main tools live in a floating menu, and suggested keywords filter photos on the map.',
+            'archive.lead': "Four apps from up to 2025 — still free to download from GitHub Releases.",
+            'ap.desc': "A photo map that pins each photo where it was taken, using its EXIF location. Main tools sit in a floating menu, and suggested keywords let you pick photos right on the map.",
             'ap.alt': 'Easy Photo Map app screen',
             'ap.alt2': 'Easy Photo Map floating menu',
             'ap.alt3': 'Easy Photo Map browsing',
-            'appw.desc': 'A password manager that keeps accounts and passwords behind a single lock pattern, encrypting website, card and door-lock secrets with AES.',
+            'appw.desc': "A password manager that keeps all your accounts behind one lock pattern, storing website, credit card and door-lock passwords encrypted with AES.",
             'appw.alt': 'Easy Password app screen',
             'appw.alt2': 'Easy Password lock pattern',
             'appw.alt3': 'Easy Password management',
-            'rm.desc': 'A memory board game that matches cute characters.',
+            'rm.desc': "A memory board game where you match pairs of cute characters.",
             'rm.alt': 'Remember Miniman app screen',
             'rm.alt2': 'Google Play download',
-            'am.desc': 'A youth sports club manager. V1.1 offers coach features — venues, teams, members and attendance — with no sign-up required.',
+            'am.desc': "A youth sports club manager. V1.1 gives coaches and teachers venues, teams, members and attendance — no sign-up, just open it.",
             'am.alt': 'Awesome Manager app screen',
             'am.alt2': 'Awesome Manager role-based login',
-            'archive.note': 'Easy Diary began in 2017 and continues today, so it is featured in the 2026 ~ Present section above.',
-            'footer.lead': 'Awesome Application Factory — open-source apps without ads or accounts.'
+            'archive.note': "Easy Diary started in 2017 and is still going in 2026, so it lives in the 2026 ~ Present section above.",
+            'footer.lead': "Awesome Application Factory — apps I build alone and give away."
           }
         };
 
