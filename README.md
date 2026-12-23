@@ -3,7 +3,7 @@
 [Awesome Application Factory](https://aafactory.github.io/)의 오픈소스 프로젝트를 한곳에 소개하는 정적 웹사이트입니다.
 GitHub Pages로 배포하며, `index.html` 한 파일에 HTML·CSS·JavaScript(i18n, 테마 전환)를 모두 담았습니다.
 
-- **2026 ~ 현재 프로젝트** — Easy Diary, Gugudan, Vocabook, Watchface Octocat
+- **2026 ~ 현재 프로젝트** — 이지 다이어리 (Easy Diary), 구구단 게임 (Times Table), 단어장 (VocaBook), 옥토캣 워치페이스 (Watchface Octocat), Pixel Quest
 - **~ 2025 아카이브** — Easy Photo Map, Easy Password, Remember Miniman, Awesome Manager
 - **기능** — 한/영 전환(`KO` / `EN`), 라이트·다크 모드(시스템 설정 자동 + 수동 토글), 모바일·태블릿·데스크톱 반응형 레이아웃
 
@@ -17,7 +17,8 @@ GitHub Pages로 배포하며, `index.html` 한 파일에 HTML·CSS·JavaScript(i
 │   │   ├── easydiary/
 │   │   ├── gugudan/ (+ en/)
 │   │   ├── vocabook/ (+ en/)
-│   │   └── watchface/
+│   │   ├── watchface/
+│   │   └── pixel-quest/
 │   └── *.png                     # ~ 2025 아카이브 스크린샷 (기존 자산 보존)
 ├── images/                       # 로고·파비콘 등 공통 이미지
 ├── policy/
@@ -100,7 +101,7 @@ php -S localhost:8000
 
 | 확인 항목 | 방법 |
 | --- | --- |
-| **한/영 전환** | 상단 오른쪽 `KO` / `EN`을 눌러 제목·설명·버튼·내비게이션·아카이브 문구가 모두 바뀌는지 확인. Gugudan·Vocabook 스크린샷도 언어에 맞는 이미지(`en/`)로 바뀝니다. 선택은 새로고침 후에도 유지됩니다(`localStorage`). |
+| **한/영 전환** | 상단 오른쪽 `KO` / `EN`을 눌러 프로젝트 이름·제목·설명·버튼·내비게이션·아카이브 문구가 모두 바뀌는지 확인. 프로젝트 이름은 `이지 다이어리 ↔ Easy Diary`, `구구단 게임 ↔ Times Table`, `단어장 ↔ VocaBook`, `옥토캣 워치페이스 ↔ Watchface Octocat`처럼 언어에 맞게 표시되고, Gugudan·Vocabook 스크린샷도 언어에 맞는 이미지(`en/`)로 바뀝니다. 선택은 새로고침 후에도 유지됩니다(`localStorage`). |
 | **라이트/다크 모드** | 상단 오른쪽 해/달 아이콘 버튼으로 전환. OS가 다크 모드이면 첫 방문 시 자동으로 다크로 열립니다. 선택은 새로고침 후에도 유지됩니다. |
 | **반응형 레이아웃** | 브라우저 창을 줄이거나 개발자 도구 기기 모드로 바꿔 모바일(390px 내외) — 태블릿 — 데스크톱(1440px)에서 카드·기능 목록·스크린샷 갤러리(가로 스크롤)가 깨지지 않는지 확인. 가로 스크롤바(overflow-x)가 생기지 않아야 합니다. |
 | **이미지 로딩** | 모든 이미지가 표시되는지 확인. 콘솔에 404·에러가 없어야 합니다. |
